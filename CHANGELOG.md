@@ -30,7 +30,7 @@ All notable changes to this project are documented here. The format follows
   GitHub Free deploy to Cloudflare from GitHub Actions after `ci` passes. It includes both
   workflows and when to set `site` and `base`.
 - A live demo at <https://astro.mermaidlint.com>, built by Cloudflare Pages from `main` through
-  its Git integration. It adds no files to the template; `docs/demo-site.md` records the setup.
+  its Git integration. It adds no files to the template.
 
 ### Changed
 
