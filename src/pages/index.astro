@@ -1,11 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
+import DocList from '@/components/DocList.astro';
 import MermaidDiagram from '@/components/MermaidDiagram.astro';
 import Base from '@/layouts/Base.astro';
-import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
-
-const docs = (await getCollection('docs')).sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <Base title={siteConfig.title}>
@@ -13,18 +10,7 @@ const docs = (await getCollection('docs')).sort((a, b) => a.id.localeCompare(b.i
   <p class="mt-4">{siteConfig.description}</p>
 
   <h2 class="mt-8 text-xl font-semibold">Docs</h2>
-  <ul class="mt-2 list-disc pl-6">
-    {
-      docs.map((doc) => (
-        <li>
-          <a class="underline" href={withBase(`docs/${doc.id}/`)}>
-            {doc.data.title}
-          </a>
-          : {doc.data.description}
-        </li>
-      ))
-    }
-  </ul>
+  <DocList />
 
   <h2 class="mt-8 text-xl font-semibold">How it works</h2>
   <MermaidDiagram

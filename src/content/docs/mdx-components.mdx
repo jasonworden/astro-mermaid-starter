@@ -5,12 +5,16 @@ description: Use a Mermaid fence or the MermaidDiagram component inside an MDX p
 
 import MermaidDiagram from '@/components/MermaidDiagram.astro';
 
+## Markdown fences
+
 MDX pages support the same fenced code blocks as Markdown.
 
 ```mermaid
 flowchart LR
     Fence --> Figure
 ```
+
+## The MermaidDiagram component
 
 When the diagram source comes from code, pass it to the `MermaidDiagram` component instead:
 

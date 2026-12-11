@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Site navigation: a header nav with the current page marked, which folds into a menu button on
+  small screens, and an "On this page" list of each doc's `h2` and `h3` headings, as a sticky
+  sidebar on wide screens and a collapsible block on narrow ones. A Docs page lists every doc, and
+  a skip link and visible focus styles help keyboard users.
+
 ### Fixed
 
 - `MermaidDiagram` captions no longer underline a trailing space after the keyword: the

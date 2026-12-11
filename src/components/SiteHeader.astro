@@ -1,0 +1,54 @@
+---
+// Site header: title, global nav and theme toggle. Below `md` the nav folds
+// behind a menu button (see src/scripts/site-menu.ts); without JavaScript it
+// shows as a row of links under the title instead.
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { navCurrent } from '@/lib/nav';
+import { withBase } from '@/lib/url';
+import { siteConfig } from '@/site.config';
+
+// Edit this list to change the header links. The Docs page lists every entry
+// in the docs collection, so adding a doc needs no change here.
+const links = [
+  { label: 'Home', href: withBase('') },
+  { label: 'Docs', href: withBase('docs/') },
+  { label: 'About', href: withBase('about/') },
+];
+const { pathname } = Astro.url;
+---
+
+<header class="py-4">
+  <site-menu class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <a href={withBase('')} class="mr-auto text-lg font-semibold">{siteConfig.title}</a>
+    <nav id="site-nav" aria-label="Site" class="order-last w-full md:order-none md:w-auto">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium max-md:flex-col max-md:py-2">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={navCurrent(pathname, href)}
+                class="block py-1 text-slate-600 underline-offset-4 hover:text-blue-600 hover:underline aria-[current]:text-slate-900 aria-[current]:underline dark:text-slate-300 dark:hover:text-blue-400 dark:aria-[current]:text-white"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <button
+      type="button"
+      aria-controls="site-nav"
+      class="cursor-pointer rounded px-2 py-1 text-sm font-medium hover:text-blue-600 md:hidden dark:hover:text-blue-400"
+      hidden
+    >
+      Menu
+    </button>
+    <ThemeToggle />
+  </site-menu>
+</header>
+
+<script>
+  import '../scripts/site-menu';
+</script>

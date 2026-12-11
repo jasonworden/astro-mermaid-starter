@@ -1,20 +1,47 @@
 ---
+import TableOfContents from '@/components/TableOfContents.astro';
 import Base from '@/layouts/Base.astro';
+import type { TocItem } from '@/lib/nav';
 
 interface Props {
   title: string;
   description: string;
+  /** The "On this page" entries, from `tocHeadings(render(doc).headings)`. */
+  toc: TocItem[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, toc } = Astro.props;
+const hasToc = toc.length > 0;
 ---
 
-<Base title={title} description={description}>
-  <article
-    class="prose prose-slate md:prose-lg dark:prose-invert prose-code:before:content-none prose-code:after:content-none max-w-none"
-  >
-    <h1 class="mb-2 text-3xl font-bold">{title}</h1>
-    <p class="mb-6 text-slate-600 dark:text-slate-300">{description}</p>
-    <slot />
-  </article>
+<Base title={title} description={description} wide={hasToc}>
+  <div class:list={['lg:grid lg:gap-10', hasToc && 'lg:grid-cols-[minmax(0,1fr)_13rem]']}>
+    <article
+      class="prose prose-slate md:prose-lg dark:prose-invert prose-code:before:content-none prose-code:after:content-none max-w-none min-w-0"
+    >
+      <h1 class="mb-2 text-3xl font-bold">{title}</h1>
+      <p class="mb-6 text-slate-600 dark:text-slate-300">{description}</p>
+      {
+        hasToc && (
+          <details class="not-prose mb-8 rounded border border-slate-200 px-4 py-2 lg:hidden dark:border-slate-700">
+            <summary class="cursor-pointer py-1 text-sm font-semibold">On this page</summary>
+            <div class="pt-2 pb-1">
+              <TableOfContents items={toc} />
+            </div>
+          </details>
+        )
+      }
+      <slot />
+    </article>
+    {
+      hasToc && (
+        <aside class="hidden lg:block">
+          <div class="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
+            <p class="mb-3 text-sm font-semibold">On this page</p>
+            <TableOfContents items={toc} />
+          </div>
+        </aside>
+      )
+    }
+  </div>
 </Base>
