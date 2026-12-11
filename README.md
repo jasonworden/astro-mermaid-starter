@@ -3,7 +3,7 @@
 [![ci](https://github.com/jasonworden/astro-mermaid-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonworden/astro-mermaid-starter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Live demo: <https://astro.mermaidlint.com>**, deployed from `main`.
+**Live demo: [astro.mermaidlint.com](https://astro.mermaidlint.com)**, deployed from `main`.
 
 An [Astro](https://astro.build/) starter for content sites with lots of [Mermaid](https://mermaid.js.org/)
 diagrams. Authors write a plain `mermaid` fence in Markdown or MDX. The build turns it into a
