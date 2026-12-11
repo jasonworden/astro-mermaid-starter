@@ -19,7 +19,7 @@ interface DiagramType {
   article?: 'A' | 'An';
 }
 
-export const DIAGRAM_TYPES: Record<string, DiagramType> = {
+const DIAGRAM_TYPES: Record<string, DiagramType> = {
   flowchart: { label: 'flowchart', slug: 'flowchart' },
   graph: { label: 'flowchart', slug: 'flowchart', after: ' flowchart' },
   sequencediagram: { label: 'sequence diagram', slug: 'sequenceDiagram' },
@@ -50,7 +50,7 @@ export const DIAGRAM_TYPES: Record<string, DiagramType> = {
   treemap: { label: 'treemap', slug: 'treemap' },
 };
 
-export const SYNTAX_REFERENCE_URL = 'https://mermaid.js.org/intro/syntax-reference.html';
+const SYNTAX_REFERENCE_URL = 'https://mermaid.js.org/intro/syntax-reference.html';
 
 export interface DiagramMeta {
   /** Spoken name, for the Enlarge button. */

@@ -13,61 +13,86 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Actions are pinned to commit SHAs; Dependabot updates them and the version comments.
+# typos, zizmor, actionlint and lychee are not on npm, so Dependabot doesn't see them: bump their
+# versions below by hand. Locally, `brew bundle` installs them (see Brewfile).
+
 jobs:
   hygiene:
-    name: hygiene (format + lint + spelling + astro check)
+    name: hygiene (format + lint)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          run_install: false
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - id: setup
+        uses: ./.github/actions/setup
+
+      - name: Install typos and zizmor
+        id: tools
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
-          node-version: 26
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          tool: typos@1.53.0,zizmor@1.33.1
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Install actionlint
+        id: actionlint
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          curl -sSfL -o actionlint.tar.gz \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  actionlint.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xzf actionlint.tar.gz -C "$RUNNER_TEMP/actionlint" actionlint
+          rm actionlint.tar.gz
+          echo "$RUNNER_TEMP/actionlint" >> "$GITHUB_PATH"
 
-      # Not on npm. Locally: `brew bundle` (see Brewfile).
-      - name: Install typos
-        uses: taiki-e/install-action@v2
-        with:
-          tool: typos@1.53.0
-
-      - name: Check formatting
+      # One step per check, each run even if an earlier check failed, so a single run reports every
+      # failure and the failed step's name says which check it was. Nothing runs after a failed
+      # setup, so an install failure shows as itself rather than as every check failing.
+      - name: Format (Prettier)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm format:check
 
-      - name: Lint code, CSS, Markdown and spelling
-        run: pnpm lint
+      - name: Code (ESLint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:code
 
-      - name: Astro check
-        run: pnpm check
+      - name: CSS (Stylelint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:styles
+
+      - name: Markdown and Mermaid (markdownlint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:markdown
+
+      - name: Spelling (typos)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.tools.outcome == 'success' }}
+        run: pnpm lint:spelling
+
+      - name: Unused files and dependencies (knip)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:unused
+
+      - name: Workflows (actionlint, zizmor)
+        if: >-
+          ${{ !cancelled() && steps.setup.outcome == 'success' && steps.tools.outcome == 'success'
+          && steps.actionlint.outcome == 'success' }}
+        run: pnpm lint:workflows
 
   site:
     name: site (astro build + links)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          run_install: false
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
 
       - name: Build
         run: pnpm build
@@ -75,7 +100,6 @@ jobs:
       - name: Check built output
         run: pnpm test:build-output
 
-      # Not on npm. Locally: `brew bundle` (see Brewfile).
       - name: Install lychee
         env:
           LYCHEE_VERSION: 0.24.2
@@ -90,7 +114,7 @@ jobs:
           dirname "$(find "$RUNNER_TEMP/lychee" -type f -name lychee)" >> "$GITHUB_PATH"
 
       - name: Restore link-check cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lycheecache
           key: lychee-${{ github.sha }}
@@ -102,28 +126,78 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm lint:links
 
+  # astro check runs here rather than in hygiene, so neither job holds up the other.
   tests:
-    name: tests (unit + lint rules)
+    name: tests (unit + lint rules + astro check)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          run_install: false
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - id: setup
+        uses: ./.github/actions/setup
 
       - name: Run tests
         run: pnpm test
+
+      - name: Astro check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm check
+
+  # The jobs above use the default Node in .node-version. This checks the older supported LTS lines
+  # (see engines in package.json) with the npm-installed tools; the Homebrew tools don't run on Node.
+  compat:
+    name: compat (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: setup
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Format (Prettier)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm format:check
+
+      - name: Code (ESLint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:code
+
+      - name: CSS (Stylelint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:styles
+
+      - name: Markdown and Mermaid (markdownlint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm lint:markdown
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm test
+
+      - name: Astro check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm check
+
+      - name: Build
+        id: build
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm build
+
+      - name: Check built output
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm test:build-output
 
   # Single required status check: fails unless every job above succeeded
   # (a skipped or cancelled job also fails it).
@@ -131,7 +205,7 @@ jobs:
     name: ci
     # Keep always(): without it a failed need skips this job, and a skipped job reports no result.
     if: always()
-    needs: [hygiene, site, tests]
+    needs: [hygiene, site, tests, compat]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

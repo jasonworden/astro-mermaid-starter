@@ -4,9 +4,11 @@ export default {
   globs: [
     'README.md',
     'docs/**/*.md',
-    'src/content/**/*.md',
+    'src/**/*.md',
     'src/content/**/*.mdx',
     'AGENTS.md',
+    'CLAUDE.md',
+    'CODE_OF_CONDUCT.md',
     'CHANGELOG.md',
     'CONTRIBUTING.md',
     'SECURITY.md',

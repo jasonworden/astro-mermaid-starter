@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Let a new release age a week before proposing it, so a bad or compromised one is usually
+    # pulled first.
+    cooldown:
+      default-days: 7
     groups:
       astro:
         patterns:
@@ -31,6 +35,15 @@ updates:
           - happy-dom
 
   - package-ecosystem: github-actions
-    directory: /
+    # The workflows and the composite setup action.
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - '*'
