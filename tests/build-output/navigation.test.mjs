@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest';
+import { builtPages, count, readBuilt } from './helpers.mjs';
+
+/** The inner HTML of each `<nav aria-label="…">` with that label. */
+function navs(html, label) {
+  return [
+    ...html.matchAll(new RegExp(`<nav [^>]*aria-label="${label}"[^>]*>(.*?)</nav>`, 'gs')),
+  ].map(([, inner]) => inner);
+}
+
+const docPages = builtPages().filter((page) => /^docs\/[^/]+\/index\.html$/.test(page));
+
+describe('site nav', () => {
+  it('is on every page', () => {
+    for (const page of builtPages()) {
+      expect(navs(readBuilt(page), 'Site'), page).toHaveLength(1);
+    }
+  });
+
+  it('links Home, every doc in order, then About', () => {
+    const [nav] = navs(readBuilt('index.html'), 'Site');
+    const labels = [...nav.matchAll(/<a href="\/[^>]*>\s*([^<]*?)\s*<\/a>/g)].map(
+      ([, label]) => label,
+    );
+    expect(labels).toEqual([
+      'Home',
+      'Getting started',
+      'Diagram gallery',
+      'MDX components',
+      'About',
+    ]);
+  });
+
+  it('ends with a GitHub link that opens in a new tab', () => {
+    const [nav] = navs(readBuilt('index.html'), 'Site');
+    expect(nav).toMatch(
+      /<a href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter" target="_blank" rel="noopener noreferrer"[^>]*>.*<span[^>]*>GitHub<\/span>\s*<\/a>\s*<\/li>\s*<\/ul>\s*$/s,
+    );
+  });
+
+  it.each([
+    ['index.html', 'Home'],
+    ['docs/getting-started/index.html', 'Getting started'],
+    ['docs/diagram-gallery/index.html', 'Diagram gallery'],
+    ['about/index.html', 'About'],
+  ])('marks %s as the current page', (page, label) => {
+    const [nav] = navs(readBuilt(page), 'Site');
+    expect(nav).toMatch(new RegExp(`aria-current="page"[^>]*>\\s*${label}\\s*<`));
+    expect(count(nav, /aria-current=/g)).toBe(1);
+  });
+
+  it('has an icon menu button named "Menu" for assistive tech', () => {
+    const button = readBuilt('index.html').match(
+      /<button type="button" aria-controls="site-nav"[^>]*>(.*?)<\/button>/s,
+    )?.[1];
+    expect(button).toBeDefined();
+    expect(button).toMatch(/<span class="sr-only">Menu<\/span>/);
+    expect(count(button, /<svg aria-hidden="true"/g)).toBe(2);
+  });
+
+  it('has a skip link to <main>', () => {
+    const html = readBuilt('index.html');
+    expect(html).toContain('href="#main"');
+    expect(html).toMatch(/<main id="main"/);
+  });
+});
+
+describe('"On this page" nav', () => {
+  it('covers every doc page', () => {
+    expect(docPages.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(docPages)('%s has it as a sidebar and a collapsible block', (page) => {
+    const html = readBuilt(page);
+    expect(navs(html, 'On this page')).toHaveLength(2);
+    expect(html).toMatch(/<details[^>]*>\s*<summary[^>]*>On this page<\/summary>/);
+    expect(html).toMatch(/<aside class="hidden lg:block">/);
+  });
+
+  it.each(docPages)('%s links only to headings that exist', (page) => {
+    const html = readBuilt(page);
+    const ids = new Set([...html.matchAll(/<h[23][^>]* id="([^"]+)"/g)].map(([, id]) => id));
+    const [toc] = navs(html, 'On this page');
+    const targets = [...toc.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
+    expect(targets.length).toBeGreaterThan(0);
+    expect(targets).toEqual([...ids]);
+  });
+
+  it('lists all 14 sections of the diagram gallery', () => {
+    const [toc] = navs(readBuilt('docs/diagram-gallery/index.html'), 'On this page');
+    expect(count(toc, /href="#/g)).toBe(14);
+  });
+});

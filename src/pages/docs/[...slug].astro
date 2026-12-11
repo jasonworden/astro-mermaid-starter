@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DocPage from '@/layouts/DocPage.astro';
+import { tocHeadings } from '@/lib/nav';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -8,9 +9,9 @@ export async function getStaticPaths() {
 }
 
 const { doc } = Astro.props;
-const { Content } = await render(doc);
+const { Content, headings } = await render(doc);
 ---
 
-<DocPage title={doc.data.title} description={doc.data.description}>
+<DocPage title={doc.data.title} description={doc.data.description} toc={tocHeadings(headings)}>
   <Content />
 </DocPage>

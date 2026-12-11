@@ -2,16 +2,20 @@
 import '@/styles/global.css';
 import MermaidRuntime from '@/components/MermaidRuntime.astro';
 import ThemeProvider from '@/components/ThemeProvider.astro';
-import ThemeToggle from '@/components/ThemeToggle.astro';
-import { withBase } from '@/lib/url';
+import SiteHeader from '@/components/SiteHeader.astro';
 import { siteConfig } from '@/site.config';
 
 interface Props {
   title: string;
   description?: string;
+  /**
+   * Let the content fill the page width at `lg` and up, to make room for a doc
+   * page's sidebar. Otherwise it keeps a 3xl reading width under the wider header.
+   */
+  wide?: boolean;
 }
 
-const { title, description = siteConfig.description } = Astro.props;
+const { title, description = siteConfig.description, wide = false } = Astro.props;
 ---
 
 <html lang="en">
@@ -23,13 +27,21 @@ const { title, description = siteConfig.description } = Astro.props;
     <ThemeProvider />
   </head>
   <body
-    class="mx-auto flex min-h-screen max-w-3xl flex-col bg-white px-4 text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-200"
+    class:list={[
+      'mx-auto flex min-h-screen max-w-3xl flex-col bg-white px-4 text-slate-800 antialiased lg:max-w-5xl dark:bg-slate-900 dark:text-slate-200',
+    ]}
   >
-    <header class="flex items-center justify-between py-4">
-      <a href={withBase('')} class="text-lg font-semibold">{siteConfig.title}</a>
-      <ThemeToggle />
-    </header>
-    <main class="flex-1 py-6">
+    <a
+      href="#main"
+      class="sr-only rounded bg-white px-3 py-2 font-medium focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 dark:bg-slate-800"
+      >Skip to content</a
+    >
+    <SiteHeader />
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={['w-full flex-1 py-6 focus:outline-none', !wide && 'lg:max-w-3xl']}
+    >
       <slot />
     </main>
     <footer class="py-6 text-sm text-slate-500 dark:text-slate-400">

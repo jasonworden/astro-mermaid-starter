@@ -20,6 +20,26 @@ those colors alongside the palette so the figure, caption and lightbox stay cons
 `src/site.config.ts` holds the site title and description, and `src/layouts/Base.astro` is the page
 shell to replace with your own layout.
 
+## Navigation
+
+The header links Home, then every doc in the docs collection, then About. Adding a doc adds its
+link; set `order` in its frontmatter to place it (docs without one come last, by file name), and
+the home page's doc list (`src/components/DocList.astro`) follows the same order. The fixed links
+live in the `links` array in `src/components/SiteHeader.astro`; pass each href through
+`withBase()`. A GitHub icon link ends the nav (the word "GitHub" in the narrow-screen menu); set
+`repoUrl` in `src/site.config.ts` to your repository, or remove it to drop the link. The current
+page's link gets `aria-current="page"` (`navCurrent()` in
+`src/lib/nav.ts`). Below the `lg` breakpoint
+`src/scripts/site-menu.ts` folds the links behind a hamburger menu button; without JavaScript they stay
+visible as a list.
+
+Doc pages get an "On this page" nav from the headings `render()` returns. `tocHeadings()` in
+`src/lib/nav.ts` keeps `h2` and `h3`; change it to list other levels. `src/layouts/DocPage.astro`
+shows the list as a sticky sidebar from `lg` up, letting the content use the full page width only
+then, and as a collapsed
+`<details>` above the content below that. A doc with no `h2` or `h3` gets neither, and keeps the
+narrow layout.
+
 ## Captions
 
 Captions are generated, not authored, so every diagram is described the same way. To change the
@@ -63,8 +83,8 @@ Everything is configured in `.markdownlint-cli2.mjs`:
   `src/content/**/*.mdx`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md` and
   `.github/**/*.md`. Add a path here to cover more Markdown.
 - `config` holds the markdownlint rule settings. The template turns off line length (`MD013`),
-  inline HTML (`MD033`) and first-line heading (`MD041`) and allows hard tabs in code blocks
-  (`MD010`).
+  inline HTML (`MD033`) and first-line heading (`MD041`), allows hard tabs in code blocks
+  (`MD010`), and allows repeated headings in different sections (`MD024`), as the changelog needs.
 - `customRules: mermaid` registers the `recommended` Mermaid rules from
   `@mermaid-lint/markdownlint`. To enable every check, including the off-by-default ones such as
   `mermaid-no-orphan-nodes` and `mermaid-format`, import the named `all` export instead:

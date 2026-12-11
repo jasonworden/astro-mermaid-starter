@@ -38,6 +38,30 @@ html[data-theme='dark'] {
   --diagram-surface: var(--mermaid-lightbox-bg);
 }
 
+/* Visible keyboard focus on every interactive element, in both themes. */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+html[data-theme='dark'] :focus-visible {
+  outline-color: #60a5fa;
+}
+
+/* Site nav: once site-menu.ts has upgraded the header (data-enhanced), screens
+   narrower than `lg` hide the links until the menu button opens them. Without JS the
+   links stay visible. */
+@media (width < 64rem) {
+  site-menu[data-enhanced]:not([data-open]) #site-nav {
+    display: none;
+  }
+}
+
+/* Leave a little room above a heading reached from "On this page". */
+.prose :is(h2, h3)[id] {
+  scroll-margin-top: 1.5rem;
+}
+
 /* Mermaid renders into <pre class="mermaid">. Draw the diagram directly on the
    page background and centre it. */
 pre.mermaid {
@@ -48,6 +72,12 @@ pre.mermaid {
   text-align: center;
   overflow-x: auto;
   cursor: zoom-in;
+}
+/* mermaid-lightbox pins the Enlarge button to the figure's top-right corner.
+   A diagram that fills the width (most of them on a phone) would sit under it,
+   so reserve a strip above the diagram for the button. */
+.mermaid-figure {
+  padding-top: 2.5rem;
 }
 /* Tailwind's preflight makes every svg display:block, so text-align on the
    <pre> can't centre it; auto inline margins do. */

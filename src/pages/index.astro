@@ -1,34 +1,75 @@
 ---
-import { getCollection } from 'astro:content';
+import DocList from '@/components/DocList.astro';
 import MermaidDiagram from '@/components/MermaidDiagram.astro';
 import Base from '@/layouts/Base.astro';
 import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
-const docs = (await getCollection('docs')).sort((a, b) => a.id.localeCompare(b.id));
+const benefits = [
+  {
+    title: 'Diagrams as text',
+    body: 'Write a diagram in a Markdown fence, right next to the prose it explains. It diffs, reviews and versions like the rest of your docs, with no image exports to keep in sync.',
+  },
+  {
+    title: 'Broken diagrams never ship',
+    body: 'Every fence is checked before it ships, so a syntax error fails the lint step and CI with its line and column instead of reaching readers as an error box.',
+  },
+  {
+    title: 'Readable in light and dark',
+    body: 'A tuned palette for both themes, which follows the theme toggle without a reload and fixes the dark-mode gaps in Mermaid’s defaults.',
+  },
+  {
+    title: 'Zoom into the detail',
+    body: 'Every diagram has an Enlarge button that opens a zoomable view, so large diagrams stay usable on a phone.',
+  },
+  {
+    title: 'Consistent without effort',
+    body: 'Prettier formats diagram source, and every figure gets a generated caption that links to the Mermaid docs for its type.',
+  },
+  {
+    title: 'Ready to build on',
+    body: 'Astro 7, Tailwind, MDX, tests against the built HTML, CI and a single verify command, all wired up and kept small.',
+  },
+];
 ---
 
 <Base title={siteConfig.title}>
-  <h1 class="text-3xl font-bold">{siteConfig.title}</h1>
-  <p class="mt-4">{siteConfig.description}</p>
+  <h1 class="text-3xl font-bold sm:text-4xl">{siteConfig.title}</h1>
+  <p class="mt-4 text-lg">
+    Write Mermaid diagrams as plain text beside your prose, and publish them as polished, themed,
+    zoomable figures. Broken diagrams are caught before they reach a reader.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a
+      href={withBase('docs/getting-started/')}
+      class="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 dark:text-slate-900"
+      >Get started</a
+    >
+    <a
+      href={withBase('docs/diagram-gallery/')}
+      class="rounded border border-slate-300 px-4 py-2 font-medium hover:border-blue-600 hover:text-blue-600 dark:border-slate-600 dark:hover:border-blue-400 dark:hover:text-blue-400"
+      >See the diagram gallery</a
+    >
+  </div>
 
-  <h2 class="mt-8 text-xl font-semibold">Docs</h2>
-  <ul class="mt-2 list-disc pl-6">
+  <h2 class="mt-12 text-xl font-semibold">How it works</h2>
+  <MermaidDiagram
+    code={`flowchart LR
+  Markdown --> Lint --> Build --> Site`}
+  />
+
+  <h2 class="mt-12 text-xl font-semibold">Why use it</h2>
+  <ul class="mt-4 grid gap-6 sm:grid-cols-2">
     {
-      docs.map((doc) => (
+      benefits.map(({ title, body }) => (
         <li>
-          <a class="underline" href={withBase(`docs/${doc.id}/`)}>
-            {doc.data.title}
-          </a>
-          : {doc.data.description}
+          <h3 class="font-sans font-semibold">{title}</h3>
+          <p class="mt-1 text-slate-600 dark:text-slate-300">{body}</p>
         </li>
       ))
     }
   </ul>
 
-  <h2 class="mt-8 text-xl font-semibold">How it works</h2>
-  <MermaidDiagram
-    code={`flowchart LR
-  Markdown --> Lint --> Build --> Site`}
-  />
+  <h2 class="mt-12 text-xl font-semibold">Docs</h2>
+  <DocList />
 </Base>
