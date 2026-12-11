@@ -13,3 +13,6 @@ dist/
 
 # Machine-local Claude Code settings
 .claude/settings.local.json
+
+# lychee link-check cache
+.lycheecache

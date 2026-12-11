@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   hygiene:
-    name: hygiene (format + lint + astro check)
+    name: hygiene (format + lint + spelling + astro check)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,17 +34,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Not on npm. Locally: `brew bundle` (see Brewfile).
+      - name: Install typos
+        uses: taiki-e/install-action@v2
+        with:
+          tool: typos@1.53.0
+
       - name: Check formatting
         run: pnpm format:check
 
-      - name: Lint code and Markdown
+      - name: Lint code, CSS, Markdown and spelling
         run: pnpm lint
 
       - name: Astro check
         run: pnpm check
 
   site:
-    name: site (astro build)
+    name: site (astro build + links)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -68,6 +74,33 @@ jobs:
 
       - name: Check built output
         run: pnpm test:build-output
+
+      # Not on npm. Locally: `brew bundle` (see Brewfile).
+      - name: Install lychee
+        env:
+          LYCHEE_VERSION: 0.24.2
+          LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+        run: |
+          curl -sSfL -o lychee.tar.gz \
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  lychee.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/lychee"
+          tar -xzf lychee.tar.gz -C "$RUNNER_TEMP/lychee"
+          rm lychee.tar.gz
+          dirname "$(find "$RUNNER_TEMP/lychee" -type f -name lychee)" >> "$GITHUB_PATH"
+
+      - name: Restore link-check cache
+        uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+
+      - name: Check links
+        env:
+          # Raises GitHub's rate limit for github.com links.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm lint:links
 
   tests:
     name: tests (unit + lint rules)

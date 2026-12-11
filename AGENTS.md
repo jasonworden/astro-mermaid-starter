@@ -28,18 +28,20 @@ small, generic and free of personal content, themes, analytics and deploy config
 
 ## Commands
 
-Node 26 or newer and pnpm 10 are required.
+Node 26 or newer and pnpm 10 are required. typos and lychee (spelling and link checks) are not on
+npm: `brew bundle` installs them from the `Brewfile`.
 
-| Command                  | Purpose                                             |
-| ------------------------ | --------------------------------------------------- |
-| `pnpm dev`               | Dev server.                                         |
-| `pnpm build`             | Build to `dist/`.                                   |
-| `pnpm format`            | Format everything, diagram source included.         |
-| `pnpm lint`              | ESLint plus markdownlint (with Mermaid validation). |
-| `pnpm check`             | `astro check`.                                      |
-| `pnpm test`              | Unit tests.                                         |
-| `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.      |
-| `pnpm verify`            | Everything CI runs. Run it before opening a PR.     |
+| Command                  | Purpose                                                              |
+| ------------------------ | -------------------------------------------------------------------- |
+| `pnpm dev`               | Dev server.                                                          |
+| `pnpm build`             | Build to `dist/`.                                                    |
+| `pnpm format`            | Format everything, diagram source included.                          |
+| `pnpm lint`              | ESLint, Stylelint, markdownlint (with Mermaid validation) and typos. |
+| `pnpm lint:links`        | lychee over `dist/` and the docs; run `pnpm build` first.            |
+| `pnpm check`             | `astro check`.                                                       |
+| `pnpm test`              | Unit tests.                                                          |
+| `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.                       |
+| `pnpm verify`            | Everything CI runs. Run it before opening a PR.                      |
 
 For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test.ts`.
 
@@ -58,6 +60,9 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
   whitespace.
 - Pin Mermaid's layout, look and flowchart sizing in `mermaid-theme.ts`; the palette is tuned for
   them.
+- ESLint uses type-aware typescript-eslint rules for TS. Fix a `no-floating-promises` or
+  `no-unsafe-*` report with a type or an `await` rather than disabling the rule.
+- Add a real word that typos flags to `[default.extend-words]` in `_typos.toml`.
 - Prettier settings are in `prettier.config.mjs` (single quotes, 100 columns, double quotes in
   Markdown). Do not reformat unrelated files.
 - Write tests for behavior changes. Plugin and script tests sit next to the code; rendered-HTML

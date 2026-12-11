@@ -1,0 +1,8 @@
+# Link check for the built site and the repository's Markdown: https://lychee.cli.rs
+# Run `pnpm build` first; `pnpm lint:links` checks dist/.
+cache = true
+max_cache_age = "1d"
+max_retries = 3
+# 429: rate limited, not broken.
+accept = ["200..=299", "429"]
+exclude = ['^https?://localhost', '^https?://127\.0\.0\.1']

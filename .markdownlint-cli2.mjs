@@ -17,6 +17,8 @@ export default {
   config: {
     default: true,
     MD013: false,
+    // Keep a Changelog repeats Added/Changed/Fixed under each release.
+    MD024: { siblings_only: true },
     MD010: { code_blocks: false },
     MD033: false,
     MD041: false,

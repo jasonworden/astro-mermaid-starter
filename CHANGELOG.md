@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Stylelint (`pnpm lint:styles`), a typos spell check (`pnpm lint:spelling`) and a lychee link check
+  of the built site (`pnpm lint:links`), all in `pnpm verify` and CI. A `Brewfile` installs typos
+  and lychee.
+
+### Changed
+
+- ESLint uses type-aware typescript-eslint rules (`recommendedTypeChecked`) for TS files.
+- The pre-commit hook runs lint-staged on staged files instead of checking the whole tree.
+
 ### Fixed
 
 - `MermaidDiagram` captions no longer underline a trailing space after the keyword: the
