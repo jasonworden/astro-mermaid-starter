@@ -1,0 +1,90 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+// Mock mermaid before any import so module side-effects don't call real mermaid.
+vi.mock('mermaid', () => ({
+  default: {
+    initialize: vi.fn(),
+    run: vi.fn().mockResolvedValue(undefined),
+  },
+}));
+
+import { currentMode, DARK_VARS, LIGHT_VARS, sectionScale } from './mermaid-theme';
+
+afterEach(() => {
+  document.documentElement.removeAttribute('data-theme');
+});
+
+describe('sectionScale', () => {
+  it('produces 12 cScale entries', () => {
+    const result = sectionScale('#fff', '#000');
+    for (let i = 0; i < 12; i++) {
+      expect(result[`cScale${i}`]).toBe('#fff');
+    }
+  });
+
+  it('produces 12 cScaleLabel entries', () => {
+    const result = sectionScale('#fff', '#000');
+    for (let i = 0; i < 12; i++) {
+      expect(result[`cScaleLabel${i}`]).toBe('#000');
+    }
+  });
+
+  it('returns exactly 24 keys', () => {
+    expect(Object.keys(sectionScale('#a', '#b'))).toHaveLength(24);
+  });
+});
+
+describe('LIGHT_VARS', () => {
+  it('has required mermaid theming keys', () => {
+    const required = [
+      'background',
+      'primaryColor',
+      'primaryBorderColor',
+      'primaryTextColor',
+      'textColor',
+      'lineColor',
+    ];
+    for (const key of required) {
+      expect(LIGHT_VARS, `missing key: ${key}`).toHaveProperty(key);
+    }
+  });
+});
+
+describe('DARK_VARS', () => {
+  it('has required mermaid theming keys', () => {
+    const required = [
+      'background',
+      'primaryColor',
+      'primaryBorderColor',
+      'primaryTextColor',
+      'textColor',
+      'lineColor',
+    ];
+    for (const key of required) {
+      expect(DARK_VARS, `missing key: ${key}`).toHaveProperty(key);
+    }
+  });
+
+  it('includes sectionScale entries (cScale0..11 and cScaleLabel0..11)', () => {
+    for (let i = 0; i < 12; i++) {
+      expect(DARK_VARS).toHaveProperty(`cScale${i}`);
+      expect(DARK_VARS).toHaveProperty(`cScaleLabel${i}`);
+    }
+  });
+});
+
+describe('currentMode', () => {
+  it("returns 'light' when data-theme is absent", () => {
+    expect(currentMode()).toBe('light');
+  });
+
+  it("returns 'dark' when data-theme is 'dark'", () => {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    expect(currentMode()).toBe('dark');
+  });
+
+  it("returns 'light' when data-theme is 'light'", () => {
+    document.documentElement.setAttribute('data-theme', 'light');
+    expect(currentMode()).toBe('light');
+  });
+});

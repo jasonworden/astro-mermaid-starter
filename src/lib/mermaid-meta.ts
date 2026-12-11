@@ -56,7 +56,7 @@ export function diagramMeta(source: string): { label: string; docUrl: string } {
 
 /**
  * Attributes of the button that opens a diagram in the lightbox (see
- * mermaid-interactions.ts), named after the diagram's type. The button sits in
+ * src/scripts/mermaid-interactions.ts), named after the diagram's type. The button sits in
  * the diagram's top-right corner and stays hidden until Mermaid has drawn the
  * diagram; its icon comes from CSS. Plain attribute names, so the Mermaid
  * Markdown plugin can pass them to Sätteri as `hProperties` and the

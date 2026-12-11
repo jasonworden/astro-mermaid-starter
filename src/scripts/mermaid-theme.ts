@@ -1,0 +1,140 @@
+const FONT_FAMILY =
+  'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+// Multi-section diagrams (timeline, journey, pie…) colour each section from a
+// cScale<N> background / cScaleLabel<N> foreground pair. Mermaid's base theme
+// only defines the first several slots, so a diagram with many sections — e.g.
+// a 9-entry timeline — falls back to a default light fill on the overflow
+// sections while the label stays light, rendering unreadable light-on-light in
+// dark mode. Pin all 12 slots to one on-theme surface/label pair so the diagram
+// stays consistent and legible regardless of how many sections it has.
+export function sectionScale(bkg: string, label: string): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (let i = 0; i < 12; i++) {
+    vars[`cScale${i}`] = bkg;
+    vars[`cScaleLabel${i}`] = label;
+  }
+  return vars;
+}
+
+// Diagrams render on a transparent container (see global.css), so they inherit
+// the page background. These variables keep arrows, labels, and node text
+// readable in each mode and use a pink/green accent palette rather
+// than mermaid's stock blue. Colours are hex because mermaid's theming engine
+// (khroma) cannot parse oklch().
+export const LIGHT_VARS: Record<string, string> = {
+  background: 'transparent',
+  primaryColor: '#f3eef7',
+  primaryBorderColor: '#c24c66',
+  primaryTextColor: '#2b2e33',
+  secondaryColor: '#e7f1ec',
+  secondaryBorderColor: '#5d8682',
+  tertiaryColor: '#f5f5f8',
+  tertiaryBorderColor: '#5d8682',
+  mainBkg: '#f3eef7',
+  nodeBorder: '#c24c66',
+  lineColor: '#566066',
+  textColor: '#2b2e33',
+  edgeLabelBackground: '#f5f5f8',
+  clusterBkg: '#f0f0f4',
+  clusterBorder: '#c24c66',
+  titleColor: '#2b2e33',
+};
+
+export const DARK_VARS: Record<string, string> = {
+  background: 'transparent',
+  primaryColor: '#2b2f37',
+  primaryBorderColor: '#5dc49b',
+  primaryTextColor: '#d3d6db',
+  secondaryColor: '#2f3a39',
+  secondaryBorderColor: '#db8ab0',
+  tertiaryColor: '#262b33',
+  tertiaryBorderColor: '#5dc49b',
+  mainBkg: '#2b2f37',
+  nodeBorder: '#5dc49b',
+  lineColor: '#9aa4ac',
+  textColor: '#d3d6db',
+  edgeLabelBackground: '#22262e',
+  clusterBkg: '#262b33',
+  clusterBorder: '#5dc49b',
+  titleColor: '#d3d6db',
+  // Uniform dark section surface + light label so timeline/journey sections
+  // match the other diagram nodes and never go light-on-light.
+  ...sectionScale('#2b2f37', '#d3d6db'),
+};
+
+// Space in pixels above and below subgraph titles ("CONTROL CLIENTS"). Mermaid's
+// default of 0 puts the title right on top of the first row of nodes; this
+// is layout space, so it has to come from Mermaid rather than CSS.
+export const SUBGRAPH_TITLE_MARGIN = { top: 4, bottom: 16 };
+
+export function currentMode(): 'dark' | 'light' {
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+// Serialize renders: mermaid.run() mutates the diagram nodes, so two
+// overlapping calls (e.g. fast theme toggles) corrupt each other's input and
+// throw "Syntax error in text". Only one render runs at a time; a request
+// that arrives mid-render is coalesced and applied afterwards.
+let rendering = false;
+let pendingMode: 'dark' | 'light' | null = null;
+
+async function renderMermaid(mode: 'dark' | 'light') {
+  if (rendering) {
+    pendingMode = mode;
+    return;
+  }
+  rendering = true;
+  const nodes = document.querySelectorAll<HTMLPreElement>('pre.mermaid');
+  if (nodes.length) {
+    // Restore each diagram's raw source before re-rendering so the toggle
+    // can switch themes repeatedly without a page reload. Use textContent
+    // (not innerHTML) so arrow syntax like `-->` is never HTML-parsed.
+    nodes.forEach((el) => {
+      el.removeAttribute('data-processed');
+      el.textContent = el.getAttribute('data-diagram') || el.textContent || '';
+    });
+    try {
+      // Loaded on demand so pages without diagrams never download the library.
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({
+        startOnLoad: false,
+        // Mermaid 12 made ELK and the `neo` look the defaults. Pin the
+        // Mermaid 11 layout and look: the palette below was tuned for them,
+        // and ELK is a separate chunk the page would otherwise download.
+        layout: 'dagre',
+        look: 'classic',
+        // Mermaid 12 also wraps flowchart labels at 120px (was 200px) and
+        // widens every node to at least 120px, which makes our diagrams
+        // much taller and narrower. Keep the Mermaid 11 sizing.
+        flowchart: {
+          wrappingWidth: 200,
+          minNodeWidth: 0,
+          subGraphTitleMargin: SUBGRAPH_TITLE_MARGIN,
+        },
+        theme: 'base',
+        fontFamily: FONT_FAMILY,
+        themeVariables: mode === 'dark' ? DARK_VARS : LIGHT_VARS,
+      });
+      await mermaid.run({ querySelector: 'pre.mermaid' });
+    } catch {
+      // A failed load or render leaves the source in place; the next toggle retries.
+    }
+  }
+  rendering = false;
+  if (pendingMode !== null && pendingMode !== mode) {
+    const next = pendingMode;
+    pendingMode = null;
+    void renderMermaid(next);
+  } else {
+    pendingMode = null;
+  }
+}
+
+void renderMermaid(currentMode());
+
+// The ThemeToggle dispatches `theme-change`; re-render to match.
+document.addEventListener('theme-change', (e) => {
+  const theme = (e as CustomEvent<{ theme: string }>).detail?.theme;
+  void renderMermaid(theme === 'dark' ? 'dark' : 'light');
+});

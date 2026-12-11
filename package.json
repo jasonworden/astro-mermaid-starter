@@ -24,14 +24,16 @@
     "@astrojs/mdx": "8.2.0",
     "@tailwindcss/vite": "4.3.3",
     "astro": "7.5.0",
+    "mermaid": "^12.4.1",
+    "mermaid-lightbox": "^0.3.0",
     "satteri": "^0.11.7",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@mermaid-lint/markdownlint": "^0.67.0",
-    "@mermaid-lint/prettier-plugin": "^0.67.0",
+    "@mermaid-lint/markdownlint": "^0.68.0",
+    "@mermaid-lint/prettier-plugin": "^0.68.0",
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",

@@ -1,0 +1,15 @@
+---
+// Client-side Mermaid runtime: renders `pre.mermaid` diagrams with a light/dark
+// palette (re-rendering on the theme toggle) and provides the enlarged-view
+// dialog, which the mermaid-lightbox library adds to the page when it has a
+// diagram. Include once on any page that may contain diagrams. The mermaid
+// library itself is imported only when the page has a diagram. The diagram
+// markup, its Enlarge button and caption are produced elsewhere: by the Mermaid
+// Markdown plugin for Markdown, or by the MermaidDiagram component for
+// hand-authored pages.
+---
+
+<script>
+  import '../scripts/mermaid-theme';
+  import '../scripts/mermaid-interactions';
+</script>

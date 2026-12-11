@@ -20,6 +20,12 @@ importers:
       astro:
         specifier: 7.5.0
         version: 7.5.0(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(jiti@2.7.0)(yaml@2.9.1)
+      mermaid:
+        specifier: ^12.4.1
+        version: 12.4.1
+      mermaid-lightbox:
+        specifier: ^0.3.0
+        version: 0.3.0(mermaid@12.4.1)
       satteri:
         specifier: ^0.11.7
         version: 0.11.7
@@ -34,11 +40,11 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0))
       '@mermaid-lint/markdownlint':
-        specifier: ^0.67.0
-        version: 0.67.0(markdownlint@0.42.2)
+        specifier: ^0.68.0
+        version: 0.68.0(markdownlint@0.42.2)
       '@mermaid-lint/prettier-plugin':
-        specifier: ^0.67.0
-        version: 0.67.0(prettier@3.10.2)
+        specifier: ^0.68.0
+        version: 0.68.0(prettier@3.10.2)
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.12
@@ -639,18 +645,18 @@ packages:
     resolution: {integrity: sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA==}
     engines: {node: '>=22.12.0'}
 
-  '@mermaid-lint/core@0.67.0':
-    resolution: {integrity: sha512-fzOxSwFvzKOE3mauy7f+TTUPWr3DKBZfq233zePFG/oEaTstPQ7ezbbr62FnLRaKUEJJujajz/HheIIoAYLc9w==}
+  '@mermaid-lint/core@0.68.0':
+    resolution: {integrity: sha512-4Mx3JTHj75X9XfktHWmxVGQj1dS8BDreL0yStR+AkkIOkGp7u4yGO06UDqwvylD8AXp6IjX+k2QiKb+HxTYLcA==}
     engines: {node: '>=22.12.0'}
 
-  '@mermaid-lint/markdownlint@0.67.0':
-    resolution: {integrity: sha512-7mQaRdMqOP7M7QeQNCmlzoQ19wJAFubBHuoxnbmjwa2RtxnuMrG/E7TNVamJXJGYnNMugUpN0h1RUQrlmbVDyQ==}
+  '@mermaid-lint/markdownlint@0.68.0':
+    resolution: {integrity: sha512-XsdMm/2UlpRtSNP08eZGH/URfw2Opsmn1GPqeZP9eJXfMTfkDp0LB0qjgie4uSaK1et9KP7FVUQdN6+RVX2vYw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       markdownlint: '>=0.37.0'
 
-  '@mermaid-lint/prettier-plugin@0.67.0':
-    resolution: {integrity: sha512-QT74n0HAWhvJCzaCwL+KjVD8l+UxmbNr72pVlKbPqv5ZT/Yv+Z3diVbrWRmwwlBu+QHhPLxyhm2Wftj8KrtP2w==}
+  '@mermaid-lint/prettier-plugin@0.68.0':
+    resolution: {integrity: sha512-NXB3FAXx//kkOF1U5cZ3wnTUN9UxFM6b90hpWOtRk0tlzdoCpX1qtZZjoBLaJxY2eMjaAg0nV+eBglHKb7yuoA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       prettier: ^3.0.0
@@ -2291,6 +2297,14 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
+  mermaid-lightbox@0.3.0:
+    resolution: {integrity: sha512-RG8lGWs2ELRDy0fo3ui+DkjgoUGEZxpsfWzSe8ofTNYbIdE61G/7ZQgy7DHucG+d79IIjhMHvdc1m1ps4A5MLQ==}
+    peerDependencies:
+      mermaid: ^11.0.0 || ^12.0.0
+    peerDependenciesMeta:
+      mermaid:
+        optional: true
+
   mermaid@12.4.1:
     resolution: {integrity: sha512-8uCLCSeow+N6CrNzAB54lbNFipC1DOPXZeOTeSlfvJaNUohg0A9eebmJNxs4Ik/OyEDqmF2thvyCzkwkmNnTtg==}
     engines: {node: '>=22.12.0'}
@@ -3795,7 +3809,7 @@ snapshots:
     dependencies:
       '@chevrotain/types': 13.2.0
 
-  '@mermaid-lint/core@0.67.0':
+  '@mermaid-lint/core@0.68.0':
     dependencies:
       '@mermanjs/web-analysis': 0.12.2
       dompurify: 3.5.1
@@ -3809,9 +3823,9 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@mermaid-lint/markdownlint@0.67.0(markdownlint@0.42.2)':
+  '@mermaid-lint/markdownlint@0.68.0(markdownlint@0.42.2)':
     dependencies:
-      '@mermaid-lint/core': 0.67.0
+      '@mermaid-lint/core': 0.68.0
       markdownlint: 0.42.2
     transitivePeerDependencies:
       - bufferutil
@@ -3819,9 +3833,9 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@mermaid-lint/prettier-plugin@0.67.0(prettier@3.10.2)':
+  '@mermaid-lint/prettier-plugin@0.68.0(prettier@3.10.2)':
     dependencies:
-      '@mermaid-lint/core': 0.67.0
+      '@mermaid-lint/core': 0.68.0
       prettier: 3.10.2
     transitivePeerDependencies:
       - bufferutil
@@ -5569,6 +5583,10 @@ snapshots:
   mdurl@2.1.0: {}
 
   merge2@1.4.1: {}
+
+  mermaid-lightbox@0.3.0(mermaid@12.4.1):
+    optionalDependencies:
+      mermaid: 12.4.1
 
   mermaid@12.4.1:
     dependencies:

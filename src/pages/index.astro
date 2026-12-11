@@ -1,19 +1,9 @@
 ---
-import '@/styles/global.css';
+import Base from '@/layouts/Base.astro';
 import { siteConfig } from '@/site.config';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={siteConfig.description} />
-    <title>{siteConfig.title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{siteConfig.title}</h1>
-      <p>{siteConfig.description}</p>
-    </main>
-  </body>
-</html>
+<Base title={siteConfig.title}>
+  <h1 class="text-3xl font-bold">{siteConfig.title}</h1>
+  <p class="mt-4">{siteConfig.description}</p>
+</Base>
