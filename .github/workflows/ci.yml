@@ -17,6 +17,7 @@ jobs:
   hygiene:
     name: hygiene (format + lint + astro check)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -45,6 +46,7 @@ jobs:
   site:
     name: site (astro build)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -70,6 +72,7 @@ jobs:
   tests:
     name: tests (unit + lint rules)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -93,9 +96,11 @@ jobs:
   # (a skipped or cancelled job also fails it).
   ci:
     name: ci
+    # Keep always(): without it a failed need skips this job, and a skipped job reports no result.
     if: always()
     needs: [hygiene, site, tests]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Require all jobs to succeed
         env:

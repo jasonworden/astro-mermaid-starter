@@ -19,7 +19,8 @@ function lint(file) {
   }
 }
 
-describe('markdownlint Mermaid gate', () => {
+// Each case spawns markdownlint-cli2 through pnpm, which can be slow on a cold machine.
+describe('markdownlint Mermaid gate', { timeout: 30_000 }, () => {
   it('rejects a Markdown file with invalid Mermaid syntax', () => {
     const fixture = 'tests/lint/fixtures/broken-mermaid.md';
     const { status, output } = lint(fixture);
@@ -30,7 +31,7 @@ describe('markdownlint Mermaid gate', () => {
 
   it('accepts the diagram gallery', () => {
     const { status, output } = lint('src/content/docs/diagram-gallery.md');
-    expect(output).toContain('Linting: 1 file\n');
+    expect(output).toMatch(/Linting: 1 file/);
     expect(output).not.toContain('mermaid-syntax');
     expect(status).toBe(0);
   });

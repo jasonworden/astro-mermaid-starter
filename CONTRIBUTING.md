@@ -23,7 +23,9 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm install` also sets up a Husky pre-commit hook that runs `pnpm format:check` and `pnpm lint`.
+`pnpm install` also sets up a Husky pre-commit hook that runs `pnpm format:check` and `pnpm lint`
+over the whole tree, not only the staged files, so a commit fails while any file is unformatted or
+has a lint error.
 
 ## Make a change
 

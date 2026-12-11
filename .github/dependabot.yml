@@ -21,6 +21,10 @@ updates:
           - '@eslint/*'
           - typescript-eslint
           - 'prettier*'
+      tailwind:
+        patterns:
+          - tailwindcss
+          - '@tailwindcss/*'
       test:
         patterns:
           - vitest
