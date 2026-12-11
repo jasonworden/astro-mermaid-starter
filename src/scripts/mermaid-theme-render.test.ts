@@ -119,4 +119,14 @@ describe('diagram rendering', () => {
       }),
     );
   });
+
+  it("sets label weight inside Mermaid's own CSS, so labels are measured at it", async () => {
+    document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
+    await import('./mermaid-theme');
+    const mermaid = await loadMermaid();
+    await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
+    expect(mermaid.initialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({ themeCSS: expect.stringContaining('font-weight: 500') }),
+    );
+  });
 });

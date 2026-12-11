@@ -191,6 +191,13 @@ async function renderMermaid(mode: 'dark' | 'light') {
         },
         theme: 'base',
         fontFamily: FONT_FAMILY,
+        // Medium-weight labels: the regular weight reads thin at diagram sizes,
+        // especially light on dark. Set here, in the CSS Mermaid scopes to each
+        // SVG, because Mermaid measures labels before the SVG reaches the page;
+        // a page stylesheet would apply after measuring and clip the labels.
+        // Mermaid 12 parses this as a stylesheet, so it needs selectors; it
+        // scopes them to the diagram. <b>/<strong> labels stay bold.
+        themeCSS: 'text, tspan, span, p { font-weight: 500; }',
         themeVariables: mode === 'dark' ? DARK_VARS : LIGHT_VARS,
       });
       await mermaid.run({ querySelector: 'pre.mermaid' });

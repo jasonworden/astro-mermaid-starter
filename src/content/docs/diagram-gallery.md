@@ -91,17 +91,17 @@ gantt
 
 ## Mindmap
 
-Indentation is syntax in a mindmap, and labels in quotes can contain characters such as `&` and
-`<`.
+Indentation is syntax in a mindmap: each level is one step further in. Labels are plain text and
+can contain characters such as `&` and `<`.
 
 ```mermaid
 mindmap
   root((Docs))
     Authoring
       Markdown
-      "MDX & components"
+      MDX & components
     Checks
-      "Lint < build"
+      Lint < build
       Tests
 ```
 

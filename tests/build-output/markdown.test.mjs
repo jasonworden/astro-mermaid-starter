@@ -34,19 +34,19 @@ describe('built diagram gallery', () => {
         '  root((Docs))',
         '    Authoring',
         '      Markdown',
-        '      &quot;MDX &amp; components&quot;',
+        '      MDX &amp; components',
         '    Checks',
-        '      &quot;Lint < build&quot;',
+        '      Lint < build',
         '      Tests',
       ]);
     });
 
-    it('escapes quotes and ampersands in the attribute, and shows the code as text', () => {
-      expect(mindmap).toContain('&quot;MDX &amp; components&quot;');
+    it('escapes ampersands in the attribute, and shows the code as text', () => {
+      expect(mindmap).toContain('MDX &amp; components');
       // Astro leaves `<` as is inside a quoted attribute; the visible copy escapes it.
-      expect(mindmap).toContain('&quot;Lint < build&quot;');
-      expect(html).toContain('      "MDX &amp; components"\n');
-      expect(html).toContain('      "Lint &lt; build"\n');
+      expect(mindmap).toContain('Lint < build');
+      expect(html).toContain('      MDX &amp; components\n');
+      expect(html).toContain('      Lint &lt; build\n');
     });
   });
 });

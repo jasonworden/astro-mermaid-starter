@@ -5,7 +5,13 @@
 Light and dark colors live in `src/scripts/mermaid-theme.ts` as `LIGHT_VARS` and `DARK_VARS`. They
 are Mermaid `themeVariables` for the `base` theme. Use hex colors: Mermaid's theming engine cannot
 parse `oklch()`. Timeline and journey diagrams use `cScale0` to `cScale11`, which `sectionScale()`
-pins to one surface and label pair so sections stay legible in dark mode.
+pins to one surface and label pair so sections stay legible in dark mode. Pie slices and git
+branches take their colors from `seriesColours()`, one set of eight distinct hues per theme.
+
+Diagram labels are set to medium weight (500) through Mermaid's `themeCSS` option in the same file,
+not in the page stylesheet: Mermaid measures labels before the SVG reaches the page, so a page rule
+would apply too late and clip them. `themeCSS` needs real selectors, because Mermaid 12 parses it as
+a stylesheet.
 
 The surrounding page styles are in `src/styles/global.css`: the `pre.mermaid` layout, the cluster
 title style, the caption and the `--mermaid-lightbox-*` variables for the enlarged view. Change
@@ -21,7 +27,8 @@ wording or markup, edit the paragraph the plugin builds in `src/plugins/mermaid.
 `<p class="mermaid-caption not-prose">` in `src/components/MermaidDiagram.astro`. Keep them in sync
 so Markdown and component diagrams read the same, and update the tests that check the caption. The
 figure and caption carry `not-prose` so the Tailwind Typography styles on Markdown pages leave them
-alone; keep that class if you change the markup.
+alone; keep that class if you change the markup. The diagram type renders as an upright code chip
+(`.mermaid-caption code` in `src/styles/global.css`).
 
 To change a label or its documentation link, or to support a new diagram type, edit
 `DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`. Labels read as "A &lt;label&gt; in Mermaid", so keep
