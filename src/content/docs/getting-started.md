@@ -88,9 +88,21 @@ pnpm exec playwright install chromium
 pnpm verify
 ```
 
-When you're ready to publish, `pnpm build` writes a static site to `dist/` that any static host can
-serve. See [Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) in the
-README for step-by-step Cloudflare and GitHub Pages setup.
+## Publish your site
+
+`pnpm build` writes a plain static site to `dist/`, so any static host can serve it. For a public
+GitHub repository, the quickest route is Cloudflare:
+
+1. Add Wrangler (`pnpm add -D wrangler`) and a short `wrangler.jsonc` that points Cloudflare at
+   `dist/`.
+2. In the Cloudflare dashboard, import your repository with Workers Builds, with `pnpm build` as the
+   build command.
+3. Require the `ci` check on `main` in your repository's settings, so only changes that pass it are
+   published.
+
+From then on, every push to `main` deploys, with no token to store. The
+[Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) section of the README
+links the full guide, with the exact files, GitHub Pages, and what to do for a private repository.
 
 ## Next steps
 
