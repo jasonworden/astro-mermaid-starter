@@ -104,7 +104,7 @@ describe('footer', () => {
   it('links About and the source repository', () => {
     expect(footer).toMatch(/<a [^>]*href="\/about\/"[^>]*>About<\/a>/);
     expect(footer).toMatch(
-      /<a [^>]*href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter"[^>]*target="_blank"/,
+      /<a [^>]*href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter"[^>]*target="_blank"[^>]*>\s*GitHub Source\s*<\/a>/,
     );
   });
 });
