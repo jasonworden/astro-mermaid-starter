@@ -8,8 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- An About page that describes the site's stack and checks, with an architecture diagram, and a
-  404 page. The home and About pages get the "On this page" sidebar, and the footer links Astro,
+- An About page that describes the site's stack and checks, with an architecture diagram and links
+  to further reading, and a 404 page. The home and About pages get the "On this page" sidebar, and the footer links Astro,
   Mermaid and mermaid-lint, plus About and the source repository. About moves from the header to
   the footer.
 - Site navigation: a header nav linking every doc and the GitHub repository (`repoUrl` in

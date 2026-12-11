@@ -15,6 +15,30 @@ const toc: TocItem[] = [
   { depth: 3, slug: 'checks', text: 'Checks: lint, format and test' },
   { depth: 3, slug: 'hosting', text: 'Hosting: anywhere static' },
   { depth: 2, slug: 'architecture', text: 'Architecture at a glance' },
+  { depth: 2, slug: 'further-reading', text: 'Further reading' },
+];
+
+const posts = [
+  {
+    title: 'Introducing astro-mermaid-starter',
+    href: 'https://jasonworden.com/blog/introducing-astro-mermaid-starter/',
+    body: 'why this template exists and what it gives you.',
+  },
+  {
+    title: 'Introducing mermaid-lint: Stop Shipping Broken Diagrams',
+    href: 'https://jasonworden.com/blog/introducing-mermaid-lint/',
+    body: 'the check that fails the build on a broken diagram.',
+  },
+  {
+    title: 'A Mermaid Formatter That Only Touches Whitespace',
+    href: 'https://jasonworden.com/blog/formatting-mermaid-diagrams/',
+    body: 'how diagram source is laid out consistently.',
+  },
+  {
+    title: 'Introducing mermaid-lightbox',
+    href: 'https://jasonworden.com/blog/introducing-mermaid-lightbox/',
+    body: 'the library behind the Enlarge button.',
+  },
 ];
 ---
 
@@ -87,4 +111,16 @@ const toc: TocItem[] = [
   pages --> checks
   checks --> build --> dist --> host --> browser`}
   />
+
+  <h2 id="further-reading">Further reading</h2>
+  <p>Posts by the template's author on the pieces it is built from:</p>
+  <ul>
+    {
+      posts.map(({ title, href, body }) => (
+        <li>
+          <a href={href} {...external} set:text={title} />: {body}
+        </li>
+      ))
+    }
+  </ul>
 </DocPage>
