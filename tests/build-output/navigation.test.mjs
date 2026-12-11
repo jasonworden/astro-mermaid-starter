@@ -9,7 +9,7 @@ function navs(html, label) {
 }
 
 const docPages = builtPages().filter((page) => /^docs\/[^/]+\/index\.html$/.test(page));
-const tocPages = ['index.html', ...docPages, 'about/index.html'];
+const tocPages = [...docPages, 'about/index.html'];
 
 describe('site nav', () => {
   it('is on every page', () => {

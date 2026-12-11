@@ -9,9 +9,13 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - An About page that describes the site's stack and checks, with an architecture diagram and links
-  to further reading, and a 404 page. The home and About pages get the "On this page" sidebar, and the footer links Astro,
+  to further reading, and a 404 page. The About page gets the "On this page" sidebar, and the footer links Astro,
   Mermaid and mermaid-lint, plus About and the source repository. About moves from the header to
   the footer.
+- A logo and favicon: the header shows a wordmark with each initial drawn as a small diagram
+  (`src/components/SiteLogo.astro`), and `public/favicon.svg` is the favicon.
+  `docs/customizing.md` says how to replace both. The home page gets its own headline and a card
+  grid for "Why use it", and uses the full page width without the "On this page" sidebar.
 - Site navigation: a header nav linking every doc and the GitHub repository (`repoUrl` in
   `src/site.config.ts`), with the current page marked, which folds into a hamburger menu button
   below `lg`; and an "On this page" list of each doc's `h2` and `h3` headings, as a sticky sidebar

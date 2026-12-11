@@ -1,8 +1,9 @@
 ---
-// Site header: title, global nav and theme toggle. Below `lg` the nav folds
+// Site header: logo, global nav and theme toggle. Below `lg` the nav folds
 // behind a menu button (see src/scripts/site-menu.ts); without JavaScript it
 // shows as a row of links under the title instead.
 import { getCollection } from 'astro:content';
+import SiteLogo from '@/components/SiteLogo.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { byDocOrder, navCurrent } from '@/lib/nav';
 import { withBase } from '@/lib/url';
@@ -21,7 +22,9 @@ const { pathname } = Astro.url;
 
 <header class="py-4">
   <site-menu class="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-4">
-    <a href={withBase('')} class="mr-auto text-base font-semibold sm:text-lg">{siteConfig.title}</a>
+    <a href={withBase('')} class="mr-auto text-lg text-slate-700 sm:text-2xl dark:text-slate-100"
+      ><SiteLogo /></a
+    >
     <nav id="site-nav" aria-label="Site" class="order-last w-full lg:order-none lg:w-auto">
       <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium max-lg:flex-col max-lg:py-2">
         {

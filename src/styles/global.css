@@ -29,9 +29,18 @@
   --mermaid-lightbox-text: var(--mermaid-text);
   /* Whatever sits behind a diagram: the page, or the enlarged panel below. */
   --diagram-surface: var(--mermaid-page);
+
+  /* The logo's three colours, also used for the home page's icons. Brighter
+     than the light diagram palette, which reads dull at small sizes. */
+  --logo-pink: #e23d78;
+  --logo-green: #0e9f8e;
+  --logo-amber: #f08c00;
 }
 html[data-theme='dark'] {
   color-scheme: dark;
+  --logo-pink: #e58fb5;
+  --logo-green: #5dc49b;
+  --logo-amber: #e8b858;
 }
 .mermaid-lightbox-inner {
   --diagram-surface: var(--mermaid-lightbox-bg);
