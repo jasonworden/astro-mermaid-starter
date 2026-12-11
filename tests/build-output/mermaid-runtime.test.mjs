@@ -40,7 +40,7 @@ describe('built Mermaid runtime', () => {
 // diagram markup and does not load any mermaid chunk itself, whether through a
 // script tag or a modulepreload link; only the runtime entry may be loaded.
 describe('built page without diagrams', () => {
-  const html = readBuilt('about/index.html');
+  const html = readBuilt('404.html');
 
   it('has no diagram markup', () => {
     expect(count(html, /<pre class="mermaid"/g)).toBe(0);

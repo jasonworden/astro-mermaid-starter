@@ -8,14 +8,13 @@ import { byDocOrder, navCurrent } from '@/lib/nav';
 import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
-// Home, every doc (ordered by frontmatter `order`), then About. Adding a doc
-// adds its link; edit this list to add or remove the fixed links. The GitHub
-// link after them comes from `repoUrl` in src/site.config.ts.
+// Home, then every doc (ordered by frontmatter `order`). Adding a doc adds its
+// link; edit this list to add or remove the fixed links. The GitHub link after
+// them comes from `repoUrl` in src/site.config.ts. About is in the footer.
 const docs = (await getCollection('docs')).sort(byDocOrder);
 const links = [
   { label: 'Home', href: withBase('') },
   ...docs.map((doc) => ({ label: doc.data.title, href: withBase(`docs/${doc.id}/`) })),
-  { label: 'About', href: withBase('about/') },
 ];
 const { pathname } = Astro.url;
 ---

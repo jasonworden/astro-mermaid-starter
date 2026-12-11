@@ -12,10 +12,8 @@ const docs = (await getCollection('docs')).sort(byDocOrder);
   {
     docs.map((doc) => (
       <li>
-        <a class="underline" href={withBase(`docs/${doc.id}/`)}>
-          {doc.data.title}
-        </a>
-        : {doc.data.description}
+        <a class="underline" href={withBase(`docs/${doc.id}/`)} set:text={doc.data.title} />:
+        {doc.data.description}
       </li>
     ))
   }
