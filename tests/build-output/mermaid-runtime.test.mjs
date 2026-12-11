@@ -127,7 +127,7 @@ describe('built diagram styles', () => {
   it('uses the palette variables for captions, subgraph titles and the lightbox', () => {
     const css = builtCss();
     expect(css).toMatch(/\.mermaid-caption\{[^}]*color:var\(--mermaid-line\)/);
-    expect(css).toMatch(/\.nodeLabel\{[^}]*color:var\(--mermaid-accent\)!important/);
+    expect(css).toMatch(/\.nodeLabel\{[^}]*color:var\(--mermaid-cluster-title\)!important/);
     expect(css).toMatch(/--mermaid-lightbox-bg:var\(--mermaid-page\)/);
   });
 });

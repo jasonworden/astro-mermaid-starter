@@ -54,6 +54,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Light-mode subgraph titles were 4.1:1 against the subgraph fill, under the 4.5:1 WCAG AA minimum.
+  A new `clusterTitle` palette role sets them to a darker pink (4.8:1), and the palette tests now
+  check the contrast of every text color against its background.
 - In dark mode, pie slice outlines and git label backgrounds matched an old page color rather than
   the slate-900 page, so they showed as faint outlines. The palette's dark `page` is now slate-900.
 - A site created with `pnpm create astro --template` no longer fails `pnpm format:check` and CI on

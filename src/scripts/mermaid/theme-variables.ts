@@ -33,6 +33,12 @@ export interface MermaidPalette {
   edgeLabel: string;
   /** Subgraph and cluster fill. */
   cluster: string;
+  /**
+   * Subgraph title text, on `cluster`. Page CSS only (through the
+   * `--mermaid-cluster-title` variable): it is often a darker `accent`, since
+   * small uppercase titles need 4.5:1 contrast with the subgraph fill.
+   */
+  clusterTitle: string;
   /** Gantt section bands, which alternate. */
   band: string;
   bandAlt: string;

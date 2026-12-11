@@ -20,6 +20,8 @@ export const LIGHT_PALETTE: MermaidPalette = {
   tertiaryBorder: '#5d8682',
   edgeLabel: '#f5f5f8',
   cluster: '#f0f0f4',
+  // A darker accent: #c24c66 is only 4.1:1 on the subgraph fill.
+  clusterTitle: '#b3405f',
   band: '#f5f5f8',
   bandAlt: '#ffffff',
   grid: '#d5d8dc',
@@ -51,6 +53,7 @@ export const DARK_PALETTE: MermaidPalette = {
   tertiaryBorder: '#5dc49b',
   edgeLabel: '#22262e',
   cluster: '#262b33',
+  clusterTitle: '#5dc49b',
   band: '#22262e',
   bandAlt: '#1b1e24',
   grid: '#3a4048',

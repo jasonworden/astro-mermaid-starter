@@ -22,6 +22,7 @@ const palette: MermaidPalette = {
   tertiaryBorder: '#000009',
   edgeLabel: '#00000a',
   cluster: '#00000b',
+  clusterTitle: '#00001a',
   band: '#00000c',
   bandAlt: '#00000d',
   grid: '#00000e',
