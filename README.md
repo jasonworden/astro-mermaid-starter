@@ -53,7 +53,7 @@ After creating your repository, replace the template's details with your own:
 - **Checks:** ESLint, `astro check`, Vitest unit tests, and build-output tests that inspect the
   built HTML.
 - **Automation:** a Husky pre-commit hook, GitHub Actions CI, CodeQL and Dependabot.
-- **Sample content:** a diagram gallery with examples of seven common diagram types, plus a getting
+- **Sample content:** a diagram gallery with examples of fourteen stable diagram types, plus a getting
   started page and an MDX page, under `src/content/docs/`.
 
 ## Scripts

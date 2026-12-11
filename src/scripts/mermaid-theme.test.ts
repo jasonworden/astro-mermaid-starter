@@ -114,6 +114,33 @@ describe('ER attribute rows', () => {
   });
 });
 
+describe('series colours (pie slices, git branches)', () => {
+  // Mermaid derives these from the node colours, which are deliberately close
+  // together, so slices and branches came out indistinguishable (and black in
+  // dark mode). Both palettes set one distinct series instead.
+  it.each([
+    ['LIGHT_VARS', LIGHT_VARS],
+    ['DARK_VARS', DARK_VARS],
+  ])('%s gives every pie slice and git branch a colour', (_name, vars) => {
+    for (let i = 1; i <= 12; i++) expect(vars, `pie${i}`).toHaveProperty(`pie${i}`);
+    for (let i = 0; i < 8; i++) {
+      expect(vars, `git${i}`).toHaveProperty(`git${i}`);
+      expect(vars, `gitBranchLabel${i}`).toHaveProperty(`gitBranchLabel${i}`);
+      expect(vars, `gitInv${i}`).toHaveProperty(`gitInv${i}`);
+    }
+  });
+
+  it.each([
+    ['LIGHT_VARS', LIGHT_VARS],
+    ['DARK_VARS', DARK_VARS],
+  ])('%s uses eight different colours for the first eight series', (_name, vars) => {
+    const pies = Array.from({ length: 8 }, (_, i) => vars[`pie${i + 1}`]);
+    const branches = Array.from({ length: 8 }, (_, i) => vars[`git${i}`]);
+    expect(new Set(pies).size).toBe(8);
+    expect(new Set(branches).size).toBe(8);
+  });
+});
+
 describe('DARK_VARS', () => {
   it('has required mermaid theming keys', () => {
     const required = [

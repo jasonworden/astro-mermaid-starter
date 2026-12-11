@@ -12,7 +12,7 @@ describe('built diagram gallery', () => {
 
   it('renders one pre.mermaid per Mermaid fence', () => {
     const fences = fencesIn('diagram-gallery.md');
-    expect(fences).toBe(7);
+    expect(fences).toBe(14);
     expect(count(html, /<pre class="mermaid" data-diagram="/g)).toBe(fences);
     expect(count(html, /<div class="mermaid-figure not-prose">/g)).toBe(fences);
     expect(count(html, /<button [^>]*class="mermaid-enlarge"/g)).toBe(fences);
@@ -21,7 +21,7 @@ describe('built diagram gallery', () => {
   it('captions each diagram with a link to the Mermaid docs', () => {
     expect(
       count(html, /<p class="mermaid-caption not-prose">A <a href="https:\/\/mermaid\.js\.org/g),
-    ).toBe(7);
+    ).toBe(fencesIn('diagram-gallery.md'));
   });
 
   describe('nested mindmap', () => {

@@ -22,6 +22,39 @@ export function sectionScale(bkg: string, label: string): Record<string, string>
 // readable in each mode and use a pink/green accent palette rather
 // than mermaid's stock blue. Colours are hex because mermaid's theming engine
 // (khroma) cannot parse oklch().
+/**
+ * Pie slices and git branches need clearly different colours. Mermaid derives
+ * them from the node colours, which are deliberately close, so slices came out
+ * indistinguishable and branches black in dark mode. Spread one series of eight
+ * hues over pie1..pie12 (repeating) and git0..git7.
+ */
+export function seriesColours(
+  series: readonly string[],
+  { onSeries, surface, text }: { onSeries: string; surface: string; text: string },
+): Record<string, string> {
+  const vars: Record<string, string> = {
+    pieOpacity: '1',
+    pieStrokeColor: surface,
+    pieOuterStrokeColor: surface,
+    pieSectionTextColor: onSeries,
+    pieTitleTextColor: text,
+    pieLegendTextColor: text,
+    commitLabelColor: text,
+    commitLabelBackground: surface,
+    tagLabelColor: text,
+    tagLabelBackground: surface,
+    tagLabelBorder: series[0] ?? text,
+  };
+  for (let i = 0; i < 12; i++) vars[`pie${i + 1}`] = series[i % series.length] ?? text;
+  for (let i = 0; i < 8; i++) {
+    const colour = series[i % series.length] ?? text;
+    vars[`git${i}`] = colour;
+    vars[`gitInv${i}`] = colour;
+    vars[`gitBranchLabel${i}`] = onSeries;
+  }
+  return vars;
+}
+
 export const LIGHT_VARS: Record<string, string> = {
   background: 'transparent',
   primaryColor: '#f3eef7',
@@ -55,6 +88,11 @@ export const LIGHT_VARS: Record<string, string> = {
   rowEven: '#f5f5f8',
   attributeBackgroundColorOdd: '#ffffff',
   attributeBackgroundColorEven: '#f5f5f8',
+  // Deep hues that hold white text and read on a white page.
+  ...seriesColours(
+    ['#c24c66', '#2f7f78', '#b0661c', '#4c63b6', '#8a4fb0', '#2e8a4e', '#b5477f', '#5f6670'],
+    { onSeries: '#ffffff', surface: '#ffffff', text: '#2b2e33' },
+  ),
 };
 
 export const DARK_VARS: Record<string, string> = {
@@ -95,6 +133,11 @@ export const DARK_VARS: Record<string, string> = {
   // Uniform dark section surface + light label so timeline/journey sections
   // match the other diagram nodes and never go light-on-light.
   ...sectionScale('#2b2f37', '#d3d6db'),
+  // Bright hues that hold dark text and read on the dark page.
+  ...seriesColours(
+    ['#5dc49b', '#db8ab0', '#e0b45c', '#7fa8f0', '#b996e6', '#6cc4d4', '#f08f7f', '#a3aab2'],
+    { onSeries: '#1b1e24', surface: '#1b1e24', text: '#d3d6db' },
+  ),
 };
 
 // Space in pixels above and below subgraph titles ("Authoring"). Mermaid's
