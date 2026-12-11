@@ -5,22 +5,27 @@ import type { TocItem } from '@/lib/nav';
 
 interface Props {
   title: string;
+  /** The page's `<h1>`, when it should differ from the `<title>`. Defaults to `title`. */
+  heading?: string;
   description: string;
   /** The "On this page" entries, from `tocHeadings(render(doc).headings)`. */
   toc: TocItem[];
+  /** Use the full page width. Defaults to true when there is a sidebar to make room for. */
+  wide?: boolean;
 }
 
-const { title, description, toc } = Astro.props;
+const { title, heading = title, description, toc } = Astro.props;
 const hasToc = toc.length > 0;
+const { wide = hasToc } = Astro.props;
 ---
 
-<Base title={title} description={description} wide={hasToc}>
+<Base title={title} description={description} {wide}>
   <div class:list={['lg:grid lg:gap-10', hasToc && 'lg:grid-cols-[minmax(0,1fr)_13rem]']}>
     <article
       class="prose prose-slate md:prose-lg dark:prose-invert prose-code:before:content-none prose-code:after:content-none max-w-none min-w-0"
     >
-      <h1 class="mb-2 text-3xl font-bold">{title}</h1>
-      <p class="mb-6 text-slate-600 dark:text-slate-300">{description}</p>
+      <h1 class="mb-2 text-3xl font-bold">{heading}</h1>
+      <p class="mb-6 max-w-3xl text-slate-600 dark:text-slate-300">{description}</p>
       {
         hasToc && (
           <details class="not-prose mb-8 rounded border border-slate-200 px-4 py-2 lg:hidden dark:border-slate-700">

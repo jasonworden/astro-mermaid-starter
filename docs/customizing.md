@@ -38,6 +38,19 @@ page background in `src/layouts/Base.astro`.
 `src/site.config.ts` holds the site title and description, and `src/layouts/Base.astro` is the page
 shell to replace with your own layout.
 
+## Logo and favicon
+
+The header shows `src/components/SiteLogo.astro`, a wordmark that spells "Astro Mermaid Starter"
+with each initial drawn as a small diagram. It does not follow `title` in `src/site.config.ts`, so
+replace it for your own site: put your logo in that component, or swap `<SiteLogo />` in
+`src/components/SiteHeader.astro` for `{siteConfig.title}` to show the title as plain text. The
+logo's colors are the `--logo-*` variables at the top of the component's styles, one set per theme.
+The rest of each word is live text in the system's rounded font where there is one, so nothing is
+downloaded.
+
+The favicon is `public/favicon.svg`, linked from `src/layouts/Base.astro`. Replace the file to
+change it.
+
 ## Navigation
 
 The header links Home, then every doc in the docs collection; About is linked from the footer.

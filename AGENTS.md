@@ -17,7 +17,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `src/lib/mermaid-meta.ts`: diagram type to caption label and docs URL; Enlarge button attributes.
   `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
 - `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
-  (client scripts), `ThemeProvider.astro` and `ThemeToggle.astro`.
+  (client scripts), `ThemeProvider.astro`, `ThemeToggle.astro` and `SiteLogo.astro` (the header
+  wordmark; the favicon is `public/favicon.svg`).
 - `src/scripts/mermaid/`: client code for Mermaid rendering (`theme.ts`), diagram colors
   (`palette.ts`), the mapping to Mermaid's theme variables (`theme-variables.ts`) and the lightbox
   (`interactions.ts`). Its `README.md` explains each file. `src/scripts/` also holds the theme
