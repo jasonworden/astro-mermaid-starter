@@ -3,7 +3,10 @@ import type { MermaidPalette } from './theme-variables';
 // This project's diagram colours: a pink/green accent palette in place of
 // Mermaid's stock blue, tuned to stay readable on each page background. Edit
 // these to restyle every diagram; theme-variables.ts says where each
-// colour is used. Keep the page colours in step with global.css.
+// colour is used. The page colours must match the page background in
+// Base.astro. MermaidRuntime.astro also writes these as `--mermaid-*` CSS
+// variables, which global.css uses for captions, subgraph titles and the
+// lightbox.
 
 export const LIGHT_PALETTE: MermaidPalette = {
   page: '#ffffff',
@@ -36,7 +39,8 @@ export const LIGHT_PALETTE: MermaidPalette = {
 };
 
 export const DARK_PALETTE: MermaidPalette = {
-  page: '#1b1e24',
+  // Tailwind's slate-900, the dark page background in Base.astro.
+  page: '#0f172b',
   text: '#d3d6db',
   line: '#9aa4ac',
   node: '#2b2f37',

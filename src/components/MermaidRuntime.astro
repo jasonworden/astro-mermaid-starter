@@ -7,7 +7,15 @@
 // markup, its Enlarge button and caption are produced elsewhere: by the Mermaid
 // Markdown plugin for Markdown, or by the MermaidDiagram component for
 // hand-authored pages.
+//
+// The palette is also written out as `--mermaid-*` CSS variables at build time,
+// so captions, subgraph titles and the lightbox in global.css use the diagram
+// colours without repeating them.
+import { paletteCss } from '../scripts/mermaid/palette-css';
+import { DARK_PALETTE, LIGHT_PALETTE } from '../scripts/mermaid/palette';
 ---
+
+<style is:inline set:html={paletteCss(LIGHT_PALETTE, DARK_PALETTE)}></style>
 
 <script>
   import '../scripts/mermaid/theme';
