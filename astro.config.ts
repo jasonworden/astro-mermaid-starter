@@ -2,6 +2,8 @@ import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { satteriExternalLinksPlugin } from './src/plugins/external-links';
+import { satteriMermaidPlugin } from './src/plugins/mermaid';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,10 +12,9 @@ export default defineConfig({
   compressHTML: true,
   integrations: [mdx()],
   markdown: {
-    // Task 2 registers the Mermaid plugin and friends here.
     processor: satteri({
-      mdastPlugins: [],
-      hastPlugins: [],
+      mdastPlugins: [satteriMermaidPlugin()],
+      hastPlugins: [satteriExternalLinksPlugin()],
     }),
   },
   vite: {
