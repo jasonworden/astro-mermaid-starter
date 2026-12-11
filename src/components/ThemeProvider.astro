@@ -2,8 +2,14 @@
 <script is:inline>
   const lightModePref = window.matchMedia('(prefers-color-scheme: light)');
 
+  // Storage can be blocked (privacy settings, sandboxed frames); fall back to the system theme
+  // rather than letting an exception stop this script.
   function getStoredTheme() {
-    return typeof localStorage !== 'undefined' && localStorage.getItem('theme');
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
   }
 
   function getUserPref() {
@@ -41,8 +47,10 @@
   // Only the toggle saves a theme, so visitors who never use it keep following their system.
   document.addEventListener('theme-change', (e) => {
     setTheme(e.detail.theme);
-    if (typeof localStorage !== 'undefined') {
+    try {
       localStorage.setItem('theme', e.detail.theme);
+    } catch {
+      // Not saved; the choice lasts until the next page load.
     }
   });
 

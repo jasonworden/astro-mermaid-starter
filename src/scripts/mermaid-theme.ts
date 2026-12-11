@@ -63,7 +63,7 @@ export const DARK_VARS: Record<string, string> = {
   ...sectionScale('#2b2f37', '#d3d6db'),
 };
 
-// Space in pixels above and below subgraph titles ("CONTROL CLIENTS"). Mermaid's
+// Space in pixels above and below subgraph titles ("Authoring"). Mermaid's
 // default of 0 puts the title right on top of the first row of nodes; this
 // is layout space, so it has to come from Mermaid rather than CSS.
 export const SUBGRAPH_TITLE_MARGIN = { top: 4, bottom: 16 };
@@ -131,10 +131,16 @@ async function renderMermaid(mode: 'dark' | 'light') {
   }
 }
 
-void renderMermaid(currentMode());
+let requestedMode = currentMode();
+void renderMermaid(requestedMode);
 
-// The ThemeToggle dispatches `theme-change`; re-render to match.
-document.addEventListener('theme-change', (e) => {
-  const theme = (e as CustomEvent<{ theme: string }>).detail?.theme;
-  void renderMermaid(theme === 'dark' ? 'dark' : 'light');
-});
+// Re-render whenever data-theme changes, whatever changed it: the toggle (via
+// ThemeProvider's `theme-change` listener), an OS theme change, or a bfcache
+// restore. Watching the attribute rather than the event means one render per
+// change, and none when the attribute is set to the mode already shown.
+new MutationObserver(() => {
+  const mode = currentMode();
+  if (mode === requestedMode) return;
+  requestedMode = mode;
+  void renderMermaid(mode);
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

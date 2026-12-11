@@ -7,14 +7,25 @@ vi.mock('mermaid', () => ({
   },
 }));
 
-// Separate from mermaid-theme.test.ts: importing the module registers a
-// theme-change listener, so each test here loads its own copy and removes it.
+// Separate from mermaid-theme.test.ts: importing the module starts watching the
+// theme, so each test here loads its own copy and stops it afterwards.
 describe('diagram rendering', () => {
   let addListener: ReturnType<typeof vi.spyOn>;
+  let observers: MutationObserver[];
 
   beforeEach(() => {
     vi.resetModules();
     addListener = vi.spyOn(document, 'addEventListener');
+    observers = [];
+    vi.stubGlobal(
+      'MutationObserver',
+      class extends MutationObserver {
+        constructor(callback: MutationCallback) {
+          super(callback);
+          observers.push(this);
+        }
+      },
+    );
   });
 
   afterEach(() => {
@@ -22,6 +33,9 @@ describe('diagram rendering', () => {
       document.removeEventListener(type as string, listener as EventListener);
     }
     addListener.mockRestore();
+    for (const observer of observers) observer.disconnect();
+    vi.unstubAllGlobals();
+    document.documentElement.removeAttribute('data-theme');
     document.body.replaceChildren();
     vi.clearAllMocks();
   });
@@ -37,7 +51,7 @@ describe('diagram rendering', () => {
     expect((await loadMermaid()).initialize).not.toHaveBeenCalled();
   });
 
-  it('renders diagrams and re-renders them on theme change', async () => {
+  it('renders diagrams and re-renders them when data-theme changes', async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
     const { DARK_VARS, LIGHT_VARS } = await import('./mermaid-theme');
     const mermaid = await loadMermaid();
@@ -46,11 +60,36 @@ describe('diagram rendering', () => {
       expect.objectContaining({ themeVariables: LIGHT_VARS }),
     );
 
-    document.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: 'dark' } }));
+    // As ThemeProvider does for an OS theme change or a bfcache restore: no event.
+    document.documentElement.setAttribute('data-theme', 'dark');
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(2));
     expect(mermaid.initialize).toHaveBeenLastCalledWith(
       expect.objectContaining({ themeVariables: DARK_VARS }),
     );
+  });
+
+  it('renders once for a toggle, which fires theme-change and sets data-theme', async () => {
+    document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
+    await import('./mermaid-theme');
+    const mermaid = await loadMermaid();
+    await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
+
+    document.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: 'dark' } }));
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(2));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(mermaid.run).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not re-render when data-theme is set to the mode already shown', async () => {
+    document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
+    await import('./mermaid-theme');
+    const mermaid = await loadMermaid();
+    await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(mermaid.run).toHaveBeenCalledTimes(1);
   });
 
   it('leaves room below subgraph titles so they read as headers', async () => {

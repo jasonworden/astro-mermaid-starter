@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import './theme-toggle';
 
@@ -36,6 +36,19 @@ describe('ThemeToggle', () => {
     await Promise.resolve();
     const button = document.querySelector<HTMLButtonElement>('theme-toggle button')!;
     expect(button.getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('updates aria-checked when data-theme changes without a click', async () => {
+    await Promise.resolve();
+    const button = document.querySelector<HTMLButtonElement>('theme-toggle button')!;
+    expect(button.getAttribute('aria-checked')).toBe('false');
+
+    // As ThemeProvider does for an OS theme change or a bfcache restore.
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await vi.waitFor(() => expect(button.getAttribute('aria-checked')).toBe('true'));
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    await vi.waitFor(() => expect(button.getAttribute('aria-checked')).toBe('false'));
   });
 
   it('dispatches theme-change event on click', () => {
