@@ -88,6 +88,32 @@ describe('Gantt colours', () => {
   });
 });
 
+describe('ER attribute rows', () => {
+  // Mermaid lightens one of the alternating attribute rows from mainBkg; in
+  // dark mode that is a near-white row under light text, so set them.
+  const rowKeys = [
+    'rowOdd',
+    'rowEven',
+    'attributeBackgroundColorOdd',
+    'attributeBackgroundColorEven',
+  ];
+
+  it.each([
+    ['LIGHT_VARS', LIGHT_VARS],
+    ['DARK_VARS', DARK_VARS],
+  ])('%s sets every attribute row colour', (_name, vars) => {
+    for (const key of rowKeys) {
+      expect(vars, `missing key: ${key}`).toHaveProperty(key);
+    }
+  });
+
+  it('keeps dark attribute rows dark, like the entity header', () => {
+    for (const key of rowKeys) {
+      expect(DARK_VARS[key]).toMatch(/^#[12][0-9a-f]{5}$/);
+    }
+  });
+});
+
 describe('DARK_VARS', () => {
   it('has required mermaid theming keys', () => {
     const required = [

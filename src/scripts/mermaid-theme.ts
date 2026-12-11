@@ -50,6 +50,11 @@ export const LIGHT_VARS: Record<string, string> = {
   taskTextLightColor: '#2b2e33',
   taskTextDarkColor: '#2b2e33',
   taskTextOutsideColor: '#2b2e33',
+  // ER attribute rows: alternate two light surfaces.
+  rowOdd: '#ffffff',
+  rowEven: '#f5f5f8',
+  attributeBackgroundColorOdd: '#ffffff',
+  attributeBackgroundColorEven: '#f5f5f8',
 };
 
 export const DARK_VARS: Record<string, string> = {
@@ -81,6 +86,12 @@ export const DARK_VARS: Record<string, string> = {
   taskTextLightColor: '#d3d6db',
   taskTextDarkColor: '#d3d6db',
   taskTextOutsideColor: '#d3d6db',
+  // ER attribute rows: Mermaid would lighten one row to near-white under the
+  // light text, so alternate two dark surfaces instead.
+  rowOdd: '#22262e',
+  rowEven: '#2b2f37',
+  attributeBackgroundColorOdd: '#22262e',
+  attributeBackgroundColorEven: '#2b2f37',
   // Uniform dark section surface + light label so timeline/journey sections
   // match the other diagram nodes and never go light-on-light.
   ...sectionScale('#2b2f37', '#d3d6db'),
