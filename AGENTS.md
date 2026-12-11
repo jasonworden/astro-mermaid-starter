@@ -18,8 +18,10 @@ small, generic and free of personal content, themes, analytics and deploy config
   `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
 - `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
   (client scripts), `ThemeProvider.astro` and `ThemeToggle.astro`.
-- `src/scripts/`: client code for Mermaid rendering and theme (`mermaid-theme.ts`), the lightbox
-  (`mermaid-interactions.ts`) and the toggle (`theme-toggle.ts`).
+- `src/scripts/mermaid/`: client code for Mermaid rendering (`theme.ts`), diagram colors
+  (`palette.ts`), the mapping to Mermaid's theme variables (`theme-variables.ts`) and the lightbox
+  (`interactions.ts`). Its `README.md` explains each file. `src/scripts/` also holds the theme
+  toggle (`theme-toggle.ts`) and the site menu.
 - `src/content/docs/`: sample Markdown and MDX pages, a content collection (`src/content.config.ts`).
 - `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/site.config.ts`: the minimal site.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/lint/`: proves the
@@ -59,7 +61,7 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
 - Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
 - Keep `compressHTML: true` in `astro.config.ts`. Astro 7's default breaks diagram source and prose
   whitespace.
-- Pin Mermaid's layout, look and flowchart sizing in `mermaid-theme.ts`; the palette is tuned for
+- Pin Mermaid's layout, look and flowchart sizing in `mermaid/theme.ts`; the palette is tuned for
   them.
 - ESLint uses type-aware typescript-eslint rules for TS. Fix a `no-floating-promises` or
   `no-unsafe-*` report with a type or an `await` rather than disabling the rule.

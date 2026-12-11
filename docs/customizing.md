@@ -2,11 +2,26 @@
 
 ## Diagram palette
 
-Light and dark colors live in `src/scripts/mermaid-theme.ts` as `LIGHT_VARS` and `DARK_VARS`. They
-are Mermaid `themeVariables` for the `base` theme. Use hex colors: Mermaid's theming engine cannot
-parse `oklch()`. Timeline and journey diagrams use `cScale0` to `cScale11`, which `sectionScale()`
-pins to one surface and label pair so sections stay legible in dark mode. Pie slices and git
-branches take their colors from `seriesColours()`, one set of eight distinct hues per theme.
+Light and dark colors live in `src/scripts/mermaid/palette.ts` as `LIGHT_PALETTE` and
+`DARK_PALETTE`: about 25 named roles per mode, such as `text`, `node`, `accent` and `note`, plus
+`series`, eight distinct hues for pie slices, git branches and xychart plots. Edit that file to
+restyle every diagram. Use hex colors: Mermaid's theming engine cannot parse `oklch()`.
+
+The Mermaid client code is in `src/scripts/mermaid/`, split so the palette is the only file you
+need to touch:
+
+| File                 | Holds                                                                     |
+| -------------------- | ------------------------------------------------------------------------- |
+| `palette.ts`         | This project's colors. The only file to edit.                             |
+| `theme-variables.ts` | `themeVariables()`, which maps a palette to Mermaid's `themeVariables`.   |
+| `theme.ts`           | The runtime: Mermaid config, rendering and re-rendering on theme changes. |
+| `interactions.ts`    | The Enlarge lightbox.                                                     |
+
+`theme-variables.ts` documents where each role is used and works around Mermaid 12's
+`base` theme, which fixes some colors to light values whatever `darkMode` says (Gantt done and
+critical tasks, notes) and derives others wrongly on a dark page (ER rows, git branches, timeline
+sections). The other files hold no project colors, so you can copy the folder into another project
+and give it its own palette; the folder's `README.md` says how.
 
 Diagram labels are set to medium weight (500) through Mermaid's `themeCSS` option in the same file,
 not in the page stylesheet: Mermaid measures labels before the SVG reaches the page, so a page rule
@@ -64,7 +79,7 @@ and from `MermaidDiagram.astro`, and update the tests that look for `.mermaid-ca
 
 The Enlarge button and zoomable view come from `mermaid-lightbox`. To remove them:
 
-1. Delete `src/scripts/mermaid-interactions.ts` and its test, and remove its import from
+1. Delete `src/scripts/mermaid/interactions.ts` and its test, and remove its import from
    `src/components/MermaidRuntime.astro`.
 2. Remove the `@import 'mermaid-lightbox/style.css'` line and the `--mermaid-lightbox-*` variables
    from `src/styles/global.css`.
