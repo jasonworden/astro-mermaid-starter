@@ -41,7 +41,8 @@ page background in `src/layouts/Base.astro`.
 ## Share images
 
 When a page's link is pasted into a chat app or a social site, the preview shows a share image (an
-Open Graph card): the page's title and description over a small diagram in the logo's colors. The
+Open Graph card): the site's wordmark over the page's title and description, with a stripe in the
+logo's colors along the bottom. The
 build makes one PNG per doc (`og/docs/<id>.png`) and one site-wide card (`og/default.png`) for the
 home, About and 404 pages, from `src/pages/og/[...key].png.ts`. `Base.astro` links the page's image
 in its `og:image` tag; pass `ogImage={ogImagePath('…')}` to `Base` or `DocPage` to use another one.
@@ -55,9 +56,11 @@ Chat apps cache previews, so a changed card can take a while to show for a link 
 ## Logo and favicon
 
 The header shows `src/components/SiteLogo.astro`, a wordmark that spells "Astro Mermaid Starter"
-with each initial drawn as a small diagram. It does not follow `title` in `src/site.config.ts`, so
-replace it for your own site: put your logo in that component, or swap `<SiteLogo />` in
-`src/components/SiteHeader.astro` for `{siteConfig.title}` to show the title as plain text. The
+with each initial drawn as a small diagram. The drawing is in `src/lib/logo.ts`, which the share
+images use too. It does not follow `title` in `src/site.config.ts`, so replace it for your own
+site: put your logo in that component, or swap `<SiteLogo />` in `src/components/SiteHeader.astro`
+for `{siteConfig.title}` to show the title as plain text. Then change `wordmark()` in
+`src/lib/og-image.ts` to match, so share images don't keep the template's logo. The
 logo's colors are the `--logo-*` variables at the top of the component's styles, one set per theme.
 The rest of each word is live text in the system's rounded font where there is one, so nothing is
 downloaded.

@@ -17,7 +17,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `src/lib/mermaid-meta.ts`: diagram type to caption label and docs URL; Enlarge button attributes.
   `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
   `src/lib/og-image.ts`: the share image (Open Graph card), built per page by
-  `src/pages/og/[...key].png.ts`.
+  `src/pages/og/[...key].png.ts`. `src/lib/logo.ts`: the wordmark's drawing, for `SiteLogo.astro`
+  and the share image.
 - `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
   (client scripts), `ThemeProvider.astro`, `ThemeToggle.astro` and `SiteLogo.astro` (the header
   wordmark; the favicon is `public/favicon.svg`).

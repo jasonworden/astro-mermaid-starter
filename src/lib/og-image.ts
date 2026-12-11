@@ -1,11 +1,11 @@
 // The share image (Open Graph card) shown when a page's link is pasted into a chat app or social
-// site: the page's title and description over a small diagram in the logo's colours. Satori lays
+// site: the site's wordmark over the page's title and description. Satori lays
 // the card out from the element tree below, and sharp turns its SVG into a PNG at build time.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import satori from 'satori';
 import sharp from 'sharp';
-import { siteConfig } from '@/site.config';
+import { LOGO_COLORS, LOGO_HEIGHT_EM, LOGO_WORDS, logoInitialSvg } from '@/lib/logo';
 
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
@@ -15,22 +15,21 @@ export function ogImagePath(key: string): string {
   return `og/${key}.png`;
 }
 
-// The light-theme colours of the logo (`--logo-*` in src/styles/global.css) and of the page.
+// The light-theme colours of the page.
 const color = {
-  pink: '#e23d78',
-  green: '#0e9f8e',
-  amber: '#f08c00',
   heading: '#0f172a',
   text: '#475569',
   muted: '#64748b',
-  rule: '#e2e8f0',
-  edge: '#cbd5e1',
 };
 
 /** A Satori element: the shape of a React element, without React. */
 interface Element {
   type: string;
-  props: { style?: Record<string, string | number>; children?: Child | Child[] | undefined };
+  props: {
+    style?: Record<string, string | number>;
+    children?: Child | Child[] | undefined;
+    [attr: string]: unknown;
+  };
 }
 type Child = Element | string;
 
@@ -51,23 +50,32 @@ const fonts = [
   font(800, require.resolve('@fontsource/nunito/files/nunito-latin-800-normal.woff')),
 ];
 
-const edge = el({ width: 64, height: 6, borderRadius: 3, backgroundColor: color.edge });
+/** The header wordmark (src/lib/logo.ts): each drawn initial is an image, the rest is text. */
+function wordmark(fontSize: number): Element {
+  const height = fontSize * LOGO_HEIGHT_EM;
+  const words = LOGO_WORDS.map((word) => {
+    const [, , w = 0, h = 1] = word.viewBox.split(' ').map(Number);
+    const svg = Buffer.from(logoInitialSvg(word)).toString('base64');
+    const initial: Element = {
+      type: 'img',
+      props: {
+        src: `data:image/svg+xml;base64,${svg}`,
+        width: (height * w) / h,
+        height,
+        // Lines the drawing's baseline up with the text's, as `vertical-align` does in SiteLogo.
+        style: { marginRight: fontSize * 0.04, marginBottom: -fontSize * 0.03 },
+      },
+    };
+    return el({ alignItems: 'flex-end' }, [initial, el({ lineHeight: 1 }, word.rest)]);
+  });
+  return el({ gap: fontSize * 0.42, fontSize, fontWeight: 600, color: color.heading }, words);
+}
 
-/** A four-node flowchart, like the logo's initials: box, diamond, circle, stadium. */
-const diagram = el({ alignItems: 'center', gap: 16 }, [
-  el({ width: 44, height: 40, borderRadius: 10, backgroundColor: color.green }),
-  edge,
-  el({
-    width: 34,
-    height: 34,
-    borderRadius: 6,
-    backgroundColor: color.pink,
-    transform: 'rotate(45deg)',
-  }),
-  edge,
-  el({ width: 42, height: 42, borderRadius: 21, backgroundColor: color.amber }),
-  edge,
-  el({ width: 72, height: 40, borderRadius: 20, backgroundColor: color.green }),
+/** A stripe along the bottom edge in the logo's three colours. */
+const stripe = el({ position: 'absolute', left: 0, right: 0, bottom: 0, height: 14 }, [
+  el({ flexGrow: 1, backgroundColor: LOGO_COLORS.green }),
+  el({ flexGrow: 1, backgroundColor: LOGO_COLORS.pink }),
+  el({ flexGrow: 1, backgroundColor: LOGO_COLORS.amber }),
 ]);
 
 function card(title: string, description: string, host: string): Element {
@@ -76,12 +84,16 @@ function card(title: string, description: string, host: string): Element {
       flexDirection: 'column',
       width: '100%',
       height: '100%',
-      padding: '64px 72px 48px',
+      position: 'relative',
+      padding: '60px 72px 80px',
       backgroundColor: '#ffffff',
       fontFamily: 'Nunito',
     },
     [
-      diagram,
+      el({ justifyContent: 'space-between', alignItems: 'center' }, [
+        wordmark(44),
+        el({ fontSize: 28, fontWeight: 600, color: color.muted }, host),
+      ]),
       el({ flexDirection: 'column', flexGrow: 1, justifyContent: 'center', gap: 24 }, [
         el(
           { fontSize: 72, fontWeight: 800, lineHeight: 1.1, color: color.heading, lineClamp: 2 },
@@ -92,18 +104,7 @@ function card(title: string, description: string, host: string): Element {
           description,
         ),
       ]),
-      el(
-        {
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          paddingTop: 28,
-          borderTop: `3px solid ${color.rule}`,
-          fontSize: 28,
-          fontWeight: 600,
-          color: color.muted,
-        },
-        [el({ color: color.heading }, siteConfig.title), host],
-      ),
+      stripe,
     ],
   );
 }
