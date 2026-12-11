@@ -89,7 +89,8 @@ pnpm verify
 ```
 
 When you're ready to publish, `pnpm build` writes a static site to `dist/` that any static host can
-serve.
+serve. See [Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) in the
+README for step-by-step Cloudflare and GitHub Pages setup.
 
 ## Next steps
 
