@@ -125,8 +125,7 @@ html[data-theme='dark'] .mermaid-caption a:hover {
   border-radius: 2px;
   padding: 0 0.15em;
 }
-/* Caption keywords stay upright inside the italic caption. */
+/* Caption keywords stay italic, like the rest of the caption. */
 .mermaid-caption code {
-  font-style: normal;
   font-size: 0.92em;
 }
