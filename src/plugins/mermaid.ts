@@ -24,8 +24,8 @@ const element = (tag: string, attributes: Record<string, string>, children: Cust
  *
  * Captions are intentionally generic ("A flowchart in Mermaid", etc.) and
  * generated here so every diagram is captioned consistently.
- * The diagram type links to its Mermaid syntax docs (rendered as inline code)
- * and "Mermaid" links to the intro. Do not hand-write per-diagram captions.
+ * The diagram type links to its Mermaid syntax docs, with the exact keyword
+ * from the source as inline code, and "Mermaid" links to the intro. Do not hand-write per-diagram captions.
  *
  * The links get `target`/`rel` from the external links plugin automatically.
  */
@@ -34,7 +34,16 @@ export function satteriMermaidPlugin(): MdastPluginDefinition {
     name: 'mermaid',
     code(node, ctx) {
       if (node.lang !== 'mermaid') return;
-      const { label, docUrl } = diagramMeta(node.value);
+      const { label, docUrl, article, before, keyword, after } = diagramMeta(node.value);
+      // "A user `journey`", "A `kanban` board": the exact keyword is code, the
+      // words around it keep the caption descriptive. Unknown types read "A diagram".
+      const typeText: Custom[] = keyword
+        ? [
+            ...(before ? [{ type: 'text', value: before }] : []),
+            { type: 'inlineCode', value: keyword },
+            ...(after ? [{ type: 'text', value: after }] : []),
+          ]
+        : [{ type: 'text', value: label }];
       ctx.replaceNode(node, [
         element('div', { class: 'mermaid-figure not-prose' }, [
           element('pre', { class: 'mermaid', 'data-diagram': node.value }, [
@@ -46,8 +55,8 @@ export function satteriMermaidPlugin(): MdastPluginDefinition {
           type: 'paragraph',
           data: { hProperties: { className: ['mermaid-caption', 'not-prose'] } },
           children: [
-            { type: 'text', value: 'A ' },
-            { type: 'link', url: docUrl, children: [{ type: 'inlineCode', value: label }] },
+            { type: 'text', value: `${article} ` },
+            { type: 'link', url: docUrl, children: typeText },
             { type: 'text', value: ' in ' },
             {
               type: 'link',

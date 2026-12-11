@@ -27,12 +27,17 @@ wording or markup, edit the paragraph the plugin builds in `src/plugins/mermaid.
 `<p class="mermaid-caption not-prose">` in `src/components/MermaidDiagram.astro`. Keep them in sync
 so Markdown and component diagrams read the same, and update the tests that check the caption. The
 figure and caption carry `not-prose` so the Tailwind Typography styles on Markdown pages leave them
-alone; keep that class if you change the markup. The diagram type renders as an upright code chip
-(`.mermaid-caption code` in `src/styles/global.css`).
+alone; keep that class if you change the markup.
 
-To change a label or its documentation link, or to support a new diagram type, edit
-`DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`. Labels read as "A &lt;label&gt; in Mermaid", so keep
-them lowercase except for proper nouns. To remove captions, delete the caption node from the plugin
+Each caption shows the diagram's exact keyword from the source as code, with descriptive words
+around it inside one link: "A `kanban` board in Mermaid", "A user `journey` in Mermaid", "An
+`erDiagram` in Mermaid". Inline code, in captions and prose, uses a boxy dotted outline
+(`src/styles/global.css`), and code inside a link is underlined with the rest of the link.
+
+To change a caption's words or its documentation link, or to support a new diagram type, edit
+`DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`: `before` and `after` are the words around the
+keyword, `label` is the spoken name used for the Enlarge button, and `article` overrides "A"/"An"
+when the first letter misleads (as with "user" or `xychart`). To remove captions, delete the caption node from the plugin
 and from `MermaidDiagram.astro`, and update the tests that look for `.mermaid-caption`.
 
 ## Removing the lightbox

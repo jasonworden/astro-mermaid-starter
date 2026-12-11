@@ -25,6 +25,7 @@ function caption(html: string) {
   const [typeLink, mermaidLink] = [...paragraph.querySelectorAll('a')].map((link) => ({
     url: link.getAttribute('href') ?? '',
     text: link.textContent ?? '',
+    code: link.querySelector('code')?.textContent ?? null,
   }));
   return { text: paragraph.textContent ?? '', typeLink, mermaidLink };
 }
@@ -74,57 +75,75 @@ describe('Mermaid auto-captions', () => {
     expect(cap.typeLink).toEqual({
       url: 'https://mermaid.js.org/syntax/flowchart.html',
       text: 'flowchart',
+      code: 'flowchart',
     });
     expect(cap.mermaidLink).toEqual({
       url: 'https://mermaid.js.org/intro/',
       text: 'Mermaid',
+      code: null,
     });
   });
 
-  // text + the type's syntax doc URL, across diagram types.
+  // The exact keyword from the source is code; words around it keep the caption
+  // descriptive. Columns: source, caption text, doc slug, code in the type link.
   it.each([
-    ['flowchart LR\n  A --> B', 'A flowchart in Mermaid', 'flowchart'],
-    ['graph TD\n  A --> B', 'A flowchart in Mermaid', 'flowchart'],
-    ['sequenceDiagram\n  A->>B: hi', 'A sequence diagram in Mermaid', 'sequenceDiagram'],
-    ['stateDiagram-v2\n  [*] --> S', 'A state diagram in Mermaid', 'stateDiagram'],
-    ['classDiagram\n  class A', 'A class diagram in Mermaid', 'classDiagram'],
+    ['flowchart LR\n  A --> B', 'A flowchart in Mermaid', 'flowchart', 'flowchart'],
+    ['graph TD\n  A --> B', 'A graph flowchart in Mermaid', 'flowchart', 'graph'],
+    [
+      'sequenceDiagram\n  A->>B: hi',
+      'A sequenceDiagram in Mermaid',
+      'sequenceDiagram',
+      'sequenceDiagram',
+    ],
+    [
+      'stateDiagram-v2\n  [*] --> S',
+      'A stateDiagram-v2 in Mermaid',
+      'stateDiagram',
+      'stateDiagram-v2',
+    ],
+    ['classDiagram\n  class A', 'A classDiagram in Mermaid', 'classDiagram', 'classDiagram'],
     [
       'erDiagram\n  A ||--o{ B : has',
-      'A entity-relationship diagram in Mermaid',
+      'An erDiagram in Mermaid',
       'entityRelationshipDiagram',
+      'erDiagram',
     ],
-    ['gantt\n  title T', 'A Gantt chart in Mermaid', 'gantt'],
-    ['pie\n  "A": 1', 'A pie chart in Mermaid', 'pie'],
-    ['journey\n  title J', 'A user journey in Mermaid', 'userJourney'],
-    ['gitGraph\n  commit', 'A Git graph in Mermaid', 'gitgraph'],
-    ['mindmap\n  root', 'A mindmap in Mermaid', 'mindmap'],
-    ['timeline\n  title T', 'A timeline in Mermaid', 'timeline'],
-    ['quadrantChart\n  title Q', 'A quadrant chart in Mermaid', 'quadrantChart'],
+    ['gantt\n  title T', 'A gantt chart in Mermaid', 'gantt', 'gantt'],
+    ['pie\n  "A": 1', 'A pie chart in Mermaid', 'pie', 'pie'],
+    ['journey\n  title J', 'A user journey in Mermaid', 'userJourney', 'journey'],
+    ['gitGraph\n  commit', 'A gitGraph in Mermaid', 'gitgraph', 'gitGraph'],
+    ['mindmap\n  root', 'A mindmap in Mermaid', 'mindmap', 'mindmap'],
+    ['timeline\n  title T', 'A timeline in Mermaid', 'timeline', 'timeline'],
+    ['quadrantChart\n  title Q', 'A quadrantChart in Mermaid', 'quadrantChart', 'quadrantChart'],
     [
       'requirementDiagram\n  requirement r {}',
-      'A requirement diagram in Mermaid',
+      'A requirementDiagram in Mermaid',
+      'requirementDiagram',
       'requirementDiagram',
     ],
-    ['C4Context\n  title C', 'A C4 diagram in Mermaid', 'c4'],
-    ['sankey-beta\n  a,b,1', 'A Sankey diagram in Mermaid', 'sankey'],
-    ['xychart-beta\n  title X', 'A XY chart in Mermaid', 'xyChart'],
-    ['block-beta\n  a', 'A block diagram in Mermaid', 'block'],
-    ['kanban\n  col', 'A Kanban board in Mermaid', 'kanban'],
+    ['C4Context\n  title C', 'A C4Context diagram in Mermaid', 'c4', 'C4Context'],
+    ['sankey-beta\n  a,b,1', 'A sankey-beta diagram in Mermaid', 'sankey', 'sankey-beta'],
+    ['xychart-beta\n  title X', 'An xychart-beta chart in Mermaid', 'xyChart', 'xychart-beta'],
+    ['block-beta\n  a', 'A block-beta diagram in Mermaid', 'block', 'block-beta'],
+    ['kanban\n  col', 'A kanban board in Mermaid', 'kanban', 'kanban'],
     [
       '%%{init: {"theme":"base"}}%%\nflowchart LR\n  A --> B',
       'A flowchart in Mermaid',
       'flowchart',
+      'flowchart',
     ],
-  ])('captions %j', async (source, expectedText, expectedSlug) => {
+  ])('captions %j', async (source, expectedText, expectedSlug, expectedCode) => {
     const cap = caption(await transform(source));
     expect(cap.text).toBe(expectedText);
     expect(cap.typeLink?.url).toBe(`https://mermaid.js.org/syntax/${expectedSlug}.html`);
+    expect(cap.typeLink?.code).toBe(expectedCode);
   });
 
   it('falls back to a generic label and the syntax reference for an unknown type', async () => {
     const cap = caption(await transform('totallyMadeUpDiagram\n  x'));
     expect(cap.text).toBe('A diagram in Mermaid');
     expect(cap.typeLink?.url).toBe('https://mermaid.js.org/intro/syntax-reference.html');
+    expect(cap.typeLink?.code).toBeNull();
   });
 });
 
@@ -133,6 +152,10 @@ describe('diagramMeta', () => {
     expect(diagramMeta('mindmap\n  root')).toEqual({
       label: 'mindmap',
       docUrl: 'https://mermaid.js.org/syntax/mindmap.html',
+      article: 'A',
+      before: '',
+      keyword: 'mindmap',
+      after: '',
     });
   });
 
@@ -140,6 +163,31 @@ describe('diagramMeta', () => {
     expect(diagramMeta('sequenceDiagram\n  A->>B: hi')).toEqual({
       label: 'sequence diagram',
       docUrl: 'https://mermaid.js.org/syntax/sequenceDiagram.html',
+      article: 'A',
+      before: '',
+      keyword: 'sequenceDiagram',
+      after: '',
     });
+  });
+
+  it('keeps the exact keyword and adds descriptive words around it', () => {
+    expect(diagramMeta('kanban\n  todo')).toMatchObject({
+      label: 'kanban board',
+      keyword: 'kanban',
+      after: ' board',
+    });
+    expect(diagramMeta('journey\n  title J')).toMatchObject({
+      before: 'user ',
+      keyword: 'journey',
+    });
+  });
+
+  it('uses "An" before a vowel sound', () => {
+    expect(diagramMeta('erDiagram\n  A ||--o{ B : x').article).toBe('An');
+    expect(diagramMeta('journey\n  title J').article).toBe('A');
+  });
+
+  it('has no keyword for an unknown type', () => {
+    expect(diagramMeta('madeUp\n  x')).toMatchObject({ label: 'diagram', keyword: '' });
   });
 });

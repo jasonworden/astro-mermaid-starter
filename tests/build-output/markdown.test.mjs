@@ -20,7 +20,7 @@ describe('built diagram gallery', () => {
 
   it('captions each diagram with a link to the Mermaid docs', () => {
     expect(
-      count(html, /<p class="mermaid-caption not-prose">A <a href="https:\/\/mermaid\.js\.org/g),
+      count(html, /<p class="mermaid-caption not-prose">An? <a href="https:\/\/mermaid\.js\.org/g),
     ).toBe(fencesIn('diagram-gallery.md'));
   });
 
