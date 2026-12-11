@@ -26,7 +26,9 @@ inherit. Pages builds from Git with no file in the repository. See
 
 1. In the Cloudflare dashboard go to **Workers & Pages**, select **Create application**, then
    **Pages > Connect to Git**. Authorize the Cloudflare GitHub App for
-   `jasonworden/astro-mermaid-starter` and select the repository.
+   `jasonworden/astro-mermaid-starter` and select the repository. The app's repository access, in
+   GitHub's **Settings > Applications**, must include this repository: without it, Cloudflare can
+   still clone the public repository, but GitHub sends it no pushes, so nothing deploys.
 2. Name the project `astro-mermaid-starter` and use these build settings:
    - Production branch: `main`
    - Framework preset: None
@@ -43,3 +45,26 @@ To stop publishing untested previews, turn off preview deployments in the projec
 
 When `packageManager` or `.node-version` changes, update `PNPM_VERSION` or `NODE_VERSION` in the
 project's **Settings > Variables and secrets** to match.
+
+## After merging
+
+Cloudflare builds each push to `main` on its own. A merge by an agent ends with a check that the
+build reached the demo:
+
+1. Wait for the Cloudflare Pages check run on the merge commit to finish, then confirm it succeeded:
+
+   ```bash
+   gh api repos/jasonworden/astro-mermaid-starter/commits/<merge-sha>/check-runs \
+     -q '.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages") | .conclusion'
+   ```
+
+   `success` means it deployed. An empty result means the build is still running, so wait and run
+   it again. `failure` means the build failed: the previous deployment stays live, and the build log
+   is on the project's **Deployments** tab in Cloudflare. If no Cloudflare check run appears after a
+   few minutes, check the app's repository access (see step 1 above).
+
+2. Fetch a page the merge changed on <https://astro.mermaidlint.com> and confirm the change is there.
+   It can take a minute after the check succeeds.
+
+Merges made outside an agent are covered by a Cloudflare notification: a failed production
+deployment of `astro-mermaid-starter` emails the account owner.
