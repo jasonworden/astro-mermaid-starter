@@ -18,8 +18,9 @@ Problems with Mermaid diagnostics or formatting belong in the
 
 You need Node 26 or newer and pnpm 10. Node 25 and later no longer bundle Corepack: run
 `npm install --global corepack@latest` and then `corepack enable` to use the pnpm version pinned in
-`packageManager`, or install pnpm 10 any other way. The
-spelling, link and workflow checks use [typos](https://github.com/crate-ci/typos),
+`packageManager`, or install pnpm 10 any other way.
+
+The spelling, link and workflow checks use [typos](https://github.com/crate-ci/typos),
 [lychee](https://lychee.cli.rs), [actionlint](https://github.com/rhysd/actionlint) and
 [zizmor](https://docs.zizmor.sh), which are not on npm; `brew bundle` installs them.
 
