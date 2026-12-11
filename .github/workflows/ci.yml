@@ -151,18 +151,17 @@ jobs:
     name: e2e (playwright, chromium)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Playwright's image has the browsers and their system libraries, so nothing is installed per
-    # run. Keep its tag at the @playwright/test version in pnpm-lock.yaml: Dependabot bumps the
-    # package but not this image, and a mismatch fails with a missing-browser error.
-    container:
-      image: mcr.microsoft.com/playwright:v1.66.0-noble
-      options: --user 1001
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/setup
+
+      # Installed per run from the locked @playwright/test, so the browser always matches it and a
+      # Dependabot bump needs no other change.
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Build
         run: pnpm build
