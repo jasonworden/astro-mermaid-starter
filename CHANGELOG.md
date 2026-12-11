@@ -27,6 +27,9 @@ All notable changes to this project are documented here. The format follows
   `.node-version`, a composite action holds the shared setup, each lint is its own step, and
   `astro check` moved to the `tests` job. Dependabot groups action updates and waits seven days
   before proposing a new release.
+- Node 22.23.4+ and 24.16+ are supported as well as 26, which stays the default. A `compat` CI job
+  runs the npm-based checks, tests and build on Node 22 and 24.
+- `CLAUDE.md` and `CODE_OF_CONDUCT.md` are now linted by markdownlint.
 - `DIAGRAM_TYPES` and `SYNTAX_REFERENCE_URL` in `src/lib/mermaid-meta.ts` are no longer exported;
   edit them in place.
 - ESLint uses type-aware typescript-eslint rules (`recommendedTypeChecked`) for TS files.

@@ -7,6 +7,8 @@ export default {
     'src/content/**/*.md',
     'src/content/**/*.mdx',
     'AGENTS.md',
+    'CLAUDE.md',
+    'CODE_OF_CONDUCT.md',
     'CHANGELOG.md',
     'CONTRIBUTING.md',
     'SECURITY.md',

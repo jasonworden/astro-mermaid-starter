@@ -28,7 +28,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 
 ## Commands
 
-Node 26 or newer and pnpm 10 are required. typos, lychee, actionlint and zizmor are not on npm:
+Node 22.23.4+, 24.16+ or 26.3+ (26 is the default, in `.node-version`) and pnpm 10 are required;
+CI's `compat` job checks 22 and 24. typos, lychee, actionlint and zizmor are not on npm:
 `brew bundle` installs them from the `Brewfile`.
 
 | Command                  | Purpose                                                                                        |

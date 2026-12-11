@@ -28,7 +28,8 @@ pnpm install
 pnpm dev
 ```
 
-It needs Node 26 or newer and pnpm 10 (see `engines` and `packageManager` in `package.json`).
+It needs Node 22.23.4+, 24.16+ or 26.3+ (26 is the default, in `.node-version`) and pnpm 10 (see
+`engines` and `packageManager` in `package.json`). CI tests all three.
 
 After creating your repository, replace the template's details with your own:
 
