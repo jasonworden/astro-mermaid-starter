@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import DocPage from '@/layouts/DocPage.astro';
 import { tocHeadings } from '@/lib/nav';
+import { ogImagePath } from '@/lib/og-image';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -12,6 +13,11 @@ const { doc } = Astro.props;
 const { Content, headings } = await render(doc);
 ---
 
-<DocPage title={doc.data.title} description={doc.data.description} toc={tocHeadings(headings)}>
+<DocPage
+  title={doc.data.title}
+  description={doc.data.description}
+  toc={tocHeadings(headings)}
+  ogImage={ogImagePath(`docs/${doc.id}`)}
+>
   <Content />
 </DocPage>
