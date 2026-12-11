@@ -8,6 +8,7 @@ export default {
     'src/content/**/*.mdx',
     'CONTRIBUTING.md',
     'SECURITY.md',
+    '!tests/lint/fixtures/**',
   ],
   ignores: ['docs/superpowers/**', 'node_modules/**', 'dist/**', '.astro/**'],
   customRules: mermaid,

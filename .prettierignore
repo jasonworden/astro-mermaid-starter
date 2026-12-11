@@ -5,3 +5,4 @@ dist/
 .superpowers/
 docs/superpowers/
 pnpm-lock.yaml
+tests/lint/fixtures/
