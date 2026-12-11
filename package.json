@@ -18,7 +18,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "pnpm lint:code && pnpm lint:styles && pnpm lint:markdown && pnpm lint:spelling",
-    "lint:code": "eslint \"**/*.{js,mjs,ts,astro}\"",
+    "lint:code": "astro sync && eslint \"**/*.{js,mjs,ts,astro}\"",
     "lint:markdown": "markdownlint-cli2",
     "lint:styles": "stylelint \"**/*.css\"",
     "lint:spelling": "typos",
