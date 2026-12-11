@@ -34,7 +34,7 @@ repository page, then clone your new repository and run `pnpm install` and `pnpm
 
 Start with `src/site.config.ts`: set your site's `title` and `description`, and point `repoUrl` at
 your own repository (or remove it to drop the GitHub link from the header). The
-[README](https://github.com/jasonworden/astro-mermaid-starter#use-this-template) lists the other
+[`README.md`](https://github.com/jasonworden/astro-mermaid-starter#use-this-template) lists the other
 template details to replace, such as the license holder and `CODEOWNERS`.
 
 ## Add your first diagram
@@ -101,7 +101,7 @@ GitHub repository, the quickest route is Cloudflare:
    published.
 
 From then on, every push to `main` deploys, with no token to store. The
-[Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) section of the README
+[Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) section of `README.md`
 links the full guide, with the exact files, GitHub Pages, and what to do for a private repository.
 
 ## Next steps
