@@ -75,6 +75,16 @@ describe('built MermaidDiagram component', () => {
       '<button type="button" class="mermaid-enlarge" aria-haspopup="dialog" data-label="flowchart" aria-label="Enlarge flowchart"></button>',
     );
   });
+
+  // Whitespace inside the link would be underlined past the keyword, unlike the
+  // Markdown plugin's caption, so the type link must hug its contents.
+  it('captions like the Markdown plugin, with nothing but the type inside the link', () => {
+    const caption = html.match(/<p class="mermaid-caption not-prose">(.*?)<\/p>/s)?.[1];
+    expect(caption, 'a caption on the home page').toBeDefined();
+    expect(caption?.trim()).toMatch(
+      /^A <a href="https:\/\/mermaid\.js\.org\/syntax\/flowchart\.html"[^>]*><code>flowchart<\/code><\/a> in <a [^>]*>Mermaid<\/a>$/,
+    );
+  });
 });
 
 function builtCss() {
