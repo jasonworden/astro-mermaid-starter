@@ -1,0 +1,48 @@
+# Contributing
+
+Thanks for helping improve astro-mermaid-starter. This project follows the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Scope
+
+The template shows one recommended Astro setup for Mermaid-heavy content sites, and it is meant to
+stay small. These are out of scope: personal content, a site theme, search, RSS, OG images,
+analytics, deploy workflows, Playwright, and an npm package or Astro integration. Bug fixes,
+accuracy and clarity improvements to docs, and keeping the setup current with Astro, Mermaid and
+mermaid-lint are welcome. For anything larger, open an issue first.
+
+Problems with Mermaid diagnostics or formatting belong in the
+[mermaid-lint repository](https://github.com/jasonworden/mermaid-lint/issues).
+
+## Set up
+
+You need Node 26 or newer and pnpm 10 (`corepack enable` picks up the pinned version).
+
+```bash
+pnpm install
+pnpm dev
+```
+
+`pnpm install` also sets up a Husky pre-commit hook that runs `pnpm format:check` and `pnpm lint`
+over the whole tree, not only the staged files, so a commit fails while any file is unformatted or
+has a lint error.
+
+## Make a change
+
+1. Fork the repository and create a branch from `main`.
+2. Make the change, with tests for new or changed behavior. See [AGENTS.md](AGENTS.md) for the
+   layout and conventions.
+3. Run `pnpm format` if the format check fails, then `pnpm verify`. It runs format check, lint,
+   `astro check`, unit tests, a build and the build-output tests, which are the same checks CI runs.
+4. Add a line under Unreleased in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
+5. Open a pull request and fill in the template. Pull requests are squash-merged and need the `ci`
+   check to pass.
+
+Commit messages and pull request titles should say what changed in the imperative mood. A
+[Conventional Commits](https://www.conventionalcommits.org/) prefix (`feat:`, `fix:`, `docs:`,
+`chore:`) is used in this repository's history.
+
+## Reporting problems
+
+- Bugs and feature ideas: use the issue templates.
+- Security issues: follow [SECURITY.md](SECURITY.md). Do not open a public issue.

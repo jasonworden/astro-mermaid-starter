@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the template does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If the problem is a wrong or missing Mermaid diagnostic from the linter, please report it in [mermaid-lint](https://github.com/jasonworden/mermaid-lint/issues) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, and the Mermaid source or Markdown that triggers it.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The release tag or commit SHA of the template.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node, pnpm and browser versions, and your OS.
+      placeholder: Node 26.0.0, pnpm 10.26.1, Chrome 140, macOS 15

@@ -1,0 +1,32 @@
+---
+import { diagramMeta, enlargeButtonAttributes } from '@/lib/mermaid-meta';
+
+interface Props {
+  /** Raw Mermaid source, e.g. `flowchart TD\n  A --> B`. */
+  code: string;
+}
+
+const { code } = Astro.props;
+const { label, docUrl, article, before, keyword, after } = diagramMeta(code);
+---
+
+<div class="mermaid-figure not-prose">
+  <pre class="mermaid" data-diagram={code}>{code}</pre>
+  <button {...enlargeButtonAttributes(label)}></button>
+</div>
+<p class="mermaid-caption not-prose">
+  {article}
+  <a href={docUrl} target="_blank" rel="noreferrer noopener"
+    >{
+      keyword ? (
+        <>
+          {before}
+          <code>{keyword}</code>
+          {after}
+        </>
+      ) : (
+        label
+      )
+    }</a
+  > in <a href="https://mermaid.js.org/intro/" target="_blank" rel="noreferrer noopener">Mermaid</a>
+</p>

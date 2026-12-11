@@ -1,2 +1,143 @@
 # astro-mermaid-starter
-Astro starter for Mermaid-heavy content sites, wired for mermaid-lint, Prettier, ESLint, markdownlint and CI.
+
+[![ci](https://github.com/jasonworden/astro-mermaid-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonworden/astro-mermaid-starter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+An [Astro](https://astro.build/) starter for content sites with lots of [Mermaid](https://mermaid.js.org/)
+diagrams. Authors write a plain `mermaid` fence in Markdown or MDX. The build turns it into a
+captioned figure, the browser renders it as SVG in the current light or dark theme with a zoomable
+view, and the same fence is validated and formatted before it can ship.
+
+```mermaid
+flowchart LR
+    Fence["mermaid fence in Markdown"] --> Lint["markdownlint and Prettier check the source"]
+    Lint --> Build["Astro build emits a figure and caption"]
+    Build --> Render["Mermaid draws the SVG in the browser"]
+    Render --> Zoom["Enlarge opens a zoomable view"]
+```
+
+## Use this template
+
+On GitHub, select **Use this template** to create a repository from it. Or scaffold a project
+locally:
+
+```bash
+pnpm create astro --template jasonworden/astro-mermaid-starter my-site
+cd my-site
+pnpm install
+pnpm dev
+```
+
+It needs Node 26 or newer and pnpm 10 (see `engines` and `packageManager` in `package.json`).
+
+After creating your repository, replace the template's details with your own:
+
+- `.github/CODEOWNERS`: your user or team.
+- `package.json`: `name`, `version`, `description` and `repository`.
+- `LICENSE`: the copyright holder.
+- `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` and `CODE_OF_CONDUCT.md`: the reporting and
+  contact links.
+- `CHANGELOG.md`: clear the template's history.
+- `src/site.config.ts`: the site title and description.
+- `README.md`: the title and the CI badge URL.
+
+## What's included
+
+- **Rendering:** a Sätteri Markdown plugin and a `MermaidDiagram` component (for `.astro` and MDX
+  pages) that produce identical figures and captions, a client runtime that follows the light and
+  dark theme, and an Enlarge button from [mermaid-lightbox](https://www.npmjs.com/package/mermaid-lightbox).
+- **Validation:** [`@mermaid-lint/markdownlint`](https://github.com/jasonworden/mermaid-lint) runs
+  inside `markdownlint-cli2`, so a diagram with a syntax error fails the lint step.
+- **Formatting:** Prettier with `prettier-plugin-astro` and `@mermaid-lint/prettier-plugin`, which
+  lays out diagram source consistently.
+- **Checks:** ESLint, `astro check`, Vitest unit tests, and build-output tests that inspect the
+  built HTML.
+- **Automation:** a Husky pre-commit hook, GitHub Actions CI, CodeQL and Dependabot.
+- **Sample content:** a diagram gallery with examples of fourteen stable diagram types, plus a getting
+  started page and an MDX page, under `src/content/docs/`.
+
+## Scripts
+
+| Script                   | What it does                                                |
+| ------------------------ | ----------------------------------------------------------- |
+| `pnpm dev`               | Starts the Astro dev server.                                |
+| `pnpm build`             | Builds the static site into `dist/`.                        |
+| `pnpm preview`           | Serves the built `dist/` locally.                           |
+| `pnpm check`             | Runs `astro check` (types and Astro diagnostics).           |
+| `pnpm format`            | Formats everything with Prettier, including diagram source. |
+| `pnpm format:check`      | Fails if anything is unformatted.                           |
+| `pnpm lint`              | Runs `lint:code` and `lint:markdown`.                       |
+| `pnpm lint:code`         | Runs ESLint on JS, TS and Astro files.                      |
+| `pnpm lint:markdown`     | Runs markdownlint, including Mermaid syntax validation.     |
+| `pnpm test`              | Runs the unit tests.                                        |
+| `pnpm test:build-output` | Checks the HTML in `dist/` (run `pnpm build` first).        |
+| `pnpm verify`            | Runs every check above in order. CI runs the same checks.   |
+
+## Adding a diagram
+
+Add a `mermaid` fence to any page under `src/content/docs/`:
+
+````markdown
+```mermaid
+flowchart LR
+    Write --> Lint --> Build --> Publish
+```
+````
+
+Then run `pnpm format` to lay the source out, `pnpm lint:markdown` to validate it, and `pnpm dev` to
+see it. Do not write a caption: the build adds one ("A flowchart in Mermaid") that links to the
+Mermaid docs for the diagram type.
+
+In an MDX or `.astro` page, use the component when the source comes from code:
+
+```mdx
+import MermaidDiagram from "@/components/MermaidDiagram.astro";
+
+<MermaidDiagram code={"flowchart LR\n    A --> B"} />
+```
+
+To add Markdown files outside the folders markdownlint already covers, add them to `globs` in
+`.markdownlint-cli2.mjs`. See [docs/customizing.md](docs/customizing.md).
+
+## Editor setup
+
+Open the project in VS Code and accept the recommended extensions from `.vscode/extensions.json`:
+the [mermaid-lint extension](https://marketplace.visualstudio.com/items?itemName=mermaid-lint.mermaid-lint-vscode)
+(live diagnostics inside Markdown and MDX fences), Astro, ESLint, Prettier and markdownlint. Set
+Prettier as the default formatter to format diagrams on save.
+
+## Deploying
+
+`pnpm build` writes a plain static site to `dist/`, so any static host works. See the Astro guides
+for [Cloudflare Pages](https://docs.astro.build/en/guides/deploy/cloudflare/),
+[Netlify](https://docs.astro.build/en/guides/deploy/netlify/) and
+[GitHub Pages](https://docs.astro.build/en/guides/deploy/github/).
+
+This template has no deploy workflow and sets no `site` or `base`. If you serve the site from a
+subpath, such as a GitHub Pages project site, set Astro's
+[`base`](https://docs.astro.build/en/reference/configuration-reference/#base) option. Internal
+links honor it: pages build them with `withBase()` from `src/lib/url.ts`, and Markdown content uses
+relative links. The tests only build with the default base, so base-path builds are not covered.
+
+## Documentation
+
+- [Architecture](docs/architecture.md): how a fence becomes a rendered diagram, and where validation
+  happens.
+- [Customizing](docs/customizing.md): palette, captions, the lightbox, markdownlint rules and the
+  mermaid-lint config file.
+- [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md),
+  [Security policy](SECURITY.md) and [Changelog](CHANGELOG.md).
+
+## Relationship to mermaid-lint
+
+This repository is the concrete example for the
+[mermaid-lint Astro guide](https://github.com/jasonworden/mermaid-lint/blob/main/docs/integrations/astro.md):
+Astro owns rendering and build correctness, and mermaid-lint owns Mermaid authoring correctness. If
+your repository does not use markdownlint, mermaid-lint also ships a standalone CLI:
+`npx mermaid-lint check` lints and checks formatting in one run, and `npx mermaid-lint fix` applies
+the fixes. Wrong or missing diagnostics belong in the
+[mermaid-lint issue tracker](https://github.com/jasonworden/mermaid-lint/issues).
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+/* Styles the Markdown pages (`prose` on the article in DocPage.astro). */
+@plugin '@tailwindcss/typography';
+/* Enlarge button and dialog for Mermaid diagrams; themed below. */
+@import 'mermaid-lightbox/style.css' layer(components);
+
+/* Running text is set in Charter, a serif designed for screens. It ships with
+   macOS and iOS, so nothing is downloaded; other systems fall back to Sitka
+   Text, Cambria or Bitstream Charter. Headings, the header, captions, code and
+   diagrams stay in the sans and mono stacks. */
+@theme {
+  --font-serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+}
+@layer base {
+  /* Mermaid draws labels as HTML <p> inside the SVG, so skip diagrams. */
+  main :is(p, li, blockquote, dd, td):not(.mermaid-caption, pre.mermaid *) {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Dark mode follows the data-theme attribute that ThemeProvider sets. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --mermaid-lightbox-bg: #ffffff;
+  --mermaid-lightbox-text: #1f2328;
+  /* Whatever sits behind a diagram: the page, or the enlarged panel below. */
+  --diagram-surface: #ffffff;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --mermaid-lightbox-bg: #1b1f27;
+  --mermaid-lightbox-text: #d3d6db;
+  --diagram-surface: var(--color-slate-900);
+}
+.mermaid-lightbox-inner {
+  --diagram-surface: var(--mermaid-lightbox-bg);
+}
+
+/* Mermaid renders into <pre class="mermaid">. Draw the diagram directly on the
+   page background and centre it. */
+pre.mermaid {
+  margin-inline: auto;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  overflow-x: auto;
+  cursor: zoom-in;
+}
+/* Tailwind's preflight makes every svg display:block, so text-align on the
+   <pre> can't centre it; auto inline margins do. */
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+/* keep in sync with LIGHT_VARS / DARK_VARS in src/scripts/mermaid-theme.ts */
+/* Subgraph/cluster titles read as section headers. !important because
+   mermaid injects ID-scoped label colours. The lightbox copy sits outside the
+   page content, so it needs the same rules. */
+:is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label .nodeLabel {
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78em;
+  color: #c24c66 !important;
+}
+html[data-theme='dark'] :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label .nodeLabel {
+  color: #5dc49b !important;
+}
+/* Sequence message labels sit on lifelines. A halo in the surface colour
+   breaks the line behind the text so it stays readable. !important because
+   mermaid injects ID-scoped `stroke: none` on message text. */
+:is(pre.mermaid, .mermaid-lightbox-inner) .messageText {
+  paint-order: stroke fill;
+  stroke: var(--diagram-surface) !important;
+  stroke-width: 6px !important;
+  stroke-linejoin: round;
+}
+/* Pad edge-label backgrounds without moving the text. */
+:is(pre.mermaid, .mermaid-lightbox-inner) .edgeLabel foreignObject {
+  overflow: visible !important;
+}
+:is(pre.mermaid, .mermaid-lightbox-inner) .edgeLabel p:not(:empty) {
+  padding: 2px 4px !important;
+  margin: -2px -4px !important;
+}
+/* Auto-generated caption under each diagram. The figure and caption carry
+   `not-prose`, so these rules and Mermaid's own SVG styles are not overridden
+   by the typography plugin. */
+/* keep in sync with LIGHT_VARS / DARK_VARS in src/scripts/mermaid-theme.ts */
+.mermaid-figure:has(+ .mermaid-caption) pre.mermaid {
+  margin-bottom: 0.5rem;
+}
+.mermaid-caption {
+  margin-top: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #566066;
+}
+html[data-theme='dark'] .mermaid-caption {
+  color: #9aa4ac;
+}
+.mermaid-caption a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+.mermaid-caption a:hover {
+  color: #2563eb;
+}
+html[data-theme='dark'] .mermaid-caption a:hover {
+  color: #60a5fa;
+}
+/* Inline code, in prose and captions: a boxy dotted outline (shared with
+   jasonworden.com) rather than a filled chip. Code inside a link stays inline,
+   so the link's underline and hover colour run through it. */
+.prose :where(:not(pre) > code),
+.mermaid-caption code {
+  border: 1px dotted #666;
+  border-radius: 2px;
+  padding: 0 0.15em;
+}
+/* Caption keywords stay italic, like the rest of the caption. */
+.mermaid-caption code {
+  font-size: 0.92em;
+}

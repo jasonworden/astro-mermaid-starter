@@ -1,0 +1,20 @@
+---
+title: MDX components
+description: Use a Mermaid fence or the MermaidDiagram component inside an MDX page.
+---
+
+import MermaidDiagram from '@/components/MermaidDiagram.astro';
+
+MDX pages support the same fenced code blocks as Markdown.
+
+```mermaid
+flowchart LR
+    Fence --> Figure
+```
+
+When the diagram source comes from code, pass it to the `MermaidDiagram` component instead:
+
+<MermaidDiagram
+  code={`flowchart LR
+  Component --> Figure`}
+/>

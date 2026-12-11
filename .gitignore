@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# Astro build output / cache
+dist/
+.astro/
+
+# editor (the recommended-extensions list is tracked)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Machine-local Claude Code settings
+.claude/settings.local.json

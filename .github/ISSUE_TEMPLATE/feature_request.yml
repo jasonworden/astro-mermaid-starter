@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement to the template.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template stays small on purpose: it shows one recommended setup, not every option. See the non-goals in [CONTRIBUTING.md](https://github.com/jasonworden/astro-mermaid-starter/blob/main/CONTRIBUTING.md) before proposing larger additions.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What you would add or change, and any alternatives you considered.
+    validations:
+      required: true

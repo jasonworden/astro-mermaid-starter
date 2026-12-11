@@ -1,0 +1,24 @@
+import mermaid from '@mermaid-lint/markdownlint';
+
+export default {
+  globs: [
+    'README.md',
+    'docs/**/*.md',
+    'src/content/**/*.md',
+    'src/content/**/*.mdx',
+    'AGENTS.md',
+    'CHANGELOG.md',
+    'CONTRIBUTING.md',
+    'SECURITY.md',
+    '.github/**/*.md',
+  ],
+  ignores: ['node_modules/**', 'dist/**', '.astro/**'],
+  customRules: mermaid,
+  config: {
+    default: true,
+    MD013: false,
+    MD010: { code_blocks: false },
+    MD033: false,
+    MD041: false,
+  },
+};

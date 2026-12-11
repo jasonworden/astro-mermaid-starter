@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import { withBase } from '@/lib/url';
+---
+
+<Base title="About" description="What this starter is for and where to begin.">
+  <h1 class="text-3xl font-bold">About</h1>
+  <p class="mt-4">
+    This starter is for content sites that lean on Mermaid diagrams. Diagrams are written as
+    Markdown fences, checked by the linter, formatted by Prettier and rendered in the browser in
+    light and dark themes. Read more in the
+    <a class="underline" href={withBase('docs/getting-started/')}>getting started guide</a>.
+  </p>
+</Base>

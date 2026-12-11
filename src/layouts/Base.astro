@@ -1,0 +1,40 @@
+---
+import '@/styles/global.css';
+import MermaidRuntime from '@/components/MermaidRuntime.astro';
+import ThemeProvider from '@/components/ThemeProvider.astro';
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { withBase } from '@/lib/url';
+import { siteConfig } from '@/site.config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <ThemeProvider />
+  </head>
+  <body
+    class="mx-auto flex min-h-screen max-w-3xl flex-col bg-white px-4 text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-200"
+  >
+    <header class="flex items-center justify-between py-4">
+      <a href={withBase('')} class="text-lg font-semibold">{siteConfig.title}</a>
+      <ThemeToggle />
+    </header>
+    <main class="flex-1 py-6">
+      <slot />
+    </main>
+    <footer class="py-6 text-sm text-slate-500 dark:text-slate-400">
+      <p>Built with Astro and Mermaid.</p>
+    </footer>
+    <MermaidRuntime />
+  </body>
+</html>
