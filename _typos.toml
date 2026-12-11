@@ -1,0 +1,4 @@
+# Spell check for code, comments and docs: https://github.com/crate-ci/typos
+# Files in .gitignore are skipped. Add false positives under [default.extend-words].
+[files]
+extend-exclude = ["pnpm-lock.yaml", "tests/lint/fixtures/"]

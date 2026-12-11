@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 
 vi.mock('mermaid', () => ({
   default: {
@@ -10,7 +10,7 @@ vi.mock('mermaid', () => ({
 // Separate from mermaid-theme.test.ts: importing the module starts watching the
 // theme, so each test here loads its own copy and stops it afterwards.
 describe('diagram rendering', () => {
-  let addListener: ReturnType<typeof vi.spyOn>;
+  let addListener: MockInstance<typeof document.addEventListener>;
   let observers: MutationObserver[];
 
   beforeEach(() => {
@@ -30,7 +30,7 @@ describe('diagram rendering', () => {
 
   afterEach(() => {
     for (const [type, listener] of addListener.mock.calls) {
-      document.removeEventListener(type as string, listener as EventListener);
+      document.removeEventListener(type, listener as EventListener);
     }
     addListener.mockRestore();
     for (const observer of observers) observer.disconnect();

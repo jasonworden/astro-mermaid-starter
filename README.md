@@ -53,28 +53,36 @@ After creating your repository, replace the template's details with your own:
   inside `markdownlint-cli2`, so a diagram with a syntax error fails the lint step.
 - **Formatting:** Prettier with `prettier-plugin-astro` and `@mermaid-lint/prettier-plugin`, which
   lays out diagram source consistently.
-- **Checks:** ESLint, `astro check`, Vitest unit tests, and build-output tests that inspect the
-  built HTML.
-- **Automation:** a Husky pre-commit hook, GitHub Actions CI, CodeQL and Dependabot.
+- **Checks:** type-aware ESLint, Stylelint, `astro check`, Vitest unit tests, build-output tests
+  that inspect the built HTML, a [typos](https://github.com/crate-ci/typos) spell check and a
+  [lychee](https://lychee.cli.rs) link check of the built site.
+- **Automation:** a Husky pre-commit hook that runs lint-staged on staged files, GitHub Actions CI,
+  CodeQL and Dependabot.
 - **Sample content:** a diagram gallery with examples of fourteen stable diagram types, plus a getting
   started page and an MDX page, under `src/content/docs/`.
 
 ## Scripts
 
-| Script                   | What it does                                                |
-| ------------------------ | ----------------------------------------------------------- |
-| `pnpm dev`               | Starts the Astro dev server.                                |
-| `pnpm build`             | Builds the static site into `dist/`.                        |
-| `pnpm preview`           | Serves the built `dist/` locally.                           |
-| `pnpm check`             | Runs `astro check` (types and Astro diagnostics).           |
-| `pnpm format`            | Formats everything with Prettier, including diagram source. |
-| `pnpm format:check`      | Fails if anything is unformatted.                           |
-| `pnpm lint`              | Runs `lint:code` and `lint:markdown`.                       |
-| `pnpm lint:code`         | Runs ESLint on JS, TS and Astro files.                      |
-| `pnpm lint:markdown`     | Runs markdownlint, including Mermaid syntax validation.     |
-| `pnpm test`              | Runs the unit tests.                                        |
-| `pnpm test:build-output` | Checks the HTML in `dist/` (run `pnpm build` first).        |
-| `pnpm verify`            | Runs every check above in order. CI runs the same checks.   |
+| Script                   | What it does                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `pnpm dev`               | Starts the Astro dev server.                                                         |
+| `pnpm build`             | Builds the static site into `dist/`.                                                 |
+| `pnpm preview`           | Serves the built `dist/` locally.                                                    |
+| `pnpm check`             | Runs `astro check` (types and Astro diagnostics).                                    |
+| `pnpm format`            | Formats everything with Prettier, including diagram source.                          |
+| `pnpm format:check`      | Fails if anything is unformatted.                                                    |
+| `pnpm lint`              | Runs `lint:code`, `lint:styles`, `lint:markdown`, `lint:spelling`.                   |
+| `pnpm lint:code`         | Runs ESLint on JS, TS and Astro files.                                               |
+| `pnpm lint:styles`       | Runs Stylelint on CSS files.                                                         |
+| `pnpm lint:markdown`     | Runs markdownlint, including Mermaid syntax validation.                              |
+| `pnpm lint:spelling`     | Runs typos over the repository (needs `brew bundle`).                                |
+| `pnpm lint:links`        | Runs lychee over `dist/` and the docs (needs `brew bundle`; run `pnpm build` first). |
+| `pnpm test`              | Runs the unit tests.                                                                 |
+| `pnpm test:build-output` | Checks the HTML in `dist/` (run `pnpm build` first).                                 |
+| `pnpm verify`            | Runs every check above in order. CI runs the same checks.                            |
+
+typos and lychee are not on npm. `brew bundle` installs both from the `Brewfile`; on other systems,
+see their install guides.
 
 ## Adding a diagram
 
