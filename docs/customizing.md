@@ -18,8 +18,10 @@ shell to replace with your own layout.
 
 Captions are generated, not authored, so every diagram is described the same way. To change the
 wording or markup, edit the paragraph the plugin builds in `src/plugins/mermaid.ts` and the matching
-`<p class="mermaid-caption">` in `src/components/MermaidDiagram.astro`. Keep them in sync so
-Markdown and component diagrams read the same, and update the tests that check the caption.
+`<p class="mermaid-caption not-prose">` in `src/components/MermaidDiagram.astro`. Keep them in sync
+so Markdown and component diagrams read the same, and update the tests that check the caption. The
+figure and caption carry `not-prose` so the Tailwind Typography styles on Markdown pages leave them
+alone; keep that class if you change the markup.
 
 To change a label or its documentation link, or to support a new diagram type, edit
 `DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`. Labels read as "A &lt;label&gt; in Mermaid", so keep
@@ -46,8 +48,8 @@ The `cursor: zoom-in` on `pre.mermaid` in `global.css` also hints at the lightbo
 Everything is configured in `.markdownlint-cli2.mjs`:
 
 - `globs` lists the files to lint: `README.md`, `docs/**/*.md`, `src/content/**/*.md`,
-  `src/content/**/*.mdx`, `CONTRIBUTING.md` and `SECURITY.md`. Add a path here to cover more
-  Markdown.
+  `src/content/**/*.mdx`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md` and
+  `.github/**/*.md`. Add a path here to cover more Markdown.
 - `config` holds the markdownlint rule settings. The template turns off line length (`MD013`),
   inline HTML (`MD033`) and first-line heading (`MD041`) and allows hard tabs in code blocks
   (`MD010`).
@@ -97,4 +99,4 @@ options is in the
 
 `prettier.config.mjs` sets a 100-column width, single quotes (double quotes in Markdown) and
 `proseWrap: 'preserve'`, so your Markdown line breaks stay as written. `.prettierignore` excludes
-build output, the lockfile, `docs/superpowers/` and the lint fixture.
+build output, the lockfile and the lint fixture.

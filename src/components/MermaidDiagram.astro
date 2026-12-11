@@ -10,11 +10,11 @@ const { code } = Astro.props;
 const { label, docUrl } = diagramMeta(code);
 ---
 
-<div class="mermaid-figure">
+<div class="mermaid-figure not-prose">
   <pre class="mermaid" data-diagram={code}>{code}</pre>
   <button {...enlargeButtonAttributes(label)}></button>
 </div>
-<p class="mermaid-caption">
+<p class="mermaid-caption not-prose">
   A <a href={docUrl} target="_blank" rel="noreferrer noopener"><code>{label}</code></a> in <a
     href="https://mermaid.js.org/intro/"
     target="_blank"

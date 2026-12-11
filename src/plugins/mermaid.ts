@@ -12,7 +12,8 @@ const element = (tag: string, attributes: Record<string, string>, children: Cust
  * Convert ```mermaid fenced code blocks into a `<pre class="mermaid">` (so
  * code highlighters leave the source alone and mermaid.js renders it on the
  * client), wrapped with its lightbox Enlarge button in a `.mermaid-figure`, and
- * followed by a generic, type-based caption paragraph. The raw source is
+ * followed by a generic, type-based caption paragraph. Both carry `not-prose`
+ * so the typography plugin leaves the diagram and caption styles alone. The raw source is
  * stashed in `data-diagram` so the theme toggle can re-render diagrams without
  * a reload.
  *
@@ -35,7 +36,7 @@ export function satteriMermaidPlugin(): MdastPluginDefinition {
       if (node.lang !== 'mermaid') return;
       const { label, docUrl } = diagramMeta(node.value);
       ctx.replaceNode(node, [
-        element('div', { class: 'mermaid-figure' }, [
+        element('div', { class: 'mermaid-figure not-prose' }, [
           element('pre', { class: 'mermaid', 'data-diagram': node.value }, [
             { type: 'mermaid-source', value: node.value },
           ]),
@@ -43,7 +44,7 @@ export function satteriMermaidPlugin(): MdastPluginDefinition {
         ]),
         {
           type: 'paragraph',
-          data: { hProperties: { className: ['mermaid-caption'] } },
+          data: { hProperties: { className: ['mermaid-caption', 'not-prose'] } },
           children: [
             { type: 'text', value: 'A ' },
             { type: 'link', url: docUrl, children: [{ type: 'inlineCode', value: label }] },

@@ -14,14 +14,14 @@ describe('built diagram gallery', () => {
     const fences = fencesIn('diagram-gallery.md');
     expect(fences).toBe(7);
     expect(count(html, /<pre class="mermaid" data-diagram="/g)).toBe(fences);
-    expect(count(html, /<div class="mermaid-figure">/g)).toBe(fences);
+    expect(count(html, /<div class="mermaid-figure not-prose">/g)).toBe(fences);
     expect(count(html, /<button [^>]*class="mermaid-enlarge"/g)).toBe(fences);
   });
 
   it('captions each diagram with a link to the Mermaid docs', () => {
-    expect(count(html, /<p class="mermaid-caption">A <a href="https:\/\/mermaid\.js\.org/g)).toBe(
-      7,
-    );
+    expect(
+      count(html, /<p class="mermaid-caption not-prose">A <a href="https:\/\/mermaid\.js\.org/g),
+    ).toBe(7);
   });
 
   describe('nested mindmap', () => {
@@ -56,7 +56,7 @@ describe('built MDX page', () => {
 
   it('renders the Markdown fence and the component as figures', () => {
     expect(fencesIn('mdx-components.mdx')).toBe(1);
-    expect(count(html, /<div class="mermaid-figure">/g)).toBe(2);
+    expect(count(html, /<div class="mermaid-figure not-prose">/g)).toBe(2);
     expect(count(html, /<pre class="mermaid" data-diagram="/g)).toBe(2);
   });
 });

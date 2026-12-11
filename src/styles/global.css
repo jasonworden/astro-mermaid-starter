@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Styles the Markdown pages (`prose` on the article in DocPage.astro). */
+@plugin '@tailwindcss/typography';
 /* Enlarge button and dialog for Mermaid diagrams; themed below. */
 @import 'mermaid-lightbox/style.css' layer(components);
 
@@ -31,6 +33,7 @@ pre.mermaid svg {
   max-width: 100%;
   height: auto;
 }
+/* keep in sync with LIGHT_VARS / DARK_VARS in src/scripts/mermaid-theme.ts */
 /* Subgraph/cluster titles read as section headers. !important because
    mermaid injects ID-scoped label colours. The lightbox copy sits outside the
    page content, so it needs the same rules. */
@@ -52,7 +55,10 @@ html[data-theme='dark'] :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label
   padding: 2px 4px !important;
   margin: -2px -4px !important;
 }
-/* Auto-generated caption under each diagram. */
+/* Auto-generated caption under each diagram. The figure and caption carry
+   `not-prose`, so these rules and Mermaid's own SVG styles are not overridden
+   by the typography plugin. */
+/* keep in sync with LIGHT_VARS / DARK_VARS in src/scripts/mermaid-theme.ts */
 .mermaid-figure:has(+ .mermaid-caption) pre.mermaid {
   margin-bottom: 0.5rem;
 }

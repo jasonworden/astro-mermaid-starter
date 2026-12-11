@@ -19,7 +19,7 @@ async function transform(mermaidSource: string): Promise<string> {
 
 /** Extract the caption's text and its two links from the HTML. */
 function caption(html: string) {
-  const inner = html.match(/<p class="mermaid-caption">(.*?)<\/p>/s)?.[1];
+  const inner = html.match(/<p class="mermaid-caption not-prose">(.*?)<\/p>/s)?.[1];
   if (!inner) throw new Error('No caption found in the HTML');
   const strip = (text: string) => text.replace(/<[^>]+>/g, '');
   const [typeLink, mermaidLink] = [...inner.matchAll(/<a href="([^"]+)">(.*?)<\/a>/g)].map(
@@ -32,7 +32,7 @@ describe('Mermaid auto-captions', () => {
   it('wraps the diagram <pre> and its Enlarge button in a figure, then adds a caption', async () => {
     const html = await transform('flowchart LR\n  A --> B');
     expect(html).toMatch(
-      /^<div class="mermaid-figure"><pre class="mermaid" data-diagram="[^"]*">[^<]*<\/pre><button [^>]*class="mermaid-enlarge"[^>]*><\/button><\/div>\s*<p class="mermaid-caption">/,
+      /^<div class="mermaid-figure not-prose"><pre class="mermaid" data-diagram="[^"]*">[^<]*<\/pre><button [^>]*class="mermaid-enlarge"[^>]*><\/button><\/div>\s*<p class="mermaid-caption not-prose">/,
     );
   });
 

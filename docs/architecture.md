@@ -31,6 +31,10 @@ plugins:
   - a `div.mermaid-figure` holding `pre.mermaid` and an Enlarge `button`, and
   - a `p.mermaid-caption` after it, such as "A flowchart in Mermaid", with links to the Mermaid
     docs for the diagram type and to the Mermaid intro.
+
+  Both carry `not-prose`, so the Tailwind Typography `prose` styles on Markdown pages
+  (`src/layouts/DocPage.astro`) leave the diagram and caption alone.
+
 - `satteriExternalLinksPlugin` (`src/plugins/external-links.ts`) adds `target="_blank"` and
   `rel="noreferrer noopener"` to links that point at other sites, including the caption links.
 
@@ -57,8 +61,9 @@ behavior, and the build-output tests check that diagram source survives.
 `src/layouts/Base.astro` includes `MermaidRuntime.astro` on every page. It loads two scripts:
 
 - `src/scripts/mermaid-theme.ts` renders all `pre.mermaid` elements with Mermaid, using the light or
-  dark palette from `LIGHT_VARS` and `DARK_VARS`. When the theme changes, it restores each diagram's
-  source from `data-diagram` and renders again, so toggling never needs a reload. Renders run one at
+  dark palette from `LIGHT_VARS` and `DARK_VARS`. It watches `data-theme` on `<html>` with a
+  `MutationObserver`, and when the mode changes it restores each diagram's source from
+  `data-diagram` and renders again, so a theme change never needs a reload. Renders run one at
   a time, and a request that arrives mid-render is applied afterwards. The `mermaid` package is
   imported only when the page has a diagram.
 - `src/scripts/mermaid-interactions.ts` enables mermaid-lightbox on `pre.mermaid`. The Enlarge
@@ -66,9 +71,12 @@ behavior, and the build-output tests check that diagram source survives.
   diagram. The library is also imported only on pages with a diagram.
 
 The theme itself comes from `ThemeProvider.astro`, which sets `data-theme` on `<html>` before first
-paint from `localStorage` or `prefers-color-scheme`. `ThemeToggle.astro` and
-`src/scripts/theme-toggle.ts` dispatch a `theme-change` event that the runtime and the lightbox
-listen to. The lightbox closes on that event, because its copy keeps the previous theme's colors.
+paint from `localStorage` or `prefers-color-scheme`, and again when the OS theme changes or the page
+is restored from the back/forward cache. `ThemeToggle.astro` and `src/scripts/theme-toggle.ts`
+dispatch a `theme-change` event; `ThemeProvider` sets `data-theme` and saves the choice, and the
+lightbox closes, because its copy keeps the previous theme's colors. Because diagrams and the
+toggle's `aria-checked` follow the `data-theme` attribute rather than the event, they update for
+every one of those changes, and a toggle click renders once.
 
 The mermaid initialization pins `layout: 'dagre'` and `look: 'classic'` and sets flowchart sizing
 values. Mermaid 12 changed those defaults, and the template's palette and spacing were tuned for
