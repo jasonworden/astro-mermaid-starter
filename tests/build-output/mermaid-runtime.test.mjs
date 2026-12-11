@@ -77,17 +77,31 @@ describe('built MermaidDiagram component', () => {
   });
 });
 
+function builtCss() {
+  return fs
+    .readdirSync(path.join(dist, '_astro'))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => fs.readFileSync(path.join(dist, '_astro', file), 'utf8'))
+    .join('\n');
+}
+
 describe('built diagram styles', () => {
   // Tailwind's preflight makes every svg display:block, which defeats
   // text-align:center on the <pre>; auto inline margins are what centre it.
   it('centres the rendered diagram SVG', () => {
-    const css = fs
-      .readdirSync(path.join(dist, '_astro'))
-      .filter((file) => file.endsWith('.css'))
-      .map((file) => fs.readFileSync(path.join(dist, '_astro', file), 'utf8'))
-      .join('\n');
-    const rule = css.match(/pre\.mermaid svg\{([^}]*)\}/)?.[1];
+    const rule = builtCss().match(/pre\.mermaid svg\{([^}]*)\}/)?.[1];
     expect(rule, 'a pre.mermaid svg rule in the built CSS').toBeDefined();
     expect(rule).toMatch(/margin-inline:auto|margin-left:auto[^}]*margin-right:auto/);
+  });
+
+  // Sequence message labels sit on lifelines; a halo in the surface colour keeps
+  // them readable on the page and in the enlarged view.
+  it('haloes sequence message labels in the surface colour', () => {
+    const css = builtCss();
+    expect(css).toMatch(/\.messageText\{[^}]*paint-order:stroke fill/);
+    expect(css).toMatch(/\.messageText\{[^}]*stroke:var\(--diagram-surface\)/);
+    expect(css).toMatch(
+      /\.mermaid-lightbox-inner\{--diagram-surface:var\(--mermaid-lightbox-bg\)\}/,
+    );
   });
 });
