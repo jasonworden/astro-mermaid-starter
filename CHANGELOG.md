@@ -22,6 +22,9 @@ All notable changes to this project are documented here. The format follows
 - The home page explains what the starter gives you, with links to get started and to the
   diagram gallery. The MDX sample page explains what MDX is, when to use it instead of Markdown,
   and builds a diagram from data.
+- The Getting started page walks through creating a site from the template (`pnpm create astro`
+  or **Use this template**), what to change first, and adding a first page with a diagram. It links
+  to the GitHub repository and the introductory blog post.
 - ESLint uses type-aware typescript-eslint rules (`recommendedTypeChecked`) for TS files.
 - The pre-commit hook runs lint-staged on staged files instead of checking the whole tree.
 
