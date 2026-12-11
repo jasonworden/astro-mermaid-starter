@@ -34,7 +34,7 @@ repository page, then clone your new repository and run `pnpm install` and `pnpm
 
 Start with `src/site.config.ts`: set your site's `title` and `description`, and point `repoUrl` at
 your own repository (or remove it to drop the GitHub link from the header). The
-[README](https://github.com/jasonworden/astro-mermaid-starter#use-this-template) lists the other
+[`README.md`](https://github.com/jasonworden/astro-mermaid-starter#use-this-template) lists the other
 template details to replace, such as the license holder and `CODEOWNERS`.
 
 ## Add your first diagram
@@ -88,8 +88,21 @@ pnpm exec playwright install chromium
 pnpm verify
 ```
 
-When you're ready to publish, `pnpm build` writes a static site to `dist/` that any static host can
-serve.
+## Publish your site
+
+`pnpm build` writes a plain static site to `dist/`, so any static host can serve it. For a public
+GitHub repository, the quickest route is Cloudflare:
+
+1. Add Wrangler (`pnpm add -D wrangler`) and a short `wrangler.jsonc` that points Cloudflare at
+   `dist/`.
+2. In the Cloudflare dashboard, import your repository with Workers Builds, with `pnpm build` as the
+   build command.
+3. Require the `ci` check on `main` in your repository's settings, so only changes that pass it are
+   published.
+
+From then on, every push to `main` deploys, with no token to store. The
+[Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) section of `README.md`
+links the full guide, with the exact files, GitHub Pages, and what to do for a private repository.
 
 ## Next steps
 

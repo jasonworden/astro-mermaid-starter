@@ -125,16 +125,18 @@ Prettier as the default formatter to format diagrams on save.
 
 ## Deploying
 
-`pnpm build` writes a plain static site to `dist/`, so any static host works. See the Astro guides
-for [Cloudflare Pages](https://docs.astro.build/en/guides/deploy/cloudflare/),
-[Netlify](https://docs.astro.build/en/guides/deploy/netlify/) and
-[GitHub Pages](https://docs.astro.build/en/guides/deploy/github/).
+The live demo of this template is at <https://astro.mermaidlint.com>, built by
+[Cloudflare Pages' Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
+rather than Workers. [docs/demo-site.md](docs/demo-site.md) says why.
 
-This template has no deploy workflow and sets no `site` or `base`. If you serve the site from a
-subpath, such as a GitHub Pages project site, set Astro's
-[`base`](https://docs.astro.build/en/reference/configuration-reference/#base) option. Internal
-links honor it: pages build them with `withBase()` from `src/lib/url.ts`, and Markdown content uses
-relative links. The tests only build with the default base, so base-path builds are not covered.
+`pnpm build` writes a plain static site to `dist/`, so any static host works. This template has no
+deploy workflow and sets no `site` or `base`.
+[docs/deploying.md](docs/deploying.md) walks through deploying to Cloudflare (Workers with static
+assets) and to GitHub Pages (a GitHub Actions workflow), including when to set Astro's
+[`base`](https://docs.astro.build/en/reference/configuration-reference/#base) for a GitHub Pages
+project site. Internal links honor `base`: pages build them with `withBase()` from
+`src/lib/url.ts`, and Markdown content uses relative links. The tests only build with the default
+base, so base-path builds are not covered.
 
 ## Documentation
 
@@ -142,6 +144,8 @@ relative links. The tests only build with the default base, so base-path builds 
   happens.
 - [Customizing](docs/customizing.md): palette, captions, the lightbox, markdownlint rules and the
   mermaid-lint config file.
+- [Deploying](docs/deploying.md): Cloudflare and GitHub Pages setup, and when to set `base`.
+- [Demo site](docs/demo-site.md): how this repository's own demo deploys.
 - [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md),
   [Security policy](SECURITY.md) and [Changelog](CHANGELOG.md).
 

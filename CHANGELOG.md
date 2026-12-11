@@ -21,6 +21,12 @@ All notable changes to this project are documented here. The format follows
   docs page renders its diagrams without console errors, the theme toggle re-renders them in the
   dark palette, Enlarge opens and closes by mouse and keyboard, and the menu and "On this page"
   links work on narrow screens.
+- A deploying guide (`docs/deploying.md`) that recommends a setup by repository type: public
+  repositories build from Git with Cloudflare Workers Builds or GitHub Pages, and private ones on
+  GitHub Free deploy to Cloudflare from GitHub Actions after `ci` passes. It includes both
+  workflows and when to set `site` and `base`.
+- A live demo at <https://astro.mermaidlint.com>, built by Cloudflare Pages from `main` through
+  its Git integration. It adds no files to the template; `docs/demo-site.md` records the setup.
 
 ### Changed
 
