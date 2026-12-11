@@ -28,20 +28,20 @@ small, generic and free of personal content, themes, analytics and deploy config
 
 ## Commands
 
-Node 26 or newer and pnpm 10 are required. typos and lychee (spelling and link checks) are not on
-npm: `brew bundle` installs them from the `Brewfile`.
+Node 26 or newer and pnpm 10 are required. typos, lychee, actionlint and zizmor are not on npm:
+`brew bundle` installs them from the `Brewfile`.
 
-| Command                  | Purpose                                                              |
-| ------------------------ | -------------------------------------------------------------------- |
-| `pnpm dev`               | Dev server.                                                          |
-| `pnpm build`             | Build to `dist/`.                                                    |
-| `pnpm format`            | Format everything, diagram source included.                          |
-| `pnpm lint`              | ESLint, Stylelint, markdownlint (with Mermaid validation) and typos. |
-| `pnpm lint:links`        | lychee over `dist/` and the docs; run `pnpm build` first.            |
-| `pnpm check`             | `astro check`.                                                       |
-| `pnpm test`              | Unit tests.                                                          |
-| `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.                       |
-| `pnpm verify`            | Everything CI runs. Run it before opening a PR.                      |
+| Command                  | Purpose                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `pnpm dev`               | Dev server.                                                                                    |
+| `pnpm build`             | Build to `dist/`.                                                                              |
+| `pnpm format`            | Format everything, diagram source included.                                                    |
+| `pnpm lint`              | ESLint, Stylelint, markdownlint (with Mermaid validation), typos, knip, actionlint and zizmor. |
+| `pnpm lint:links`        | lychee over `dist/` and the docs; run `pnpm build` first.                                      |
+| `pnpm check`             | `astro check`.                                                                                 |
+| `pnpm test`              | Unit tests.                                                                                    |
+| `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.                                                 |
+| `pnpm verify`            | Everything CI runs. Run it before opening a PR.                                                |
 
 For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test.ts`.
 
@@ -67,6 +67,11 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
   Markdown). Do not reformat unrelated files.
 - Write tests for behavior changes. Plugin and script tests sit next to the code; rendered-HTML
   checks go in `tests/build-output/`.
+- Workflow actions are pinned to commit SHAs with a version comment; Dependabot bumps both. The
+  versions of typos, actionlint, zizmor and lychee in `ci.yml` are bumped by hand. Shared setup
+  (pnpm, Node from `.node-version`, install) lives in `.github/actions/setup`.
+- knip fails on unused files, dependencies and exports: delete them, or un-export a value used only
+  in its own module.
 - Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
   secrets to the repository.
 - Dependency versions track the maintainer's site; bump them through Dependabot PRs rather than by

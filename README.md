@@ -71,17 +71,19 @@ After creating your repository, replace the template's details with your own:
 | `pnpm check`             | Runs `astro check` (types and Astro diagnostics).                                    |
 | `pnpm format`            | Formats everything with Prettier, including diagram source.                          |
 | `pnpm format:check`      | Fails if anything is unformatted.                                                    |
-| `pnpm lint`              | Runs `lint:code`, `lint:styles`, `lint:markdown`, `lint:spelling`.                   |
+| `pnpm lint`              | Runs every `lint:*` script below except `lint:links`.                                |
 | `pnpm lint:code`         | Runs ESLint on JS, TS and Astro files.                                               |
 | `pnpm lint:styles`       | Runs Stylelint on CSS files.                                                         |
 | `pnpm lint:markdown`     | Runs markdownlint, including Mermaid syntax validation.                              |
 | `pnpm lint:spelling`     | Runs typos over the repository (needs `brew bundle`).                                |
+| `pnpm lint:unused`       | Runs knip: unused files, dependencies and exports.                                   |
+| `pnpm lint:workflows`    | Runs actionlint and zizmor on `.github/` (needs `brew bundle`).                      |
 | `pnpm lint:links`        | Runs lychee over `dist/` and the docs (needs `brew bundle`; run `pnpm build` first). |
 | `pnpm test`              | Runs the unit tests.                                                                 |
 | `pnpm test:build-output` | Checks the HTML in `dist/` (run `pnpm build` first).                                 |
 | `pnpm verify`            | Runs every check above in order. CI runs the same checks.                            |
 
-typos and lychee are not on npm. `brew bundle` installs both from the `Brewfile`; on other systems,
+typos, lychee, actionlint and zizmor are not on npm. `brew bundle` installs them from the `Brewfile`; on other systems,
 see their install guides.
 
 ## Adding a diagram

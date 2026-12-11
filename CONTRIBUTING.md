@@ -17,8 +17,9 @@ Problems with Mermaid diagnostics or formatting belong in the
 ## Set up
 
 You need Node 26 or newer and pnpm 10 (`corepack enable` picks up the pinned version). The
-spelling and link checks use [typos](https://github.com/crate-ci/typos) and
-[lychee](https://lychee.cli.rs), which are not on npm; `brew bundle` installs both.
+spelling, link and workflow checks use [typos](https://github.com/crate-ci/typos),
+[lychee](https://lychee.cli.rs), [actionlint](https://github.com/rhysd/actionlint) and
+[zizmor](https://docs.zizmor.sh), which are not on npm; `brew bundle` installs them.
 
 ```bash
 pnpm install
@@ -43,7 +44,8 @@ links and `astro check` run in `pnpm verify` and CI.
 
 Commit messages and pull request titles should say what changed in the imperative mood. A
 [Conventional Commits](https://www.conventionalcommits.org/) prefix (`feat:`, `fix:`, `docs:`,
-`chore:`) is used in this repository's history.
+`chore:`) is required on pull request titles, because the title becomes the squash commit; the
+`pr-title` check enforces it.
 
 ## Reporting problems
 

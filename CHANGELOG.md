@@ -16,12 +16,20 @@ All notable changes to this project are documented here. The format follows
 - Stylelint (`pnpm lint:styles`), a typos spell check (`pnpm lint:spelling`) and a lychee link check
   of the built site (`pnpm lint:links`), all in `pnpm verify` and CI. A `Brewfile` installs typos
   and lychee.
+- knip (`pnpm lint:unused`) and actionlint and zizmor (`pnpm lint:workflows`) in `pnpm lint` and CI.
+- A `pr-title` check that pull request titles use a Conventional Commits prefix.
 
 ### Changed
 
 - The home page explains what the starter gives you, with links to get started and to the
   diagram gallery. The MDX sample page explains what MDX is, when to use it instead of Markdown,
   and builds a diagram from data.
+- CI: actions are pinned to commit SHAs, checkouts drop their credentials, Node comes from
+  `.node-version`, a composite action holds the shared setup, each lint is its own step, and
+  `astro check` moved to the `tests` job. Dependabot groups action updates and waits seven days
+  before proposing a new release.
+- `DIAGRAM_TYPES` and `SYNTAX_REFERENCE_URL` in `src/lib/mermaid-meta.ts` are no longer exported;
+  edit them in place.
 - ESLint uses type-aware typescript-eslint rules (`recommendedTypeChecked`) for TS files.
 - The pre-commit hook runs lint-staged on staged files instead of checking the whole tree.
 
