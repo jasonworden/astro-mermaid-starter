@@ -9,3 +9,18 @@ describe('built whitespace', () => {
     );
   });
 });
+
+// The MermaidDiagram component builds the caption link in .astro markup. Whitespace
+// just inside the link would be underlined with it, past the keyword.
+describe('built MermaidDiagram captions', () => {
+  it.each(['index.html', 'docs/mdx-components/index.html'])(
+    '%s has no space just inside the caption links',
+    (file) => {
+      const captions = readBuilt(file).match(/<p class="mermaid-caption[^"]*">.*?<\/p>/gs) ?? [];
+      expect(captions.length).toBeGreaterThan(0);
+      for (const caption of captions) {
+        expect(caption).not.toMatch(/<a [^>]*>\s|\s<\/a>/);
+      }
+    },
+  );
+});

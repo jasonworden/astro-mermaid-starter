@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `MermaidDiagram` captions no longer underline a trailing space after the keyword: the
+  component left whitespace inside the caption link.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
