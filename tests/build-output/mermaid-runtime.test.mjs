@@ -114,4 +114,20 @@ describe('built diagram styles', () => {
       /\.mermaid-lightbox-inner\{--diagram-surface:var\(--mermaid-lightbox-bg\)\}/,
     );
   });
+
+  // Captions, subgraph titles and the lightbox read their colours from the
+  // palette variables MermaidRuntime.astro inlines, so every page needs both
+  // themes' variables, and the stylesheet must not repeat the palette's hex.
+  it.each(builtPages())('ships the palette variables for both themes on %s', (page) => {
+    const html = readBuilt(page);
+    expect(html).toMatch(/:root\{[^}]*--mermaid-accent:#[0-9a-f]{6};/);
+    expect(html).toMatch(/html\[data-theme='dark'\]\{[^}]*--mermaid-accent:#[0-9a-f]{6};/);
+  });
+
+  it('uses the palette variables for captions, subgraph titles and the lightbox', () => {
+    const css = builtCss();
+    expect(css).toMatch(/\.mermaid-caption\{[^}]*color:var\(--mermaid-line\)/);
+    expect(css).toMatch(/\.nodeLabel\{[^}]*color:var\(--mermaid-accent\)!important/);
+    expect(css).toMatch(/--mermaid-lightbox-bg:var\(--mermaid-page\)/);
+  });
 });
