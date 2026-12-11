@@ -32,7 +32,7 @@ All notable changes to this project are documented here. The format follows
 - A deploying guide (`docs/deploying.md`) that recommends a setup by repository type: public
   repositories build from Git with Cloudflare Workers Builds or GitHub Pages, and private ones on
   GitHub Free deploy to Cloudflare from GitHub Actions after `ci` passes. It includes both
-  workflows and when to set `site` and `base`.
+  workflows and when to set `site` and `base`, and links to a blog post that explains the choices.
 - A live demo at <https://astro.mermaidlint.com>, built by Cloudflare Pages from `main` through
   its Git integration. It adds no files to the template.
 
