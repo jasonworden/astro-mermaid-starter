@@ -1,25 +1,67 @@
 ---
 title: MDX components
-description: Use a Mermaid fence or the MermaidDiagram component inside an MDX page.
+description: What MDX is, when to pick it over plain Markdown, and how to put a Mermaid diagram in an MDX page.
 order: 3
 ---
 
 import MermaidDiagram from '@/components/MermaidDiagram.astro';
 
-## Markdown fences
+## What MDX is
 
-MDX pages support the same fenced code blocks as Markdown.
+[MDX](https://mdxjs.com/) is Markdown that can also use components and JavaScript. You write the
+page in ordinary Markdown, and wherever plain text isn't enough you can import a component and
+drop it in like an HTML tag, or compute a value with a `{...}` expression. The file ends in `.mdx`
+instead of `.md`, and lives in the same `src/content/docs/` folder. This page is an MDX file.
+
+Astro supports MDX through the `@astrojs/mdx` integration, which this starter already installs, so
+an `.mdx` file works with no extra setup.
+
+## When to use it
+
+Most pages should stay plain Markdown: it is simpler to write and read, and every Mermaid fence in it
+is checked by the lint step. Reach for MDX when a page needs something Markdown can't do:
+
+- **A diagram built from data**, such as a list of steps, a config file or an API response, so the
+  diagram updates when the data changes instead of being edited by hand.
+- **A component** on the page: a callout, a tabbed example, an interactive demo.
+
+## Mermaid fences work the same
+
+An MDX page accepts the same fenced code blocks as Markdown, so you can rename a `.md` file to
+`.mdx` and its diagrams keep working:
 
 ```mermaid
 flowchart LR
     Fence --> Figure
 ```
 
-## The MermaidDiagram component
+## Diagrams built from code
 
-When the diagram source comes from code, pass it to the `MermaidDiagram` component instead:
+When the diagram source comes from code, import the `MermaidDiagram` component and pass the source
+as its `code` prop. It renders the same figure, caption and Enlarge button as a fence. Here the
+steps live in a list, and the diagram is built from it:
+
+```mdx
+import MermaidDiagram from '@/components/MermaidDiagram.astro';
+
+export const steps = ['Write', 'Lint', 'Build', 'Publish'];
 
 <MermaidDiagram
   code={`flowchart LR
-  Component --> Figure`}
+  ${steps.join(' --> ')}`}
 />
+```
+
+export const steps = ['Write', 'Lint', 'Build', 'Publish'];
+
+<MermaidDiagram
+  code={`flowchart LR
+  ${steps.join(' --> ')}`}
+/>
+
+Add a step to the list and the diagram follows. The same component works in `.astro` pages, as on
+the home page.
+
+One tradeoff: the lint step only sees Mermaid fences, so it does not check diagram source passed
+to the component. Keep fixed diagrams as fences, and use the component only when the source really
+is generated.

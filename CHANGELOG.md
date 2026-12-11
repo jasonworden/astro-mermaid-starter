@@ -15,6 +15,12 @@ All notable changes to this project are documented here. The format follows
   frontmatter field sets the doc order, and a skip link and visible focus styles help keyboard
   users.
 
+### Changed
+
+- The home page explains what the starter gives you, with links to get started and to the
+  diagram gallery. The MDX sample page explains what MDX is, when to use it instead of Markdown,
+  and builds a diagram from data.
+
 ### Fixed
 
 - `MermaidDiagram` captions no longer underline a trailing space after the keyword: the
