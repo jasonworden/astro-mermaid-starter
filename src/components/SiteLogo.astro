@@ -1,0 +1,114 @@
+---
+// The header wordmark: "Astro Mermaid Starter" with each initial drawn as a
+// small diagram (edges and nodes) and the rest of each word as live text. It
+// spells this template's name, so a site built from it should swap it out:
+// see "Logo and favicon" in docs/customizing.md.
+import { siteConfig } from '@/site.config';
+
+// Each initial keeps its place on one shared drawing; `viewBox` crops to it.
+const edge = {
+  fill: 'none',
+  'stroke-width': 6.5,
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+} as const;
+---
+
+<span class="site-logo">
+  <span class="sr-only">{siteConfig.title}</span>
+  <span aria-hidden="true" class="site-logo-words">
+    <span
+      ><svg viewBox="0 4 44 58" focusable="false">
+        <g {...edge}>
+          <path class="s-amber" d="M15 39H29" stroke-width="4"></path>
+          <path class="s-pink" d="M8 52 22 16"></path>
+          <path class="s-green" d="M22 16 36 52"></path>
+        </g>
+        <path
+          class="f-amber s-amber"
+          d="M22 8 30 16 22 24 14 16Z"
+          stroke-width="3"
+          stroke-linejoin="round"></path>
+        <rect class="f-green" x="1.5" y="46" width="13" height="12" rx="3.5"></rect>
+        <circle class="f-pink" cx="36" cy="52" r="6.5"></circle>
+      </svg>stro</span
+    >
+    <span
+      ><svg viewBox="158 4 53 58" focusable="false">
+        <g {...edge}>
+          <path class="s-green" d="M166 52 172 16 184 38"></path>
+          <path class="s-amber" d="M184 38 196 16 201.5 48"></path>
+        </g>
+        <path
+          class="f-amber s-amber"
+          d="M202 59 195 46H209Z"
+          stroke-width="2"
+          stroke-linejoin="round"></path>
+        <circle class="f-amber" cx="166" cy="52" r="6.5"></circle>
+        <path
+          class="f-pink s-pink"
+          d="M184 31 191 38 184 45 177 38Z"
+          stroke-width="2.5"
+          stroke-linejoin="round"></path>
+      </svg>ermaid</span
+    >
+    <span
+      ><svg viewBox="397 4 35 58" focusable="false">
+        <path
+          class="s-pink"
+          {...edge}
+          d="M424 21C424 9 404 10 404 22 404 34 426 30 426 43 426 56 405 56 405 45"></path>
+        <rect class="f-green" x="417.5" y="15" width="13" height="12" rx="3.5"></rect>
+        <circle class="f-amber" cx="405" cy="45" r="6.5"></circle>
+      </svg>tarter</span
+    >
+  </span>
+</span>
+
+<style>
+  /* The --logo-* colours are set in src/styles/global.css. */
+  .site-logo {
+    /* A rounded face where the system has one, to match the round stroke ends. */
+    font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .site-logo-words {
+    display: inline-flex;
+    gap: 0.42em;
+  }
+
+  /* The drawing is 58 units tall for a 50-unit font, with the baseline 7 units
+     above its bottom edge. */
+  svg {
+    display: inline-block;
+    height: 1.16em;
+    margin-right: 0.04em;
+    vertical-align: -0.14em;
+  }
+
+  .s-pink {
+    stroke: var(--logo-pink);
+  }
+
+  .s-green {
+    stroke: var(--logo-green);
+  }
+
+  .s-amber {
+    stroke: var(--logo-amber);
+  }
+
+  .f-pink {
+    fill: var(--logo-pink);
+  }
+
+  .f-green {
+    fill: var(--logo-green);
+  }
+
+  .f-amber {
+    fill: var(--logo-amber);
+  }
+</style>

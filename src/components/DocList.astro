@@ -8,7 +8,7 @@ import { withBase } from '@/lib/url';
 const docs = (await getCollection('docs')).sort(byDocOrder);
 ---
 
-<ul class="mt-2 list-disc pl-6">
+<ul class="mt-2 max-w-3xl list-disc pl-6">
   {
     docs.map((doc) => (
       <li>

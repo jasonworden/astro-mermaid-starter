@@ -2,10 +2,23 @@
 import DocList from '@/components/DocList.astro';
 import MermaidDiagram from '@/components/MermaidDiagram.astro';
 import DocPage from '@/layouts/DocPage.astro';
-import type { TocItem } from '@/lib/nav';
 import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
+// Each benefit card is marked with a Mermaid node shape, like the ones in the
+// logo, in one of the --logo-* colours from global.css: diamond, rectangle,
+// circle, stadium, parallelogram and hexagon.
+const nodes = [
+  { shape: 'w-5 rotate-45 rounded-sm', color: 'pink' },
+  { shape: 'w-6 rounded-md', color: 'green' },
+  { shape: 'w-5 rounded-full', color: 'amber' },
+  { shape: 'w-9 rounded-full', color: 'amber' },
+  { shape: 'w-7 -skew-x-12 rounded-sm', color: 'pink' },
+  {
+    shape: 'w-6 [clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)]',
+    color: 'green',
+  },
+];
 const benefits = [
   {
     title: 'Diagrams as text',
@@ -32,19 +45,16 @@ const benefits = [
     body: 'Astro 7, Tailwind, MDX, tests against the built HTML, CI and a single verify command, all wired up and kept small.',
   },
 ];
-
-// The "On this page" entries. Each slug is the id of a heading below.
-const toc: TocItem[] = [
-  { depth: 2, slug: 'how-it-works', text: 'How it works' },
-  { depth: 2, slug: 'why-use-it', text: 'Why use it' },
-  { depth: 2, slug: 'docs', text: 'Docs' },
-];
+// The home page has no "On this page" sidebar (`toc` is empty); `wide` lets it
+// use the full page width instead.
 ---
 
 <DocPage
   title={siteConfig.title}
+  heading="Mermaid diagrams for Astro, linted and zoomable"
   description="Write Mermaid diagrams as plain text beside your prose, and publish them as polished, themed, zoomable figures. Broken diagrams are caught before they reach a reader."
-  {toc}
+  toc={[]}
+  wide
 >
   <div class="not-prose flex flex-wrap gap-3">
     <a
@@ -66,14 +76,21 @@ const toc: TocItem[] = [
   />
 
   <h2 id="why-use-it" class="not-prose mt-12 text-xl font-semibold">Why use it</h2>
-  <ul class="not-prose mt-4 grid gap-6 sm:grid-cols-2">
+  <ul class="not-prose mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {
-      benefits.map(({ title, body }) => (
-        <li>
-          <h3 class="font-sans font-semibold">{title}</h3>
-          <p class="mt-1 text-slate-600 dark:text-slate-300">{body}</p>
-        </li>
-      ))
+      benefits.map(({ title, body }, i) => {
+        const { shape, color } = nodes[i % nodes.length]!;
+        return (
+          <li
+            style={`--c: var(--logo-${color})`}
+            class="rounded-xl border border-slate-200 p-5 dark:border-slate-700"
+          >
+            <span aria-hidden="true" class:list={['block h-5 bg-[var(--c)]', shape]} />
+            <h3 class="mt-4 font-sans text-lg font-semibold">{title}</h3>
+            <p class="mt-2 text-base leading-normal text-slate-600 dark:text-slate-300">{body}</p>
+          </li>
+        );
+      })
     }
   </ul>
 
