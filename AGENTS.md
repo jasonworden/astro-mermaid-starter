@@ -1,0 +1,85 @@
+# AGENTS.md
+
+Guidance for AI agents and contributors working in this repository.
+
+## What this is
+
+`astro-mermaid-starter` is a public GitHub template for Astro 7 content sites with many Mermaid
+diagrams. It shows one recommended setup: a build-time plugin that turns `mermaid` fences into
+captioned figures, a client runtime that renders them (light and dark, with a lightbox), and
+Mermaid validation and formatting in the lint and Prettier steps. It is a template, so keep it
+small, generic and free of personal content, themes, analytics and deploy configuration.
+
+## Layout
+
+- `src/plugins/`: Sätteri plugins. `mermaid.ts` turns fences into figures, `external-links.ts`
+  opens outside links in a new tab. Registered in `astro.config.ts`.
+- `src/lib/mermaid-meta.ts`: diagram type to caption label and docs URL; Enlarge button attributes.
+- `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
+  (client scripts), `ThemeProvider.astro` and `ThemeToggle.astro`.
+- `src/scripts/`: client code for Mermaid rendering and theme (`mermaid-theme.ts`), the lightbox
+  (`mermaid-interactions.ts`) and the toggle (`theme-toggle.ts`).
+- `src/content/docs/`: sample Markdown and MDX pages, a content collection (`src/content.config.ts`).
+- `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/site.config.ts`: the minimal site.
+- `tests/build-output/`: Vitest checks against the built `dist/`. `tests/lint/`: proves the
+  Mermaid lint gate fails on a broken diagram.
+- `docs/`: `architecture.md` and `customizing.md`. Leave `docs/superpowers/` alone.
+
+## Commands
+
+Node 26 or newer and pnpm 10 are required.
+
+| Command                  | Purpose                                             |
+| ------------------------ | --------------------------------------------------- |
+| `pnpm dev`               | Dev server.                                         |
+| `pnpm build`             | Build to `dist/`.                                   |
+| `pnpm format`            | Format everything, diagram source included.         |
+| `pnpm lint`              | ESLint plus markdownlint (with Mermaid validation). |
+| `pnpm check`             | `astro check`.                                      |
+| `pnpm test`              | Unit tests.                                         |
+| `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.      |
+| `pnpm verify`            | Everything CI runs. Run it before opening a PR.     |
+
+For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test.ts`.
+
+## Conventions
+
+- Run `pnpm verify` before a pull request. CI runs the same checks and `ci` is the required status
+  check.
+- Mermaid validation lives in markdownlint (`@mermaid-lint/markdownlint`), not in the Astro build or
+  in custom scripts. Do not add a second validator. New Markdown outside the folders in
+  `.markdownlint-cli2.mjs` `globs` needs a glob added.
+- Do not hand-write diagram captions. The plugin and `MermaidDiagram` generate them from
+  `src/lib/mermaid-meta.ts`; change them there, in both places, if needed.
+- Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
+- Keep `compressHTML: true` in `astro.config.ts`. Astro 7's default breaks diagram source and prose
+  whitespace.
+- Pin Mermaid's layout, look and flowchart sizing in `mermaid-theme.ts`; the palette is tuned for
+  them.
+- Prettier settings are in `prettier.config.mjs` (single quotes, 100 columns, double quotes in
+  Markdown). Do not reformat unrelated files.
+- Write tests for behavior changes. Plugin and script tests sit next to the code; rendered-HTML
+  checks go in `tests/build-output/`.
+- Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
+  secrets to the repository.
+- Dependency versions track the maintainer's site; bump them through Dependabot PRs rather than by
+  hand unless asked.
+
+## Adding a diagram
+
+1. Add a fence with the `mermaid` language to a page in `src/content/docs/`:
+
+   ````markdown
+   ```mermaid
+   flowchart LR
+       A --> B
+   ```
+   ````
+
+2. Run `pnpm format`, then `pnpm lint:markdown`. Fix any reported syntax error: it is reported
+   with line and column.
+3. Run `pnpm dev` and check the diagram in both themes, and that Enlarge works.
+4. Run `pnpm verify`. The caption is generated; do not add one. To render a diagram from code in an
+   MDX or `.astro` page, use `<MermaidDiagram code={...} />` instead.
+5. To support a new diagram type's caption, add it to `DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`
+   and a test for it.

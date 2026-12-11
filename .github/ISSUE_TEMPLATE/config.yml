@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Mermaid linting bug (mermaid-lint)
+    url: https://github.com/jasonworden/mermaid-lint/issues
+    about: Wrong or missing diagnostics from @mermaid-lint/markdownlint or the Prettier plugin belong in the mermaid-lint repository.
+  - name: Security vulnerability
+    url: https://github.com/jasonworden/astro-mermaid-starter/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.

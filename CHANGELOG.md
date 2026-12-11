@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-10
+
+### Added
+
+- Astro 7 starter for Mermaid-heavy content sites, with sample Markdown and MDX pages.
+- Build-time Sätteri plugin that turns `mermaid` fences into a figure, an Enlarge button and a
+  generated caption, and a `MermaidDiagram` component for `.astro` and MDX pages.
+- Client runtime that renders diagrams with Mermaid, follows the light and dark theme without a
+  reload, and opens a zoomable view with mermaid-lightbox.
+- Mermaid validation in the Markdown lint step with `@mermaid-lint/markdownlint`, and diagram
+  formatting in Prettier with `@mermaid-lint/prettier-plugin`.
+- ESLint, `astro check`, Vitest unit tests, build-output tests and a single `pnpm verify` gate.
+- GitHub Actions CI, CodeQL and Dependabot.
+- README, architecture and customization guides, contributor and agent docs, security policy,
+  issue and pull request templates.
+
+[Unreleased]: https://github.com/jasonworden/astro-mermaid-starter/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/jasonworden/astro-mermaid-starter/releases/tag/v0.1.0

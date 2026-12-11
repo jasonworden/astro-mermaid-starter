@@ -11,9 +11,10 @@ dist/
 # agent scratch space
 .superpowers/
 
-# editor
+# editor (the recommended-extensions list is tracked)
 .idea/
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .DS_Store
 
 # Machine-local Claude Code settings
