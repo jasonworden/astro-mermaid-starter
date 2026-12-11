@@ -44,8 +44,7 @@ links and `astro check` run in `pnpm verify` and CI.
 
 Commit messages and pull request titles should say what changed in the imperative mood. A
 [Conventional Commits](https://www.conventionalcommits.org/) prefix (`feat:`, `fix:`, `docs:`,
-`chore:`) is required on pull request titles, because the title becomes the squash commit; the
-`pr-title` check enforces it.
+`chore:`) is used in this repository's history.
 
 ## Reporting problems
 

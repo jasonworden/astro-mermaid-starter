@@ -17,7 +17,6 @@ All notable changes to this project are documented here. The format follows
   of the built site (`pnpm lint:links`), all in `pnpm verify` and CI. A `Brewfile` installs typos
   and lychee.
 - knip (`pnpm lint:unused`) and actionlint and zizmor (`pnpm lint:workflows`) in `pnpm lint` and CI.
-- A `pr-title` check that pull request titles use a Conventional Commits prefix.
 
 ### Changed
 
