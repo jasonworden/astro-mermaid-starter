@@ -1,0 +1,75 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { builtPages, count, dist, readBuilt } from './helpers.mjs';
+
+const runtimeEntryPattern = /src="\/(_astro\/MermaidRuntime[^"]+\.js)"/;
+
+// Follows static imports only (`import "./x.js"`, `from"./x.js"`): those download as soon
+// as the page loads, whereas a dynamic `import(...)` waits until the code asks for it.
+function staticImportClosure(file, seen = new Set()) {
+  if (seen.has(file)) return seen;
+  seen.add(file);
+  const source = fs.readFileSync(file, 'utf8');
+  for (const [, specifier] of source.matchAll(/(?:from|import)\s*[`"](\.\/[^`"]+\.js)[`"]/g)) {
+    staticImportClosure(path.join(path.dirname(file), specifier), seen);
+  }
+  return seen;
+}
+
+function runtimeEntry(html) {
+  return html.match(runtimeEntryPattern)?.[1];
+}
+
+describe('built Mermaid runtime', () => {
+  it.each(builtPages())('keeps the mermaid library out of the page-load imports of %s', (page) => {
+    const entry = runtimeEntry(readBuilt(page));
+    expect(entry, `${page} loads the Mermaid runtime`).toBeDefined();
+    const bytes = [...staticImportClosure(path.join(dist, entry))].reduce(
+      (sum, file) => sum + fs.statSync(file).size,
+      0,
+    );
+    expect(bytes).toBeLessThan(20_000);
+  });
+});
+
+// Every page ships the small runtime entry, and that entry necessarily contains a
+// dynamic `import()` of the mermaid chunk, so "no reference to mermaid" cannot be
+// checked by searching text. What matters is that a page without diagrams has no
+// diagram markup and does not load any mermaid chunk itself, whether through a
+// script tag or a modulepreload link; only the runtime entry may be loaded.
+describe('built page without diagrams', () => {
+  const html = readBuilt('about/index.html');
+
+  it('has no diagram markup', () => {
+    expect(count(html, /<pre class="mermaid"/g)).toBe(0);
+    expect(count(html, /mermaid-figure/g)).toBe(0);
+  });
+
+  it('does not load a mermaid chunk, apart from the small runtime entry', () => {
+    const loaded = [
+      ...[...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].map(([, src]) => src),
+      ...[...html.matchAll(/<link\b[^>]*\srel="modulepreload"[^>]*>/g)].map(([link]) => link),
+    ];
+    expect(loaded.length).toBeGreaterThan(0);
+    const mermaidChunks = loaded.filter((resource) => /mermaid/i.test(resource));
+    expect(mermaidChunks).toHaveLength(1);
+    expect(mermaidChunks[0]).toMatch(/\/_astro\/MermaidRuntime[^"]*\.js$/);
+    expect(html).not.toMatch(/mermaid\.core|mermaid-lightbox\./);
+  });
+});
+
+// The MermaidDiagram component builds its markup separately from the Markdown plugin.
+describe('built MermaidDiagram component', () => {
+  const html = readBuilt('index.html');
+
+  it('wraps the diagram and its Enlarge button in a figure', () => {
+    expect(html).toMatch(/<div class="mermaid-figure">\s*<pre class="mermaid" data-diagram="/);
+  });
+
+  it("names the Enlarge button after the diagram's type", () => {
+    expect(html).toContain(
+      '<button type="button" class="mermaid-enlarge" aria-haspopup="dialog" data-label="flowchart" aria-label="Enlarge flowchart"></button>',
+    );
+  });
+});

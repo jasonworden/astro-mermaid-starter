@@ -1,0 +1,12 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="About" description="A prose-only page with no diagrams.">
+  <h1 class="text-3xl font-bold">About</h1>
+  <p class="mt-4">
+    This page is prose only. It exists so the build-output tests can check that a page without
+    diagrams does not load Mermaid. Read more in the
+    <a class="underline" href="/docs/getting-started/">getting started guide</a>.
+  </p>
+</Base>
