@@ -48,8 +48,8 @@ project's **Settings > Variables and secrets** to match.
 
 ## After merging
 
-Cloudflare builds each push to `main` on its own. A merge by an agent ends with a check that the
-build reached the demo:
+Cloudflare builds each push to `main` on its own. After merging, check that the build reached the
+demo:
 
 1. Wait for the Cloudflare Pages check run on the merge commit to finish, then confirm it succeeded:
 
@@ -66,5 +66,5 @@ build reached the demo:
 2. Fetch a page the merge changed on <https://astro.mermaidlint.com> and confirm the change is there.
    It can take a minute after the check succeeds.
 
-Merges made outside an agent are covered by a Cloudflare notification: a failed production
-deployment of `astro-mermaid-starter` emails the account owner.
+A Cloudflare notification also emails the account owner when a production deployment of
+`astro-mermaid-starter` fails, so a failure is reported even when nobody runs this check.

@@ -59,8 +59,6 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
 
 - Run `pnpm verify` before a pull request. CI runs the same checks and `ci` is the required status
   check.
-- In `jasonworden/astro-mermaid-starter` only: after merging to `main`, confirm the demo deployed,
-  as "After merging" in `docs/demo-site.md` describes. Sites made from the template skip this.
 - Mermaid validation lives in markdownlint (`@mermaid-lint/markdownlint`), not in the Astro build or
   in custom scripts. Do not add a second validator. New Markdown outside the folders in
   `.markdownlint-cli2.mjs` `globs` needs a glob added.
