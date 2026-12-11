@@ -17,7 +17,7 @@ export default {
   config: {
     default: true,
     MD013: false,
-    // Keep a Changelog repeats Added/Changed/Fixed under each release.
+    // The changelog repeats Added/Fixed under each version, as Keep a Changelog does.
     MD024: { siblings_only: true },
     MD010: { code_blocks: false },
     MD033: false,
