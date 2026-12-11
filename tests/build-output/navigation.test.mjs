@@ -9,6 +9,7 @@ function navs(html, label) {
 }
 
 const docPages = builtPages().filter((page) => /^docs\/[^/]+\/index\.html$/.test(page));
+const tocPages = ['index.html', ...docPages, 'about/index.html'];
 
 describe('site nav', () => {
   it('is on every page', () => {
@@ -17,18 +18,12 @@ describe('site nav', () => {
     }
   });
 
-  it('links Home, every doc in order, then About', () => {
+  it('links Home, then every doc in order', () => {
     const [nav] = navs(readBuilt('index.html'), 'Site');
     const labels = [...nav.matchAll(/<a href="\/[^>]*>\s*([^<]*?)\s*<\/a>/g)].map(
       ([, label]) => label,
     );
-    expect(labels).toEqual([
-      'Home',
-      'Getting started',
-      'Diagram gallery',
-      'MDX components',
-      'About',
-    ]);
+    expect(labels).toEqual(['Home', 'Getting started', 'Diagram gallery', 'MDX components']);
   });
 
   it('ends with a GitHub link that opens in a new tab', () => {
@@ -42,7 +37,6 @@ describe('site nav', () => {
     ['index.html', 'Home'],
     ['docs/getting-started/index.html', 'Getting started'],
     ['docs/diagram-gallery/index.html', 'Diagram gallery'],
-    ['about/index.html', 'About'],
   ])('marks %s as the current page', (page, label) => {
     const [nav] = navs(readBuilt(page), 'Site');
     expect(nav).toMatch(new RegExp(`aria-current="page"[^>]*>\\s*${label}\\s*<`));
@@ -70,14 +64,14 @@ describe('"On this page" nav', () => {
     expect(docPages.length).toBeGreaterThanOrEqual(3);
   });
 
-  it.each(docPages)('%s has it as a sidebar and a collapsible block', (page) => {
+  it.each(tocPages)('%s has it as a sidebar and a collapsible block', (page) => {
     const html = readBuilt(page);
     expect(navs(html, 'On this page')).toHaveLength(2);
     expect(html).toMatch(/<details[^>]*>\s*<summary[^>]*>On this page<\/summary>/);
     expect(html).toMatch(/<aside class="hidden lg:block">/);
   });
 
-  it.each(docPages)('%s links only to headings that exist', (page) => {
+  it.each(tocPages)('%s links only to headings that exist', (page) => {
     const html = readBuilt(page);
     const ids = new Set([...html.matchAll(/<h[23][^>]* id="([^"]+)"/g)].map(([, id]) => id));
     const [toc] = navs(html, 'On this page');
@@ -89,5 +83,28 @@ describe('"On this page" nav', () => {
   it('lists all 14 sections of the diagram gallery', () => {
     const [toc] = navs(readBuilt('docs/diagram-gallery/index.html'), 'On this page');
     expect(count(toc, /href="#/g)).toBe(14);
+  });
+});
+
+describe('footer', () => {
+  const footer = readBuilt('index.html').match(/<footer\b.*?<\/footer>/s)?.[0] ?? '';
+
+  it('credits Astro, Mermaid and mermaid-lint', () => {
+    expect(footer).toMatch(
+      /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a> and\s+<a [^>]*>mermaid-lint<\/a>\./,
+    );
+  });
+
+  it('marks About as the current page only on the About page', () => {
+    expect(footer).not.toMatch(/aria-current/);
+    const aboutFooter = readBuilt('about/index.html').match(/<footer\b.*?<\/footer>/s)?.[0] ?? '';
+    expect(aboutFooter).toMatch(/<a [^>]*href="\/about\/"[^>]*aria-current="page"[^>]*>About<\/a>/);
+  });
+
+  it('links About and the source repository', () => {
+    expect(footer).toMatch(/<a [^>]*href="\/about\/"[^>]*>About<\/a>/);
+    expect(footer).toMatch(
+      /<a [^>]*href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter"[^>]*target="_blank"[^>]*>\s*GitHub Source\s*<\/a>/,
+    );
   });
 });

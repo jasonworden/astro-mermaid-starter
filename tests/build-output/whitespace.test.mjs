@@ -5,7 +5,7 @@ import { readBuilt } from './helpers.mjs';
 describe('built whitespace', () => {
   it('keeps spaces at line breaks in page copy', () => {
     expect(readBuilt('about/index.html')).toMatch(
-      /Read more in the\s+<a class="underline" href="[^"]*\/docs\/getting-started\/">/,
+      /Read more in the\s+<a href="[^"]*\/docs\/getting-started\/">/,
     );
   });
 });

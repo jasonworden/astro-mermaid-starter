@@ -3,6 +3,8 @@ import '@/styles/global.css';
 import MermaidRuntime from '@/components/MermaidRuntime.astro';
 import ThemeProvider from '@/components/ThemeProvider.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
+import { navCurrent } from '@/lib/nav';
+import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
 interface Props {
@@ -16,6 +18,10 @@ interface Props {
 }
 
 const { title, description = siteConfig.description, wide = false } = Astro.props;
+
+const external = { target: '_blank', rel: 'noreferrer noopener' };
+const aboutHref = withBase('about/');
+const footerLink = 'underline hover:text-blue-600 dark:hover:text-blue-400';
 ---
 
 <html lang="en">
@@ -44,8 +50,34 @@ const { title, description = siteConfig.description, wide = false } = Astro.prop
     >
       <slot />
     </main>
-    <footer class="py-6 text-sm text-slate-500 dark:text-slate-400">
-      <p>Built with Astro and Mermaid.</p>
+    <footer
+      class="flex flex-col items-center gap-x-6 gap-y-4 border-t border-slate-200 py-6 text-center text-sm text-slate-600 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-y-2 sm:text-left dark:border-slate-700 dark:text-slate-300"
+    >
+      <p>
+        Built with <a class={footerLink} href="https://astro.build" {...external}>Astro</a>,
+        <a class={footerLink} href="https://mermaid.js.org" {...external}>Mermaid</a> and
+        <a class={footerLink} href="https://github.com/jasonworden/mermaid-lint" {...external}
+          >mermaid-lint</a
+        >.
+      </p>
+      <ul class="flex gap-4">
+        <li>
+          <a
+            class={footerLink}
+            href={aboutHref}
+            aria-current={navCurrent(Astro.url.pathname, aboutHref)}>About</a
+          >
+        </li>
+        {
+          siteConfig.repoUrl && (
+            <li>
+              <a class={footerLink} href={siteConfig.repoUrl} {...external}>
+                GitHub Source
+              </a>
+            </li>
+          )
+        }
+      </ul>
     </footer>
     <MermaidRuntime />
   </body>

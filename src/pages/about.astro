@@ -1,14 +1,126 @@
 ---
-import Base from '@/layouts/Base.astro';
+import MermaidDiagram from '@/components/MermaidDiagram.astro';
+import DocPage from '@/layouts/DocPage.astro';
+import type { TocItem } from '@/lib/nav';
 import { withBase } from '@/lib/url';
+
+const external = { target: '_blank', rel: 'noreferrer noopener' };
+
+// The "On this page" entries. Each slug is the id of a heading below.
+const toc: TocItem[] = [
+  { depth: 2, slug: 'stack', text: 'Stack' },
+  { depth: 3, slug: 'content', text: 'Content: Markdown and MDX' },
+  { depth: 3, slug: 'build', text: 'Build: Astro and Sätteri' },
+  { depth: 3, slug: 'rendering', text: 'Rendering: Mermaid in the browser' },
+  { depth: 3, slug: 'checks', text: 'Checks: lint, format and test' },
+  { depth: 3, slug: 'hosting', text: 'Hosting: anywhere static' },
+  { depth: 2, slug: 'architecture', text: 'Architecture at a glance' },
+  { depth: 2, slug: 'further-reading', text: 'Further reading' },
+];
+
+const posts = [
+  {
+    title: 'Introducing astro-mermaid-starter',
+    href: 'https://jasonworden.com/blog/introducing-astro-mermaid-starter/',
+    body: 'why this template exists and what it gives you.',
+  },
+  {
+    title: 'Introducing mermaid-lint: Stop Shipping Broken Diagrams',
+    href: 'https://jasonworden.com/blog/introducing-mermaid-lint/',
+    body: 'the check that fails the build on a broken diagram.',
+  },
+  {
+    title: 'A Mermaid Formatter That Only Touches Whitespace',
+    href: 'https://jasonworden.com/blog/formatting-mermaid-diagrams/',
+    body: 'how diagram source is laid out consistently.',
+  },
+  {
+    title: 'Introducing mermaid-lightbox',
+    href: 'https://jasonworden.com/blog/introducing-mermaid-lightbox/',
+    body: 'the library behind the Enlarge button.',
+  },
+];
 ---
 
-<Base title="About" description="What this starter is for and where to begin.">
-  <h1 class="text-3xl font-bold">About</h1>
-  <p class="mt-4">
-    This starter is for content sites that lean on Mermaid diagrams. Diagrams are written as
-    Markdown fences, checked by the linter, formatted by Prettier and rendered in the browser in
-    light and dark themes. Read more in the
-    <a class="underline" href={withBase('docs/getting-started/')}>getting started guide</a>.
+<DocPage
+  title="About this site"
+  description="How this site is built: the stack, the checks and the path from Markdown to a rendered diagram."
+  {toc}
+>
+  <p>
+    This site is built from the Astro Mermaid Starter, a template for content sites that lean on
+    diagrams. Pages are Markdown, diagrams are plain text inside them, and everything is built to
+    static HTML. Read more in the
+    <a href={withBase('docs/getting-started/')}>getting started guide</a>.
   </p>
-</Base>
+
+  <h2 id="stack">Stack</h2>
+
+  <h3 id="content">Content: Markdown and MDX</h3>
+  <p>
+    Pages live in <code>src/content/docs/</code> as an Astro content collection. A diagram is a
+    <code>mermaid</code> fence next to the prose it explains, so it diffs and reviews like any other text.
+    Astro pages and MDX can render one from code with the <code>MermaidDiagram</code> component.
+  </p>
+
+  <h3 id="build">Build: Astro and Sätteri</h3>
+  <p>
+    <a href="https://astro.build" {...external}>Astro</a> builds every page to static HTML, styled with
+    Tailwind. A Sätteri Markdown plugin turns each fence into a figure with an Enlarge button and a generated
+    caption. The build never runs Mermaid; it only emits the diagram source.
+  </p>
+
+  <h3 id="rendering">Rendering: Mermaid in the browser</h3>
+  <p>
+    On pages that have a diagram, a small runtime loads <a
+      href="https://mermaid.js.org"
+      {...external}>Mermaid</a
+    > and draws each one as SVG with a palette tuned for light and dark. Switching the theme redraws them
+    without a reload, and Enlarge opens a zoomable view. Pages without a diagram never download Mermaid.
+  </p>
+
+  <h3 id="checks">Checks: lint, format and test</h3>
+  <p>
+    <a href="https://github.com/jasonworden/mermaid-lint" {...external}>mermaid-lint</a> validates every
+    fence in markdownlint and lays out diagram source through Prettier, so a syntax error fails with its
+    line and column before it ships. Vitest checks the plugins and the built HTML, and Playwright checks
+    that diagrams render in a real browser. <code>pnpm verify</code> runs it all, and CI runs the same
+    checks.
+  </p>
+
+  <h3 id="hosting">Hosting: anywhere static</h3>
+  <p>
+    The output in <code>dist/</code> is plain files, so any static host can serve it. The template ships
+    no deploy configuration; add your host's.
+  </p>
+
+  <h2 id="architecture">Architecture at a glance</h2>
+  <p>From source to the page you are reading:</p>
+
+  <MermaidDiagram
+    code={`flowchart TD
+  docs["Markdown and MDX pages<br/>(src/content/docs)"]
+  pages["Astro pages<br/>(MermaidDiagram component)"]
+  checks["pnpm verify and CI<br/>markdownlint + mermaid-lint · Prettier · Vitest · Playwright"]
+  build["astro build<br/>Sätteri plugin: figure, Enlarge button, caption"]
+  dist["Static HTML in dist/"]
+  host["Any static host"]
+  browser["Browser<br/>Mermaid draws SVG · light and dark · Enlarge"]
+
+  docs --> checks
+  pages --> checks
+  checks --> build --> dist --> host --> browser`}
+  />
+
+  <h2 id="further-reading">Further reading</h2>
+  <p>Posts by the template's author on the pieces it is built from:</p>
+  <ul>
+    {
+      posts.map(({ title, href, body }) => (
+        <li>
+          <a href={href} {...external} set:text={title} />: {body}
+        </li>
+      ))
+    }
+  </ul>
+</DocPage>

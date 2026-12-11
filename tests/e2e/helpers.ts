@@ -1,9 +1,10 @@
 import { readdirSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 
-/** Every docs page, from the content collection, plus the home page (which has a diagram). */
+/** Every docs page, from the content collection, plus the home and About pages, which have one. */
 export const DIAGRAM_PAGES = [
   '/',
+  '/about/',
   ...readdirSync(new URL('../../src/content/docs/', import.meta.url))
     .filter((file) => /\.mdx?$/.test(file))
     .map((file) => `/docs/${file.replace(/\.mdx?$/, '')}/`),
