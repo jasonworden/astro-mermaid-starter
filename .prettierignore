@@ -3,3 +3,6 @@ dist/
 .astro/
 pnpm-lock.yaml
 tests/lint/fixtures/
+# create-astro rewrites package.json without a final newline, which would fail the format check in
+# every new site. pnpm and Dependabot keep it formatted.
+package.json

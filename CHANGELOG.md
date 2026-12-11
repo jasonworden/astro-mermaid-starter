@@ -41,6 +41,9 @@ All notable changes to this project are documented here. The format follows
 - Node 22.23.4+ and 24.16+ are supported as well as 26, which stays the default. A `compat` CI job
   runs the npm-based checks, tests and build on Node 22 and 24.
 - `CLAUDE.md` and `CODE_OF_CONDUCT.md` are now linted by markdownlint.
+- A `scaffold` CI job creates a site with `pnpm create astro --template` from the commit under test
+  and runs the checks in it. The `compat` jobs drop Prettier, Stylelint and markdownlint, which
+  don't depend on the Node version.
 - `DIAGRAM_TYPES` and `SYNTAX_REFERENCE_URL` in `src/lib/mermaid-meta.ts` are no longer exported;
   edit them in place.
 - ESLint uses type-aware typescript-eslint rules (`recommendedTypeChecked`) for TS files.
@@ -48,6 +51,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- A site created with `pnpm create astro --template` no longer fails `pnpm format:check` and CI on
+  its first push: create-astro writes `package.json` without a final newline, so Prettier now
+  ignores that file.
 - Gantt task states (done, active, critical, excluded days, markers), notes in sequence, state and
   class diagrams, and xychart plots now use the theme palette in both modes. Mermaid's fixed light
   defaults made done tasks and notes unreadable in dark mode.
