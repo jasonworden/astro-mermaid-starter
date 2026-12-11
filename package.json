@@ -1,0 +1,52 @@
+{
+  "name": "astro-mermaid-starter",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "pnpm lint:code && pnpm lint:markdown",
+    "lint:code": "eslint \"**/*.{js,mjs,ts,astro}\"",
+    "lint:markdown": "markdownlint-cli2",
+    "test": "vitest run",
+    "test:build-output": "vitest run --config vitest.build-output.config.mjs",
+    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:build-output",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "8.2.0",
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.5.0",
+    "satteri": "^0.11.7",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@mermaid-lint/markdownlint": "^0.67.0",
+    "@mermaid-lint/prettier-plugin": "^0.67.0",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^2.1.1",
+    "globals": "^17.13.0",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "markdownlint-cli2": "^0.24.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

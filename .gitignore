@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# Astro build output / cache
+dist/
+.astro/
+
+# git worktrees
+.worktrees/
+
+# agent scratch space
+.superpowers/
+
+# editor
+.idea/
+.vscode/
+.DS_Store
+
+# Machine-local Claude Code settings
+.claude/settings.local.json
