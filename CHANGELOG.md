@@ -9,11 +9,10 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Site navigation: a header nav linking every doc and the GitHub repository (`repoUrl` in
-  `src/site.config.ts`), with the current page marked, which folds into
-  a hamburger menu button below `lg`, and an "On this page" list of each doc's `h2` and `h3` headings, as a
-  sticky sidebar on wide screens and a collapsible block on narrow ones. An optional `order`
-  frontmatter field sets the doc order, and a skip link and visible focus styles help keyboard
-  users.
+  `src/site.config.ts`), with the current page marked, which folds into a hamburger menu button
+  below `lg`; and an "On this page" list of each doc's `h2` and `h3` headings, as a sticky sidebar
+  on wide screens and a collapsible block on narrow ones. An optional `order` frontmatter field
+  sets the doc order, and a skip link and visible focus styles help keyboard users.
 
 ### Changed
 
@@ -25,6 +24,8 @@ All notable changes to this project are documented here. The format follows
 
 - The Enlarge button no longer covers part of a diagram that fills the page width, as most do on
   a phone: figures reserve a strip above the diagram for it.
+- Dark-mode diagrams now tell Mermaid they are dark (`darkMode: true`), so colours the theme
+  does not set (ER rows, git branches) are derived for a dark page instead of a light one.
 - `MermaidDiagram` captions no longer underline a trailing space after the keyword: the
   component left whitespace inside the caption link.
 
