@@ -146,8 +146,10 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm check
 
-  # The jobs above use the default Node in .node-version. This checks the older supported LTS lines
-  # (see engines in package.json) with the npm-installed tools; the Homebrew tools don't run on Node.
+  # The jobs above use the default Node in .node-version. This runs what depends on the Node version
+  # (install, ESLint's astro sync, tests, astro check, the build) on the older supported LTS lines
+  # (see engines in package.json). Prettier, Stylelint and markdownlint give the same result on any
+  # Node, so they run once, in hygiene.
   compat:
     name: compat (node ${{ matrix.node }})
     runs-on: ubuntu-latest
@@ -166,21 +168,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      - name: Format (Prettier)
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: pnpm format:check
-
       - name: Code (ESLint)
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:code
-
-      - name: CSS (Stylelint)
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: pnpm lint:styles
-
-      - name: Markdown and Mermaid (markdownlint)
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: pnpm lint:markdown
 
       - name: Unit tests
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
@@ -199,24 +189,83 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: pnpm test:build-output
 
-  # Single required status check: fails unless every job above succeeded
-  # (a skipped or cancelled job also fails it).
+  # Creates a site from this commit the way Getting started tells people to (`pnpm create astro
+  # --template`), then runs the npm-based checks in it, so the template works outside this repo.
+  # Runs only in the public template repository: sites made from it skip it.
+  scaffold:
+    name: scaffold (pnpm create astro)
+    if: ${{ github.event.repository.is_template && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Sets up pnpm and Node, and fills the pnpm store the new site installs from.
+      - uses: ./.github/actions/setup
+
+      # create-astro is deliberately unpinned: people run the latest, so test with it. For a pull
+      # request, GITHUB_SHA is the merge commit, so this tests what would land.
+      - name: Create a site from the template
+        run: >-
+          pnpm create astro@latest "$RUNNER_TEMP/site" --template "$GITHUB_REPOSITORY#$GITHUB_SHA"
+          --no-install --no-git --skip-houston --yes
+
+      - name: Install
+        id: install
+        working-directory: ${{ runner.temp }}/site
+        run: pnpm install --frozen-lockfile
+
+      - name: Format and lint (Prettier, ESLint, Stylelint, markdownlint, knip)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          pnpm format:check
+          pnpm lint:code
+          pnpm lint:styles
+          pnpm lint:markdown
+          pnpm lint:unused
+
+      - name: Unit tests and astro check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          pnpm test
+          pnpm check
+
+      - name: Build and check built output
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          pnpm build
+          pnpm test:build-output
+
+  # Single required status check: fails unless every job above succeeded (a skipped or cancelled
+  # job also fails it). The exception is scaffold, which is skipped outside the template repository.
   ci:
     name: ci
     # Keep always(): without it a failed need skips this job, and a skipped job reports no result.
     if: always()
-    needs: [hygiene, site, tests, compat]
+    needs: [hygiene, site, tests, compat, scaffold]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Require all jobs to succeed
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          NEEDS: ${{ toJSON(needs) }}
+          IS_TEMPLATE: ${{ github.event.repository.is_template && !github.event.repository.private }}
         run: |
-          echo "Job results: $RESULTS"
-          for result in $RESULTS; do
-            if [ "$result" != "success" ]; then
-              echo "::error::A required job did not succeed ($result)"
-              exit 1
+          failed=0
+          for job in $(jq -r 'keys[]' <<<"$NEEDS"); do
+            result=$(jq -r --arg job "$job" '.[$job].result' <<<"$NEEDS")
+            echo "$job: $result"
+            if [ "$job" = scaffold ] && [ "$result" = skipped ] && [ "$IS_TEMPLATE" != true ]; then
+              continue
+            fi
+            if [ "$result" != success ]; then
+              echo "::error::Required job $job did not succeed ($result)"
+              failed=1
             fi
           done
+          exit "$failed"

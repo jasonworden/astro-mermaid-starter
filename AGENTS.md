@@ -73,6 +73,10 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
 - Workflow actions are pinned to commit SHAs with a version comment; Dependabot bumps both. The
   versions of typos, actionlint, zizmor and lychee in `ci.yml` are bumped by hand. Shared setup
   (pnpm, Node from `.node-version`, install) lives in `.github/actions/setup`.
+- CI's `scaffold` job creates a site with `pnpm create astro --template` from the commit under test
+  and runs the npm-based checks in it. create-astro renames the package, drops `"private": true`,
+  `CHANGELOG.md` and the final newline of `package.json`; keep the template working despite that
+  (it is why Prettier ignores `package.json`).
 - knip fails on unused files, dependencies and exports: delete them, or un-export a value used only
   in its own module.
 - Update `CHANGELOG.md` under Unreleased for user-visible changes. Never add email addresses or
