@@ -12,14 +12,16 @@ interface Props {
   toc: TocItem[];
   /** Use the full page width. Defaults to true when there is a sidebar to make room for. */
   wide?: boolean;
+  /** The page's share image, from `ogImagePath()`. Defaults to the site-wide card. */
+  ogImage?: string;
 }
 
-const { title, heading = title, description, toc } = Astro.props;
+const { title, heading = title, description, toc, ogImage } = Astro.props;
 const hasToc = toc.length > 0;
 const { wide = hasToc } = Astro.props;
 ---
 
-<Base title={title} description={description} {wide}>
+<Base title={title} description={description} {wide} {ogImage}>
   <div class:list={['lg:grid lg:gap-10', hasToc && 'lg:grid-cols-[minmax(0,1fr)_13rem]']}>
     <article
       class="prose prose-slate md:prose-lg dark:prose-invert prose-code:before:content-none prose-code:after:content-none max-w-none min-w-0"

@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Share images: a link to any page now previews with a card showing the page's title and
+  description, built as a PNG for each doc plus a site-wide one, with the Open Graph and Twitter
+  tags that point to it. Set `url` in `src/site.config.ts` to your site's address, which Astro's
+  `site` now comes from; `docs/customizing.md` covers the card.
 - An About page that describes the site's stack and checks, with an architecture diagram and links
   to further reading, and a 404 page. The About page gets the "On this page" sidebar, and the footer links Astro,
   Mermaid and mermaid-lint, plus About and the source repository. About moves from the header to

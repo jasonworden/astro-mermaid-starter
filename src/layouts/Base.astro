@@ -4,6 +4,7 @@ import MermaidRuntime from '@/components/MermaidRuntime.astro';
 import ThemeProvider from '@/components/ThemeProvider.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import { navCurrent } from '@/lib/nav';
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, ogImagePath } from '@/lib/og-image';
 import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
@@ -15,9 +16,18 @@ interface Props {
    * page's sidebar. Otherwise it keeps a 3xl reading width under the wider header.
    */
   wide?: boolean;
+  /**
+   * The page's share image, from `ogImagePath()`; src/pages/og/ builds it with the page's title.
+   * Defaults to the site-wide card, which shows the site's title and description.
+   */
+  ogImage?: string | undefined;
 }
 
-const { title, description = siteConfig.description, wide = false } = Astro.props;
+const { title, description = siteConfig.description, wide = false, ogImage } = Astro.props;
+
+// Chat apps and social sites need an absolute URL for the image, so this uses Astro's `site`.
+const ogImageUrl = new URL(withBase(ogImage ?? ogImagePath('default')), Astro.site).href;
+const ogImageAlt = ogImage ? title : siteConfig.title;
 
 const external = { target: '_blank', rel: 'noreferrer noopener' };
 const aboutHref = withBase('about/');
@@ -30,6 +40,15 @@ const footerLink = 'underline hover:text-blue-600 dark:hover:text-blue-400';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <ThemeProvider />
   </head>
