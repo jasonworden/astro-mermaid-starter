@@ -179,3 +179,12 @@ describe('currentMode', () => {
     expect(currentMode()).toBe('light');
   });
 });
+
+describe('darkMode', () => {
+  // Mermaid's base theme derives unset colours (ER rows, git branches, …) from
+  // this flag, so it must match the mode each map is used for.
+  it('is on for DARK_VARS and off for LIGHT_VARS', () => {
+    expect(DARK_VARS.darkMode).toBe(true);
+    expect(LIGHT_VARS.darkMode).toBe(false);
+  });
+});
