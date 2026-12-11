@@ -89,9 +89,10 @@ pre.mermaid {
 }
 /* The diagram's source, a Shiki code block the source button shows under it.
    The figure is `not-prose`, so give it the look of the page's other code
-   blocks, with room to tell it apart from the diagram above. */
+   blocks. mermaid-lightbox puts it 1.5rem under the diagram; the figure has no
+   padding below, so add a little space under the block. */
 .mermaid-figure > .mermaid-source {
-  margin-block: 1.5rem 0.5rem;
+  margin-bottom: 0.5rem;
 }
 .mermaid-source pre {
   max-height: 24rem;
