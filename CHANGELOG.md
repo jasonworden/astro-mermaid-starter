@@ -33,11 +33,19 @@ All notable changes to this project are documented here. The format follows
   repositories build from Git with Cloudflare Workers Builds or GitHub Pages, and private ones on
   GitHub Free deploy to Cloudflare from GitHub Actions after `ci` passes. It includes both
   workflows and when to set `site` and `base`, and links to a blog post that explains the choices.
+- A `</>` button beside Enlarge shows each diagram's Mermaid source under it, highlighted by Shiki
+  like the page's other code blocks, from mermaid-lightbox 0.5. The Markdown plugin and
+  `MermaidDiagram` put a hidden `div.mermaid-source` in each figure for the button to show.
 - A live demo at <https://astro.mermaidlint.com>, built by Cloudflare Pages from `main` through
   its Git integration. It adds no files to the template.
 
 ### Changed
 
+- mermaid-lightbox 0.3 to 0.5. The library now reserves the space above each diagram for its
+  buttons, so `global.css` drops its own padding for them; it also drops the library's padding
+  below the diagram, where the caption already leaves room.
+- The footer credits mermaid-lightbox alongside Astro, Mermaid and mermaid-lint, and mermaid-lint
+  links to its page on jasonworden.com.
 - Diagram captions, subgraph titles and the lightbox take their colors from the palette, through
   `--mermaid-*` CSS variables that `MermaidRuntime.astro` writes at build time, instead of
   repeating them in `global.css`. The dark lightbox panel now matches the page.

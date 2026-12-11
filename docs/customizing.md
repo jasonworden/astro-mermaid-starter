@@ -92,13 +92,17 @@ and from `MermaidDiagram.astro`, and update the tests that look for `.mermaid-ca
 
 ## Removing the lightbox
 
-The Enlarge button and zoomable view come from `mermaid-lightbox`. To remove them:
+The Enlarge button, the source button and the zoomable view come from `mermaid-lightbox`. To keep
+the lightbox but drop the source button, pass `source: false` to `enhanceMermaid()` in
+`interactions.ts` and remove the `div.mermaid-source` from the plugin and the component. To remove
+the lightbox:
 
 1. Delete `src/scripts/mermaid/interactions.ts` and its test, and remove its import from
    `src/components/MermaidRuntime.astro`.
 2. Remove the `@import 'mermaid-lightbox/style.css'` line and the `--mermaid-lightbox-*` variables
    from `src/styles/global.css`.
-3. Remove the button from `src/plugins/mermaid.ts` and `src/components/MermaidDiagram.astro`, and
+3. Remove the button and the `div.mermaid-source` from `src/plugins/mermaid.ts` and
+   `src/components/MermaidDiagram.astro`, the `.mermaid-source` rules from `global.css`, and
    `enlargeButtonAttributes` from `src/lib/mermaid-meta.ts`.
 4. Run `pnpm remove mermaid-lightbox`, then `pnpm verify` to find any test that still expects the
    button.

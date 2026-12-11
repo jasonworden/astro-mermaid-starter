@@ -70,6 +70,12 @@ describe('built MermaidDiagram component', () => {
     );
   });
 
+  it('holds a hidden source block that Shiki highlights as Mermaid', () => {
+    expect(html).toMatch(
+      /<div class="mermaid-source" hidden>\s*<pre class="astro-code[^"]*"[^>]*data-language="mermaid"/,
+    );
+  });
+
   it("names the Enlarge button after the diagram's type", () => {
     expect(html).toContain(
       '<button type="button" class="mermaid-enlarge" aria-haspopup="dialog" data-label="flowchart" aria-label="Enlarge flowchart"></button>',

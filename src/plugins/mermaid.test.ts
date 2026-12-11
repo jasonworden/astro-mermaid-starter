@@ -34,8 +34,18 @@ describe('Mermaid auto-captions', () => {
   it('wraps the diagram <pre> and its Enlarge button in a figure, then adds a caption', async () => {
     const html = await transform('flowchart LR\n  A --> B');
     expect(html).toMatch(
-      /^<div class="mermaid-figure not-prose"><pre class="mermaid" data-diagram="[^"]*">[^<]*<\/pre><button [^>]*class="mermaid-enlarge"[^>]*><\/button><\/div>\s*<p class="mermaid-caption not-prose">/,
+      /^<div class="mermaid-figure not-prose"><pre class="mermaid" data-diagram="[^"]*">[^<]*<\/pre><button [^>]*class="mermaid-enlarge"[^>]*><\/button><div class="mermaid-source" hidden[^>]*><pre><code class="language-mermaid">[^<]*<\/code><\/pre><\/div><\/div>\s*<p class="mermaid-caption not-prose">/,
     );
+  });
+
+  it('puts a hidden copy of the source in the figure, as a mermaid code block', async () => {
+    const source = 'mindmap\n  root\n    "a" & <b>';
+    const html = await transform(source);
+    const block = new DOMParser()
+      .parseFromString(html, 'text/html')
+      .querySelector('.mermaid-figure > .mermaid-source');
+    expect(block?.hasAttribute('hidden')).toBe(true);
+    expect(block?.querySelector('pre > code.language-mermaid')?.textContent).toBe(source);
   });
 
   it("names the Enlarge button after the diagram's type", async () => {

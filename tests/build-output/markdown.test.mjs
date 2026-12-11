@@ -18,6 +18,15 @@ describe('built diagram gallery', () => {
     expect(count(html, /<button [^>]*class="mermaid-enlarge"/g)).toBe(fences);
   });
 
+  it('gives each diagram a hidden source block that Shiki highlights as Mermaid', () => {
+    expect(
+      count(
+        html,
+        /<div class="mermaid-source" hidden=""><pre class="astro-code[^"]*"[^>]*data-language="mermaid"/g,
+      ),
+    ).toBe(fencesIn('diagram-gallery.md'));
+  });
+
   it('captions each diagram with a link to the Mermaid docs', () => {
     expect(
       count(html, /<p class="mermaid-caption not-prose">An? <a href="https:\/\/mermaid\.js\.org/g),
