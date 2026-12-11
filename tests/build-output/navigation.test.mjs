@@ -89,10 +89,12 @@ describe('"On this page" nav', () => {
 describe('footer', () => {
   const footer = readBuilt('index.html').match(/<footer\b.*?<\/footer>/s)?.[0] ?? '';
 
-  it('credits Astro, Mermaid and mermaid-lint', () => {
+  it('credits Astro, Mermaid, mermaid-lint and mermaid-lightbox', () => {
     expect(footer).toMatch(
-      /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a> and\s+<a [^>]*>mermaid-lint<\/a>\./,
+      /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a>,\s+<a [^>]*>mermaid-lint<\/a> and\s+<a [^>]*>mermaid-lightbox<\/a>\./,
     );
+    expect(footer).toContain('href="https://jasonworden.com/mermaid-lint"');
+    expect(footer).toContain('href="https://jasonworden.com/blog/introducing-mermaid-lightbox/"');
   });
 
   it('marks About as the current page only on the About page', () => {

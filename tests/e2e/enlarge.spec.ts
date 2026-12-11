@@ -30,3 +30,20 @@ test('Enlarge works from the keyboard and Escape returns focus', async ({ page }
   await expect(dialog).toBeHidden();
   await expect(enlarge).toBeFocused();
 });
+
+test('The source button shows and hides the highlighted source under the diagram', async ({
+  page,
+}) => {
+  const figure = page.locator('.mermaid-figure').first();
+  const toggle = figure.locator('button.mermaid-source-toggle');
+  const source = figure.locator('.mermaid-source');
+  await expect(source).toBeHidden();
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(source).toBeVisible();
+  await expect(source.locator('pre[data-language="mermaid"]')).toBeVisible();
+
+  await toggle.click();
+  await expect(source).toBeHidden();
+});

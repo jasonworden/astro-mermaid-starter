@@ -81,11 +81,28 @@ pre.mermaid {
   overflow-x: auto;
   cursor: zoom-in;
 }
-/* mermaid-lightbox pins the Enlarge button to the figure's top-right corner.
-   A diagram that fills the width (most of them on a phone) would sit under it,
-   so reserve a strip above the diagram for the button. */
+/* mermaid-lightbox pads the figure above and below the diagram and puts its
+   source and Enlarge buttons in the space above. The caption under each diagram
+   already balances that space, so drop the padding below. */
 .mermaid-figure {
-  padding-top: 2.5rem;
+  padding-bottom: 0;
+}
+/* The diagram's source, a Shiki code block the source button shows under it.
+   The figure is `not-prose`, so give it the look of the page's other code
+   blocks. */
+.mermaid-figure > .mermaid-source {
+  margin-block: 0.5rem;
+}
+.mermaid-source pre {
+  max-height: 24rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-align: left;
+  tab-size: 2;
+  overflow: auto;
 }
 /* Tailwind's preflight makes every svg display:block, so text-align on the
    <pre> can't centre it; auto inline margins do. */

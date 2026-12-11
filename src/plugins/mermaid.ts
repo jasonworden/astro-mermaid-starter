@@ -11,7 +11,8 @@ const element = (tag: string, attributes: Record<string, string>, children: Cust
 /**
  * Convert ```mermaid fenced code blocks into a `<pre class="mermaid">` (so
  * code highlighters leave the source alone and mermaid.js renders it on the
- * client), wrapped with its lightbox Enlarge button in a `.mermaid-figure`, and
+ * client), wrapped with its lightbox Enlarge button and a hidden, highlighted
+ * copy of its source (for the lightbox's source button) in a `.mermaid-figure`, and
  * followed by a generic, type-based caption paragraph. Both carry `not-prose`
  * so the typography plugin leaves the diagram and caption styles alone. The raw source is
  * stashed in `data-diagram` so the theme toggle can re-render diagrams without
@@ -50,6 +51,19 @@ export function satteriMermaidPlugin(): MdastPluginDefinition {
             { type: 'mermaid-source', value: node.value },
           ]),
           element('button', enlargeButtonAttributes(label), []),
+          // The source, shown and hidden by mermaid-lightbox's `</>` button. A
+          // `pre > code.language-mermaid` here is highlighted by Astro's Shiki
+          // step like any other code block.
+          element('div', { class: 'mermaid-source', hidden: '' }, [
+            element('pre', {}, [
+              {
+                type: 'mermaid-code',
+                // An array, as the highlighter reads `className` to find the language.
+                data: { hName: 'code', hProperties: { className: ['language-mermaid'] } },
+                children: [{ type: 'mermaid-source', value: node.value }],
+              },
+            ]),
+          ]),
         ]),
         {
           type: 'paragraph',

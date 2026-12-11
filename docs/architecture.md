@@ -28,7 +28,8 @@ plugins:
 
 - `satteriMermaidPlugin` (`src/plugins/mermaid.ts`) visits every code block whose language is
   `mermaid` and replaces it with:
-  - a `div.mermaid-figure` holding `pre.mermaid` and an Enlarge `button`, and
+  - a `div.mermaid-figure` holding `pre.mermaid`, an Enlarge `button` and a hidden
+    `div.mermaid-source` with the same source as a `mermaid` code block, which Shiki highlights, and
   - a `p.mermaid-caption` after it, such as "A flowchart in Mermaid", with links to the Mermaid
     docs for the diagram type and to the Mermaid intro.
 
@@ -69,7 +70,8 @@ behavior, and the build-output tests check that diagram source survives.
   imported only when the page has a diagram.
 - `src/scripts/mermaid/interactions.ts` enables mermaid-lightbox on `pre.mermaid`. The Enlarge
   button is already in the markup, and the library's stylesheet hides it until Mermaid has drawn the
-  diagram. The library is also imported only on pages with a diagram.
+  diagram. The library adds a `</>` button beside Enlarge that shows and hides the figure's
+  `div.mermaid-source`. The library is also imported only on pages with a diagram.
 
 The theme itself comes from `ThemeProvider.astro`, which sets `data-theme` on `<html>` before first
 paint from `localStorage` or `prefers-color-scheme`, and again when the OS theme changes or the page

@@ -1,7 +1,9 @@
 // The enlarged view of a diagram comes from the mermaid-lightbox library. The
 // page's markup already has each diagram's figure and Enlarge button (see
 // mermaid-meta.ts), so the library uses those and takes each diagram's name
-// from its button. Its stylesheet is imported in global.css, because the
+// from its button. Each figure also holds a hidden, highlighted copy of the
+// diagram's source (`.mermaid-source`), which the library's `</>` button shows
+// and hides. Its stylesheet is imported in global.css, because the
 // button has to be hidden before any script runs.
 //
 // Like Mermaid itself, the library is loaded only on a page that has a diagram.
