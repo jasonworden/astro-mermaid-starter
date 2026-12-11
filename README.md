@@ -55,7 +55,8 @@ After creating your repository, replace the template's details with your own:
 - **Formatting:** Prettier with `prettier-plugin-astro` and `@mermaid-lint/prettier-plugin`, which
   lays out diagram source consistently.
 - **Checks:** type-aware ESLint, Stylelint, `astro check`, Vitest unit tests, build-output tests
-  that inspect the built HTML, a [typos](https://github.com/crate-ci/typos) spell check and a
+  that inspect the built HTML, Playwright smoke tests in Chromium for rendering, the theme toggle,
+  Enlarge and the menu, a [typos](https://github.com/crate-ci/typos) spell check and a
   [lychee](https://lychee.cli.rs) link check of the built site.
 - **Automation:** a Husky pre-commit hook that runs lint-staged on staged files, GitHub Actions CI,
   CodeQL and Dependabot.
@@ -82,10 +83,12 @@ After creating your repository, replace the template's details with your own:
 | `pnpm lint:links`        | Runs lychee over `dist/` and the docs (needs `brew bundle`; run `pnpm build` first). |
 | `pnpm test`              | Runs the unit tests.                                                                 |
 | `pnpm test:build-output` | Checks the HTML in `dist/` (run `pnpm build` first).                                 |
+| `pnpm test:e2e`          | Runs the browser smoke tests in Chromium (run `pnpm build` first).                   |
 | `pnpm verify`            | Runs every check above in order. CI runs the same checks.                            |
 
 typos, lychee, actionlint and zizmor are not on npm. `brew bundle` installs them from the `Brewfile`; on other systems,
-see their install guides.
+see their install guides. `pnpm exec playwright install chromium` installs the browser for
+`pnpm test:e2e`.
 
 ## Adding a diagram
 

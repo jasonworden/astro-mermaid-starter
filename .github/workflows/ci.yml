@@ -146,6 +146,38 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm check
 
+  # Browser smoke tests: diagrams render, the theme toggle, Enlarge and the narrow-screen menu.
+  e2e:
+    name: e2e (playwright, chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Playwright's image has the browsers and their system libraries, so nothing is installed per
+    # run. Keep its tag at the @playwright/test version in pnpm-lock.yaml: Dependabot bumps the
+    # package but not this image, and a mismatch fails with a missing-browser error.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm build
+
+      - name: Browser tests
+        run: pnpm test:e2e
+
+      - name: Upload traces
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
   # The jobs above use the default Node in .node-version. This runs what depends on the Node version
   # (install, ESLint's astro sync, tests, astro check, the build) on the older supported LTS lines
   # (see engines in package.json). Prettier, Stylelint and markdownlint give the same result on any
@@ -247,7 +279,7 @@ jobs:
     name: ci
     # Keep always(): without it a failed need skips this job, and a skipped job reports no result.
     if: always()
-    needs: [hygiene, site, tests, compat, scaffold]
+    needs: [hygiene, site, tests, e2e, compat, scaffold]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -16,3 +16,7 @@ dist/
 
 # lychee link-check cache
 .lycheecache
+
+# Playwright output
+test-results/
+playwright-report/

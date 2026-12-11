@@ -17,6 +17,10 @@ All notable changes to this project are documented here. The format follows
   of the built site (`pnpm lint:links`), all in `pnpm verify` and CI. A `Brewfile` installs typos
   and lychee.
 - knip (`pnpm lint:unused`) and actionlint and zizmor (`pnpm lint:workflows`) in `pnpm lint` and CI.
+- Playwright smoke tests in Chromium (`pnpm test:e2e`, in `pnpm verify` and a CI `e2e` job): every
+  docs page renders its diagrams without console errors, the theme toggle re-renders them in the
+  dark palette, Enlarge opens and closes by mouse and keyboard, and the menu and "On this page"
+  links work on narrow screens.
 
 ### Changed
 

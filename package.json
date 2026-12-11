@@ -27,7 +27,8 @@
     "lint:links": "lychee --root-dir \"$PWD/dist\" dist '*.md' 'docs/**/*.md' '.github/**/*.md'",
     "test": "vitest run",
     "test:build-output": "vitest run --config vitest.build-output.config.mjs",
-    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:build-output && pnpm lint:links",
+    "test:e2e": "playwright test",
+    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:build-output && pnpm test:e2e && pnpm lint:links",
     "prepare": "husky"
   },
   "dependencies": {
@@ -45,6 +46,7 @@
     "@eslint/js": "^10.0.1",
     "@mermaid-lint/markdownlint": "^0.68.0",
     "@mermaid-lint/prettier-plugin": "^0.68.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0",
