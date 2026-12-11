@@ -8,7 +8,14 @@ vi.mock('mermaid', () => ({
   },
 }));
 
-import { currentMode, DARK_VARS, LIGHT_VARS, sectionScale } from './mermaid-theme';
+import {
+  currentMode,
+  DARK_SERIES,
+  DARK_VARS,
+  LIGHT_SERIES,
+  LIGHT_VARS,
+  sectionScale,
+} from './mermaid-theme';
 
 afterEach(() => {
   document.documentElement.removeAttribute('data-theme');
@@ -186,5 +193,45 @@ describe('darkMode', () => {
   it('is on for DARK_VARS and off for LIGHT_VARS', () => {
     expect(DARK_VARS.darkMode).toBe(true);
     expect(LIGHT_VARS.darkMode).toBe(false);
+  });
+});
+
+describe('colours Mermaid would otherwise fix to light defaults', () => {
+  // Mermaid's base theme hard-codes these whatever darkMode says: grey done
+  // tasks and excluded days, pure red critical tasks, a light yellow note.
+  const keys = [
+    'doneTaskBkgColor',
+    'doneTaskBorderColor',
+    'activeTaskBkgColor',
+    'activeTaskBorderColor',
+    'critBkgColor',
+    'critBorderColor',
+    'excludeBkgColor',
+    'todayLineColor',
+    'vertLineColor',
+    'noteBkgColor',
+    'noteBorderColor',
+    'noteTextColor',
+  ];
+
+  it.each([
+    ['LIGHT_VARS', LIGHT_VARS],
+    ['DARK_VARS', DARK_VARS],
+  ])('%s sets every one', (_name, vars) => {
+    for (const key of keys) {
+      expect(vars[key], `missing key: ${key}`).toMatch(/^#[0-9a-f]{6}$/);
+    }
+  });
+
+  it('keeps dark task and note surfaces dark, under the light text', () => {
+    for (const key of ['doneTaskBkgColor', 'activeTaskBkgColor', 'critBkgColor', 'noteBkgColor']) {
+      expect(DARK_VARS[key], key).toMatch(/^#[1-4][0-9a-f]{5}$/);
+    }
+    expect(DARK_VARS.noteTextColor).toBe(DARK_VARS.textColor);
+  });
+
+  it('colours xychart plots from the same series as pie and git', () => {
+    expect(LIGHT_VARS.xyChart).toEqual({ plotColorPalette: LIGHT_SERIES.join(', ') });
+    expect(DARK_VARS.xyChart).toEqual({ plotColorPalette: DARK_SERIES.join(', ') });
   });
 });
