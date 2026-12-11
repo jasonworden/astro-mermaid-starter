@@ -4,6 +4,14 @@
 /* Enlarge button and dialog for Mermaid diagrams; themed below. */
 @import 'mermaid-lightbox/style.css' layer(components);
 
+/* A touch heavier than 400: the regular weight reads thin, especially light on
+   dark with macOS font smoothing. Headings and bold keep their own weights. */
+@layer base {
+  body {
+    font-weight: 450;
+  }
+}
+
 /* Dark mode follows the data-theme attribute that ThemeProvider sets. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
