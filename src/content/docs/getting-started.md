@@ -13,8 +13,9 @@ diagrams as plain text in Markdown, and it renders, themes and checks them for y
 
 ## Create your site
 
-You need [Node](https://nodejs.org/) 26 or newer and [pnpm](https://pnpm.io/) 10. Scaffold a new
-project from the template, install it and start the dev server:
+You need [Node](https://nodejs.org/) 26 (22.23.4+ and 24.16+ also work) and
+[pnpm](https://pnpm.io/) 10. Scaffold a new project from the template, install it and start the dev
+server:
 
 ```bash
 pnpm create astro --template jasonworden/astro-mermaid-starter my-site
@@ -77,9 +78,12 @@ flowchart LR
 
 `pnpm lint:markdown` validates every Mermaid block in your content. A diagram with a syntax error
 fails the lint step, with its line and column, instead of showing a broken figure to readers.
-`pnpm format` lays out diagram source consistently. Before you push, run every check CI runs:
+`pnpm format` lays out diagram source consistently. Before you push, run every check CI runs.
+The spelling, link and workflow checks use tools that are not on npm, so install them once with
+[Homebrew](https://brew.sh/) first:
 
 ```bash
+brew bundle
 pnpm verify
 ```
 

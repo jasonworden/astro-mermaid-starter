@@ -16,9 +16,10 @@ runs:
 
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        # node-version wins when set; otherwise .node-version decides.
+        # The node-version input when given, otherwise .node-version. Passing both would make
+        # setup-node warn on every run.
         node-version: ${{ inputs.node-version }}
-        node-version-file: .node-version
+        node-version-file: ${{ inputs.node-version == '' && '.node-version' || '' }}
         cache: pnpm
         cache-dependency-path: pnpm-lock.yaml
 

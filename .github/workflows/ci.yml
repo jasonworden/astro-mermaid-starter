@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Actions are pinned to commit SHAs; Dependabot updates them and the version comments.
-# typos, actionlint and lychee are not on npm. Locally, `brew bundle` installs them (see Brewfile);
-# bump the versions below with it.
+# typos, zizmor, actionlint and lychee are not on npm, so Dependabot doesn't see them: bump their
+# versions below by hand. Locally, `brew bundle` installs them (see Brewfile).
 
 jobs:
   hygiene:
@@ -27,14 +27,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/setup
+      - id: setup
+        uses: ./.github/actions/setup
 
       - name: Install typos and zizmor
+        id: tools
         uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
           tool: typos@1.53.0,zizmor@1.33.1
 
       - name: Install actionlint
+        id: actionlint
         env:
           ACTIONLINT_VERSION: 1.7.12
           ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
@@ -47,34 +50,37 @@ jobs:
           rm actionlint.tar.gz
           echo "$RUNNER_TEMP/actionlint" >> "$GITHUB_PATH"
 
-      # One step per check, each run even if an earlier one failed, so a single run reports every
-      # failure and the failed step's name says which check it was.
+      # One step per check, each run even if an earlier check failed, so a single run reports every
+      # failure and the failed step's name says which check it was. Nothing runs after a failed
+      # setup, so an install failure shows as itself rather than as every check failing.
       - name: Format (Prettier)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm format:check
 
       - name: Code (ESLint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:code
 
       - name: CSS (Stylelint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:styles
 
       - name: Markdown and Mermaid (markdownlint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:markdown
 
       - name: Spelling (typos)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.tools.outcome == 'success' }}
         run: pnpm lint:spelling
 
       - name: Unused files and dependencies (knip)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:unused
 
       - name: Workflows (actionlint, zizmor)
-        if: ${{ !cancelled() }}
+        if: >-
+          ${{ !cancelled() && steps.setup.outcome == 'success' && steps.tools.outcome == 'success'
+          && steps.actionlint.outcome == 'success' }}
         run: pnpm lint:workflows
 
   site:
@@ -130,13 +136,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/setup
+      - id: setup
+        uses: ./.github/actions/setup
 
       - name: Run tests
         run: pnpm test
 
       - name: Astro check
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm check
 
   # The jobs above use the default Node in .node-version. This checks the older supported LTS lines
@@ -154,40 +161,42 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/setup
+      - id: setup
+        uses: ./.github/actions/setup
         with:
           node-version: ${{ matrix.node }}
 
       - name: Format (Prettier)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm format:check
 
       - name: Code (ESLint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:code
 
       - name: CSS (Stylelint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:styles
 
       - name: Markdown and Mermaid (markdownlint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm lint:markdown
 
       - name: Unit tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm test
 
       - name: Astro check
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm check
 
       - name: Build
-        if: ${{ !cancelled() }}
+        id: build
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: pnpm build
 
       - name: Check built output
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: pnpm test:build-output
 
   # Single required status check: fails unless every job above succeeded
