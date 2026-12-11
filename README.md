@@ -128,7 +128,8 @@ Prettier as the default formatter to format diagrams on save.
 
 The live demo of this template is at <https://astro.mermaidlint.com>, built by
 [Cloudflare Pages' Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
-rather than Workers. [docs/demo-site.md](docs/demo-site.md) says why.
+rather than Workers, so the template carries no host config
+([Choosing a setup](docs/deploying.md#choosing-a-setup) explains the trade-off).
 
 `pnpm build` writes a plain static site to `dist/`, so any static host works. This template has no
 deploy workflow and sets no `site` or `base`.
@@ -146,7 +147,6 @@ base, so base-path builds are not covered.
 - [Customizing](docs/customizing.md): palette, captions, the lightbox, markdownlint rules and the
   mermaid-lint config file.
 - [Deploying](docs/deploying.md): Cloudflare and GitHub Pages setup, and when to set `base`.
-- [Demo site](docs/demo-site.md): how this repository's own demo deploys.
 - [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md),
   [Security policy](SECURITY.md) and [Changelog](CHANGELOG.md).
 

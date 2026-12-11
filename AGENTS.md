@@ -28,11 +28,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
   tests in Chromium against `astro preview`, for what only runs in a browser. `tests/lint/`: proves the
   Mermaid lint gate fails on a broken diagram.
-- `docs/`: `architecture.md`, `customizing.md`, `deploying.md` (Cloudflare and GitHub Pages
-  steps; the template itself ships no deploy config) and `demo-site.md` (how the demo at
-  <https://astro.mermaidlint.com> deploys, through
-  [Cloudflare Pages' Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/),
-  not Workers, with no files in the repository).
+- `docs/`: `architecture.md`, `customizing.md` and `deploying.md` (Cloudflare and GitHub Pages
+  steps; the template itself ships no deploy config).
 
 ## Commands
 

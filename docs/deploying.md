@@ -35,7 +35,7 @@ the template's `ci` workflow from reaching `main`: whatever reaches `main` gets 
 
 Cloudflare Pages, Cloudflare's older product, can also build from Git and needs no file in the
 repository, which suits a repository that must stay free of host config, such as a template: this
-template's own demo uses it (see [demo-site.md](demo-site.md)). For your own site, prefer Workers.
+template's own demo at <https://astro.mermaidlint.com> uses it. For your own site, prefer Workers.
 
 ## Cloudflare
 
