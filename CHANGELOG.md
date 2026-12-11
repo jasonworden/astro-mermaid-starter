@@ -21,6 +21,11 @@ All notable changes to this project are documented here. The format follows
   formatting in Prettier with `@mermaid-lint/prettier-plugin`.
 - ESLint, `astro check`, Vitest unit tests, build-output tests and a single `pnpm verify` gate.
 - GitHub Actions CI, CodeQL and Dependabot.
+- Diagram gallery covering 14 stable diagram types, with light and dark palettes that fix
+  Mermaid's dark-mode gaps (Gantt, ER rows, pie slices, git branches), sequence labels that stay
+  readable over lifelines, centred diagrams and medium-weight labels.
+- Captions that show the exact Mermaid keyword as code, such as "A `kanban` board in Mermaid".
+- Charter body text with sans headings and diagrams, and boxy dotted inline code.
 - README, architecture and customization guides, contributor and agent docs, security policy,
   issue and pull request templates.
 
