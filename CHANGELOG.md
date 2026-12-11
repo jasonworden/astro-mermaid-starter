@@ -23,6 +23,9 @@ All notable changes to this project are documented here. The format follows
 - The home page explains what the starter gives you, with links to get started and to the
   diagram gallery. The MDX sample page explains what MDX is, when to use it instead of Markdown,
   and builds a diagram from data.
+- The Getting started page walks through creating a site from the template (`pnpm create astro`
+  or **Use this template**), what to change first, and adding a first page with a diagram. It links
+  to the GitHub repository and the introductory blog post.
 - CI: actions are pinned to commit SHAs, checkouts drop their credentials, Node comes from
   `.node-version`, a composite action holds the shared setup, each lint is its own step, and
   `astro check` moved to the `tests` job. Dependabot groups action updates and waits seven days

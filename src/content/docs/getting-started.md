@@ -1,18 +1,64 @@
 ---
 title: Getting started
-description: Write a Mermaid diagram in Markdown and see how this template renders and lints it.
+description: Create your own site from this template, add a page with a Mermaid diagram, and see how it is rendered and linted.
 order: 1
 ---
 
-This template renders Mermaid diagrams written as fenced code blocks. Add a block with the
-`mermaid` language to any Markdown page under `src/content/docs/`:
+This template is a ready-made Astro site for writing about things you can draw: you write Mermaid
+diagrams as plain text in Markdown, and it renders, themes and checks them for you.
+
+- **Source code:** [jasonworden/astro-mermaid-starter on GitHub](https://github.com/jasonworden/astro-mermaid-starter)
+- **Introduction:** [Introducing astro-mermaid-starter](https://jasonworden.com/blog/introducing-astro-mermaid-starter/),
+  a post on why it exists and what it gives you.
+
+## Create your site
+
+You need [Node](https://nodejs.org/) 26 or newer and [pnpm](https://pnpm.io/) 10. Scaffold a new
+project from the template, install it and start the dev server:
+
+```bash
+pnpm create astro --template jasonworden/astro-mermaid-starter my-site
+cd my-site
+pnpm install
+pnpm dev
+```
+
+Open the address it prints (usually `http://localhost:4321`) to see this site running locally.
+
+To keep your site on GitHub instead, select
+[**Use this template**](https://github.com/jasonworden/astro-mermaid-starter/generate) on the
+repository page, then clone your new repository and run `pnpm install` and `pnpm dev` in it.
+
+## Make it yours
+
+Start with `src/site.config.ts`: set your site's `title` and `description`, and point `repoUrl` at
+your own repository (or remove it to drop the GitHub link from the header). The
+[README](https://github.com/jasonworden/astro-mermaid-starter#use-this-template) lists the other
+template details to replace, such as the license holder and `CODEOWNERS`.
+
+## Add your first diagram
+
+Every Markdown file in `src/content/docs/` becomes a page and a link in the header. Create
+`src/content/docs/my-first-page.md`:
 
 ````markdown
+---
+title: My first page
+description: A page with a Mermaid diagram.
+---
+
+Diagrams are fenced code blocks with the `mermaid` language:
+
 ```mermaid
 flowchart LR
     Write --> Lint --> Build --> Publish
 ```
 ````
+
+Save it and the dev server shows the page at `/docs/my-first-page/`, with the diagram drawn in the
+current theme and a caption added for you. Don't write captions yourself. To choose where the page
+sits in the header, add a number such as `order: 4` to the frontmatter: lower numbers come first,
+and pages without one come last.
 
 ## What happens to a diagram
 
@@ -30,9 +76,17 @@ flowchart LR
 ## Catch mistakes early
 
 `pnpm lint:markdown` validates every Mermaid block in your content. A diagram with a syntax error
-fails the lint step instead of showing a broken figure to readers.
+fails the lint step, with its line and column, instead of showing a broken figure to readers.
+`pnpm format` lays out diagram source consistently. Before you push, run every check CI runs:
+
+```bash
+pnpm verify
+```
+
+When you're ready to publish, `pnpm build` writes a static site to `dist/` that any static host can
+serve.
 
 ## Next steps
 
 - Browse the [diagram gallery](../diagram-gallery/) for one example of each supported type.
-- See [MDX components](../mdx-components/) to render a diagram from a component.
+- See [MDX components](../mdx-components/) to build a diagram from data or use a component.
