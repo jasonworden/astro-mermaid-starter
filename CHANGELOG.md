@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Dark-mode diagrams now tell Mermaid they are dark (`darkMode: true`), so colours the theme
+  does not set (ER rows, git branches) are derived for a dark page instead of a light one.
 - `MermaidDiagram` captions no longer underline a trailing space after the keyword: the
   component left whitespace inside the caption link.
 

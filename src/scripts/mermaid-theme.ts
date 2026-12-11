@@ -55,7 +55,14 @@ export function seriesColours(
   return vars;
 }
 
-export const LIGHT_VARS: Record<string, string> = {
+// Mermaid's base theme reads `darkMode` when deriving every colour we don't set:
+// with it off it lightens ER rows to near-white and darkens git branches to
+// near-black, which is wrong on a dark page. Set it in both maps so the derived
+// defaults always match the mode.
+export type ThemeVariables = Record<string, string | boolean>;
+
+export const LIGHT_VARS: ThemeVariables = {
+  darkMode: false,
   background: 'transparent',
   primaryColor: '#f3eef7',
   primaryBorderColor: '#c24c66',
@@ -95,7 +102,8 @@ export const LIGHT_VARS: Record<string, string> = {
   ),
 };
 
-export const DARK_VARS: Record<string, string> = {
+export const DARK_VARS: ThemeVariables = {
+  darkMode: true,
   background: 'transparent',
   primaryColor: '#2b2f37',
   primaryBorderColor: '#5dc49b',
