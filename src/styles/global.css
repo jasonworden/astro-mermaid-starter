@@ -85,7 +85,8 @@ pre.mermaid svg {
   height: auto;
   margin-inline: auto;
 }
-/* Subgraph/cluster titles read as section headers, in the palette accent. !important because
+/* Subgraph/cluster titles read as section headers, in the palette's
+   clusterTitle colour. !important because
    mermaid injects ID-scoped label colours. The lightbox copy sits outside the
    page content, so it needs the same rules. */
 :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label .nodeLabel {
@@ -93,7 +94,7 @@ pre.mermaid svg {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78em;
-  color: var(--mermaid-accent) !important;
+  color: var(--mermaid-cluster-title) !important;
 }
 /* Sequence message labels sit on lifelines. A halo in the surface colour
    breaks the line behind the text so it stays readable. !important because
