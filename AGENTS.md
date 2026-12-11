@@ -79,8 +79,6 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
   checks go in `tests/build-output/`, and checks that need scripts to run (rendering, the toggle,
   Enlarge, the menu) in `tests/e2e/`. Keep the browser suite a small smoke test in Chromium: the
   lightbox's own cross-browser tests live in mermaid-lightbox.
-- The Playwright container tag in `ci.yml` must match the `@playwright/test` version in
-  `pnpm-lock.yaml`; bump it by hand when Dependabot bumps the package.
 - Workflow actions are pinned to commit SHAs with a version comment; Dependabot bumps both. The
   versions of typos, actionlint, zizmor and lychee in `ci.yml` are bumped by hand. Shared setup
   (pnpm, Node from `.node-version`, install) lives in `.github/actions/setup`.

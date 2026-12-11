@@ -29,8 +29,11 @@ would apply too late and clip them. `themeCSS` needs real selectors, because Mer
 a stylesheet.
 
 The surrounding page styles are in `src/styles/global.css`: the `pre.mermaid` layout, the cluster
-title style, the caption and the `--mermaid-lightbox-*` variables for the enlarged view. Change
-those colors alongside the palette so the figure, caption and lightbox stay consistent.
+title style, the caption and the `--mermaid-lightbox-*` variables for the enlarged view. They take
+their colors from the palette: `MermaidRuntime.astro` writes each role out as a `--mermaid-*` CSS
+variable for both themes at build time (`--mermaid-accent`, `--mermaid-line`, `--mermaid-series-0`
+and so on), so editing the palette restyles them too. Keep the palette's `page` colors equal to the
+page background in `src/layouts/Base.astro`.
 
 `src/site.config.ts` holds the site title and description, and `src/layouts/Base.astro` is the page
 shell to replace with your own layout.

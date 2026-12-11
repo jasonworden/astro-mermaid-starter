@@ -30,6 +30,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Diagram captions, subgraph titles and the lightbox take their colors from the palette, through
+  `--mermaid-*` CSS variables that `MermaidRuntime.astro` writes at build time, instead of
+  repeating them in `global.css`. The dark lightbox panel now matches the page.
 - The Mermaid client code moved to `src/scripts/mermaid/`. Diagram colors are in `palette.ts`,
   about 25 named roles per mode; `theme-variables.ts` maps them to Mermaid's theme variables,
   `theme.ts` keeps only the runtime, and `interactions.ts` is the lightbox. Diagrams look the same;
@@ -57,6 +60,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Light-mode subgraph titles were 4.1:1 against the subgraph fill, under the 4.5:1 WCAG AA minimum.
+  A new `clusterTitle` palette role sets them to a darker pink (4.8:1), and the palette tests now
+  check the contrast of every text color against its background.
+- In dark mode, pie slice outlines and git label backgrounds matched an old page color rather than
+  the slate-900 page, so they showed as faint outlines. The palette's dark `page` is now slate-900.
 - A site created with `pnpm create astro --template` no longer fails `pnpm format:check` and CI on
   its first push: create-astro writes `package.json` without a final newline, so Prettier now
   ignores that file.

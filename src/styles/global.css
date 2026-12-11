@@ -21,18 +21,17 @@
 /* Dark mode follows the data-theme attribute that ThemeProvider sets. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* The --mermaid-* colours come from src/scripts/mermaid/palette.ts, which
+   MermaidRuntime.astro writes out for both themes. */
 :root {
   color-scheme: light;
-  --mermaid-lightbox-bg: #ffffff;
-  --mermaid-lightbox-text: #1f2328;
+  --mermaid-lightbox-bg: var(--mermaid-page);
+  --mermaid-lightbox-text: var(--mermaid-text);
   /* Whatever sits behind a diagram: the page, or the enlarged panel below. */
-  --diagram-surface: #ffffff;
+  --diagram-surface: var(--mermaid-page);
 }
 html[data-theme='dark'] {
   color-scheme: dark;
-  --mermaid-lightbox-bg: #1b1f27;
-  --mermaid-lightbox-text: #d3d6db;
-  --diagram-surface: var(--color-slate-900);
 }
 .mermaid-lightbox-inner {
   --diagram-surface: var(--mermaid-lightbox-bg);
@@ -86,8 +85,8 @@ pre.mermaid svg {
   height: auto;
   margin-inline: auto;
 }
-/* keep in sync with the colors in src/scripts/mermaid/palette.ts */
-/* Subgraph/cluster titles read as section headers. !important because
+/* Subgraph/cluster titles read as section headers, in the palette's
+   clusterTitle colour. !important because
    mermaid injects ID-scoped label colours. The lightbox copy sits outside the
    page content, so it needs the same rules. */
 :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label .nodeLabel {
@@ -95,10 +94,7 @@ pre.mermaid svg {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78em;
-  color: #c24c66 !important;
-}
-html[data-theme='dark'] :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label .nodeLabel {
-  color: #5dc49b !important;
+  color: var(--mermaid-cluster-title) !important;
 }
 /* Sequence message labels sit on lifelines. A halo in the surface colour
    breaks the line behind the text so it stays readable. !important because
@@ -119,8 +115,7 @@ html[data-theme='dark'] :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label
 }
 /* Auto-generated caption under each diagram. The figure and caption carry
    `not-prose`, so these rules and Mermaid's own SVG styles are not overridden
-   by the typography plugin. */
-/* keep in sync with the colors in src/scripts/mermaid/palette.ts */
+   by the typography plugin. Caption text uses the palette's edge colour. */
 .mermaid-figure:has(+ .mermaid-caption) pre.mermaid {
   margin-bottom: 0.5rem;
 }
@@ -130,10 +125,7 @@ html[data-theme='dark'] :is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label
   font-size: 0.8rem;
   font-style: italic;
   line-height: 1.5;
-  color: #566066;
-}
-html[data-theme='dark'] .mermaid-caption {
-  color: #9aa4ac;
+  color: var(--mermaid-line);
 }
 .mermaid-caption a {
   color: inherit;

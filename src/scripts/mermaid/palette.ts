@@ -3,7 +3,10 @@ import type { MermaidPalette } from './theme-variables';
 // This project's diagram colours: a pink/green accent palette in place of
 // Mermaid's stock blue, tuned to stay readable on each page background. Edit
 // these to restyle every diagram; theme-variables.ts says where each
-// colour is used. Keep the page colours in step with global.css.
+// colour is used. The page colours must match the page background in
+// Base.astro. MermaidRuntime.astro also writes these as `--mermaid-*` CSS
+// variables, which global.css uses for captions, subgraph titles and the
+// lightbox.
 
 export const LIGHT_PALETTE: MermaidPalette = {
   page: '#ffffff',
@@ -17,6 +20,8 @@ export const LIGHT_PALETTE: MermaidPalette = {
   tertiaryBorder: '#5d8682',
   edgeLabel: '#f5f5f8',
   cluster: '#f0f0f4',
+  // A darker accent: #c24c66 is only 4.1:1 on the subgraph fill.
+  clusterTitle: '#b3405f',
   band: '#f5f5f8',
   bandAlt: '#ffffff',
   grid: '#d5d8dc',
@@ -36,7 +41,8 @@ export const LIGHT_PALETTE: MermaidPalette = {
 };
 
 export const DARK_PALETTE: MermaidPalette = {
-  page: '#1b1e24',
+  // Tailwind's slate-900, the dark page background in Base.astro.
+  page: '#0f172b',
   text: '#d3d6db',
   line: '#9aa4ac',
   node: '#2b2f37',
@@ -47,6 +53,7 @@ export const DARK_PALETTE: MermaidPalette = {
   tertiaryBorder: '#5dc49b',
   edgeLabel: '#22262e',
   cluster: '#262b33',
+  clusterTitle: '#5dc49b',
   band: '#22262e',
   bandAlt: '#1b1e24',
   grid: '#3a4048',
