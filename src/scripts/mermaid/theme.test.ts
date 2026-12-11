@@ -8,12 +8,12 @@ vi.mock('mermaid', () => ({
   },
 }));
 
-import { DARK_PALETTE, LIGHT_PALETTE } from './mermaid-palette';
-import { currentMode, DARK_VARS, LIGHT_VARS } from './mermaid-theme';
-import { themeVariables } from './mermaid-theme-variables';
+import { DARK_PALETTE, LIGHT_PALETTE } from './palette';
+import { currentMode, DARK_VARS, LIGHT_VARS } from './theme';
+import { themeVariables } from './theme-variables';
 
-// Rendering is tested in mermaid-theme-render.test.ts, the variables in
-// mermaid-theme-variables.test.ts and the colours in mermaid-palette.test.ts.
+// Rendering is tested in theme-render.test.ts, the variables in
+// theme-variables.test.ts and the colours in palette.test.ts.
 
 afterEach(() => {
   document.documentElement.removeAttribute('data-theme');

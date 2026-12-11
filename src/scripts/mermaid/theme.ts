@@ -1,9 +1,9 @@
 // Renders every `pre.mermaid` on the page and re-renders when the theme
 // changes. This file holds no colours of its own, so it can be copied unchanged
-// into another project: colours live in mermaid-palette.ts, and
-// mermaid-theme-variables.ts maps them to Mermaid's theme variables.
-import { DARK_PALETTE, LIGHT_PALETTE } from './mermaid-palette';
-import { type Mode, themeVariables } from './mermaid-theme-variables';
+// into another project: colours live in palette.ts, and
+// theme-variables.ts maps them to Mermaid's theme variables.
+import { DARK_PALETTE, LIGHT_PALETTE } from './palette';
+import { type Mode, themeVariables } from './theme-variables';
 
 const FONT_FAMILY =
   'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';

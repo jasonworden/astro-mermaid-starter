@@ -1,8 +1,8 @@
-import type { MermaidPalette } from './mermaid-theme-variables';
+import type { MermaidPalette } from './theme-variables';
 
 // This project's diagram colours: a pink/green accent palette in place of
 // Mermaid's stock blue, tuned to stay readable on each page background. Edit
-// these to restyle every diagram; mermaid-theme-variables.ts says where each
+// these to restyle every diagram; theme-variables.ts says where each
 // colour is used. Keep the page colours in step with global.css.
 
 export const LIGHT_PALETTE: MermaidPalette = {

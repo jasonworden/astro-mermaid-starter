@@ -13,7 +13,7 @@ const click = (el: Element) => el.dispatchEvent(new MouseEvent('click', { bubble
 async function load(html: string) {
   vi.resetModules();
   document.body.innerHTML = html;
-  await import('./mermaid-interactions');
+  await import('./interactions');
 }
 
 describe('mermaid-interactions', () => {

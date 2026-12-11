@@ -5,11 +5,11 @@ import {
   sectionScale,
   seriesColours,
   themeVariables,
-} from './mermaid-theme-variables';
+} from './theme-variables';
 
 // A palette with a different colour per role, so each test can tell which role
 // a Mermaid variable came from. The project's real colours are tested in
-// mermaid-palette.test.ts.
+// palette.test.ts.
 const palette: MermaidPalette = {
   page: '#000001',
   text: '#000002',

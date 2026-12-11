@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { DARK_PALETTE, LIGHT_PALETTE } from './mermaid-palette';
+import { DARK_PALETTE, LIGHT_PALETTE } from './palette';
 
 // Checks on this project's colours, which catch a palette edit that would make
 // diagrams unreadable. How the colours reach Mermaid is tested in
-// mermaid-theme-variables.test.ts.
+// theme-variables.test.ts.
 
 const palettes = [
   ['LIGHT_PALETTE', LIGHT_PALETTE],

@@ -1,4 +1,4 @@
-// Turns a palette (see mermaid-palette.ts) into Mermaid's `themeVariables` for
+// Turns a palette (see palette.ts) into Mermaid's `themeVariables` for
 // the `base` theme. This file holds no colours of its own, so it can be copied
 // unchanged into another project: keep that project's colours in its palette.
 //
