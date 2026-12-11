@@ -16,16 +16,19 @@ Problems with Mermaid diagnostics or formatting belong in the
 
 ## Set up
 
-You need Node 26 or newer and pnpm 10 (`corepack enable` picks up the pinned version).
+You need Node 26 or newer and pnpm 10 (`corepack enable` picks up the pinned version). The
+spelling and link checks use [typos](https://github.com/crate-ci/typos) and
+[lychee](https://lychee.cli.rs), which are not on npm; `brew bundle` installs both.
 
 ```bash
 pnpm install
+brew bundle
 pnpm dev
 ```
 
-`pnpm install` also sets up a Husky pre-commit hook that runs `pnpm format:check` and `pnpm lint`
-over the whole tree, not only the staged files, so a commit fails while any file is unformatted or
-has a lint error.
+`pnpm install` also sets up a Husky pre-commit hook that runs lint-staged: Prettier, ESLint and
+Stylelint fix the staged files, and markdownlint checks the Markdown when any is staged. Spelling,
+links and `astro check` run in `pnpm verify` and CI.
 
 ## Make a change
 

@@ -13,12 +13,17 @@ All notable changes to this project are documented here. The format follows
   below `lg`; and an "On this page" list of each doc's `h2` and `h3` headings, as a sticky sidebar
   on wide screens and a collapsible block on narrow ones. An optional `order` frontmatter field
   sets the doc order, and a skip link and visible focus styles help keyboard users.
+- Stylelint (`pnpm lint:styles`), a typos spell check (`pnpm lint:spelling`) and a lychee link check
+  of the built site (`pnpm lint:links`), all in `pnpm verify` and CI. A `Brewfile` installs typos
+  and lychee.
 
 ### Changed
 
 - The home page explains what the starter gives you, with links to get started and to the
   diagram gallery. The MDX sample page explains what MDX is, when to use it instead of Markdown,
   and builds a diagram from data.
+- ESLint uses type-aware typescript-eslint rules (`recommendedTypeChecked`) for TS files.
+- The pre-commit hook runs lint-staged on staged files instead of checking the whole tree.
 
 ### Fixed
 

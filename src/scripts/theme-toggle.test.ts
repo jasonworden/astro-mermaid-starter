@@ -52,8 +52,10 @@ describe('ThemeToggle', () => {
   });
 
   it('dispatches theme-change event on click', () => {
-    const events: CustomEvent[] = [];
-    document.addEventListener('theme-change', (e) => events.push(e as CustomEvent));
+    const events: CustomEvent<{ theme: string }>[] = [];
+    document.addEventListener('theme-change', (e) =>
+      events.push(e as CustomEvent<{ theme: string }>),
+    );
 
     document.querySelector<HTMLButtonElement>('theme-toggle button')!.click();
 

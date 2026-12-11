@@ -1,8 +1,8 @@
 @import 'tailwindcss';
-/* Styles the Markdown pages (`prose` on the article in DocPage.astro). */
-@plugin '@tailwindcss/typography';
 /* Enlarge button and dialog for Mermaid diagrams; themed below. */
 @import 'mermaid-lightbox/style.css' layer(components);
+/* Styles the Markdown pages (`prose` on the article in DocPage.astro). */
+@plugin '@tailwindcss/typography';
 
 /* Running text is set in Charter, a serif designed for screens. It ships with
    macOS and iOS, so nothing is downloaded; other systems fall back to Sitka
