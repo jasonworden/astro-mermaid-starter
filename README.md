@@ -42,7 +42,7 @@ It needs Node 26 or newer and pnpm 10 (see `engines` and `packageManager` in `pa
 - **Checks:** ESLint, `astro check`, Vitest unit tests, and build-output tests that inspect the
   built HTML.
 - **Automation:** a Husky pre-commit hook, GitHub Actions CI, CodeQL and Dependabot.
-- **Sample content:** a diagram gallery with one example for each supported type, plus a getting
+- **Sample content:** a diagram gallery with examples of seven common diagram types, plus a getting
   started page and an MDX page, under `src/content/docs/`.
 
 ## Scripts

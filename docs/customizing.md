@@ -53,13 +53,13 @@ Everything is configured in `.markdownlint-cli2.mjs`:
   (`MD010`).
 - `customRules: mermaid` registers the `recommended` Mermaid rules from
   `@mermaid-lint/markdownlint`. To enable every check, including the off-by-default ones such as
-  `mermaid-no-orphan-nodes` and `mermaid-format`, import the named export instead:
+  `mermaid-no-orphan-nodes` and `mermaid-format`, import the named `all` export instead:
 
   ```js
-  import mermaid from "@mermaid-lint/markdownlint";
+  import { all } from "@mermaid-lint/markdownlint";
 
   export default {
-    customRules: [...mermaid.all],
+    customRules: [...all],
     // ...
   };
   ```

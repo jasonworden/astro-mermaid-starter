@@ -50,7 +50,8 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
   in custom scripts. Do not add a second validator. New Markdown outside the folders in
   `.markdownlint-cli2.mjs` `globs` needs a glob added.
 - Do not hand-write diagram captions. The plugin and `MermaidDiagram` generate them from
-  `src/lib/mermaid-meta.ts`; change them there, in both places, if needed.
+  `src/lib/mermaid-meta.ts`; change them there. It is the single place labels and docs links live, used by both the
+  Markdown plugin and `MermaidDiagram.astro`.
 - Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
 - Keep `compressHTML: true` in `astro.config.ts`. Astro 7's default breaks diagram source and prose
   whitespace.
