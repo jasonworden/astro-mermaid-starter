@@ -7,9 +7,10 @@ template's maintainers: in a site made from the template, delete it, and see
 ## How it deploys
 
 The Cloudflare Pages project `astro-mermaid-starter` is connected to this repository through
-Cloudflare's Git integration. On every push to `main`, Cloudflare clones the repository, runs
-`pnpm build` and publishes `dist/`. Nothing in the repository configures it, and no Cloudflare token
-is stored in GitHub, so sites made from the template inherit nothing.
+[Cloudflare Pages' Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
+On every push to `main`, Cloudflare clones the repository, runs `pnpm build` and publishes
+`dist/`. Nothing in the repository configures it, and no Cloudflare token is stored in GitHub, so
+sites made from the template inherit nothing.
 
 Production follows `main`, which requires the `ci` check before a pull request can merge. Preview
 deployments are different: by default, Cloudflare also builds every other branch and pull request

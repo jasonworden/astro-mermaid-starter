@@ -125,7 +125,9 @@ Prettier as the default formatter to format diagrams on save.
 
 ## Deploying
 
-The live demo of this template is at <https://astro.mermaidlint.com>.
+The live demo of this template is at <https://astro.mermaidlint.com>, built by
+[Cloudflare Pages' Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
+rather than Workers. [docs/demo-site.md](docs/demo-site.md) says why.
 
 `pnpm build` writes a plain static site to `dist/`, so any static host works. This template has no
 deploy workflow and sets no `site` or `base`.

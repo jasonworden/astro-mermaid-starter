@@ -29,8 +29,9 @@ small, generic and free of personal content, themes, analytics and deploy config
   Mermaid lint gate fails on a broken diagram.
 - `docs/`: `architecture.md`, `customizing.md`, `deploying.md` (Cloudflare and GitHub Pages
   steps; the template itself ships no deploy config) and `demo-site.md` (how the demo at
-  <https://astro.mermaidlint.com> deploys, through Cloudflare's Git integration with no files in
-  the repository).
+  <https://astro.mermaidlint.com> deploys, through
+  [Cloudflare Pages' Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/),
+  not Workers, with no files in the repository).
 
 ## Commands
 
