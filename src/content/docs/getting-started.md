@@ -1,6 +1,7 @@
 ---
 title: Getting started
 description: Write a Mermaid diagram in Markdown and see how this template renders and lints it.
+order: 1
 ---
 
 This template renders Mermaid diagrams written as fenced code blocks. Add a block with the

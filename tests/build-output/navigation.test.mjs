@@ -17,20 +17,36 @@ describe('site nav', () => {
     }
   });
 
+  it('links Home, every doc in order, then About', () => {
+    const [nav] = navs(readBuilt('index.html'), 'Site');
+    const labels = [...nav.matchAll(/<a href="\/[^>]*>\s*([^<]*?)\s*<\/a>/g)].map(
+      ([, label]) => label,
+    );
+    expect(labels).toEqual([
+      'Home',
+      'Getting started',
+      'Diagram gallery',
+      'MDX components',
+      'About',
+    ]);
+  });
+
+  it('ends with a GitHub link that opens in a new tab', () => {
+    const [nav] = navs(readBuilt('index.html'), 'Site');
+    expect(nav).toMatch(
+      /<a href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter" target="_blank" rel="noopener noreferrer"[^>]*>.*<span[^>]*>GitHub<\/span>\s*<\/a>\s*<\/li>\s*<\/ul>\s*$/s,
+    );
+  });
+
   it.each([
     ['index.html', 'Home'],
-    ['docs/index.html', 'Docs'],
+    ['docs/getting-started/index.html', 'Getting started'],
+    ['docs/diagram-gallery/index.html', 'Diagram gallery'],
     ['about/index.html', 'About'],
   ])('marks %s as the current page', (page, label) => {
     const [nav] = navs(readBuilt(page), 'Site');
     expect(nav).toMatch(new RegExp(`aria-current="page"[^>]*>\\s*${label}\\s*<`));
     expect(count(nav, /aria-current=/g)).toBe(1);
-  });
-
-  it('marks the Docs section on a doc page', () => {
-    const [nav] = navs(readBuilt('docs/getting-started/index.html'), 'Site');
-    expect(nav).toMatch(/aria-current="true"[^>]*>\s*Docs\s*</);
-    expect(nav).not.toContain('aria-current="page"');
   });
 
   it('has a skip link to <main>', () => {

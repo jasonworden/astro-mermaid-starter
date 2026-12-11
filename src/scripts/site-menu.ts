@@ -5,7 +5,7 @@
  *
  * Expected markup: a `button[aria-controls]` (starting `hidden`) and the
  * element it names. On upgrade the button is shown, `data-enhanced` is set
- * (CSS hides the nav below `md` until `data-open` is set too), and the button
+ * (CSS hides the nav below `lg` until `data-open` is set too), and the button
  * toggles `aria-expanded` and `data-open`. Escape closes the menu and returns
  * focus to the button.
  */

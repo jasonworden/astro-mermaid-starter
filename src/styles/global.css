@@ -48,10 +48,10 @@ html[data-theme='dark'] :focus-visible {
   outline-color: #60a5fa;
 }
 
-/* Site nav: once site-menu.ts has upgraded the header (data-enhanced), narrow
-   screens hide the links until the menu button opens them. Without JS the
+/* Site nav: once site-menu.ts has upgraded the header (data-enhanced), screens
+   narrower than `lg` hide the links until the menu button opens them. Without JS the
    links stay visible. */
-@media (width < 48rem) {
+@media (width < 64rem) {
   site-menu[data-enhanced]:not([data-open]) #site-nav {
     display: none;
   }

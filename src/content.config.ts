@@ -7,6 +7,8 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** Position in the header nav and doc lists; docs without one follow, by file name. */
+    order: z.number().optional(),
   }),
 });
 

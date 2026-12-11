@@ -8,10 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Site navigation: a header nav with the current page marked, which folds into a menu button on
-  small screens, and an "On this page" list of each doc's `h2` and `h3` headings, as a sticky
-  sidebar on wide screens and a collapsible block on narrow ones. A Docs page lists every doc, and
-  a skip link and visible focus styles help keyboard users.
+- Site navigation: a header nav linking every doc and the GitHub repository (`repoUrl` in
+  `src/site.config.ts`), with the current page marked, which folds into
+  a menu button below `lg`, and an "On this page" list of each doc's `h2` and `h3` headings, as a
+  sticky sidebar on wide screens and a collapsible block on narrow ones. An optional `order`
+  frontmatter field sets the doc order, and a skip link and visible focus styles help keyboard
+  users.
 
 ### Fixed
 

@@ -1,6 +1,7 @@
 ---
 title: Diagram gallery
 description: Fourteen stable Mermaid diagram types, all validated by the lint step and themed for light and dark mode.
+order: 2
 ---
 
 Each diagram below is a plain fenced code block. They all pass `pnpm lint:markdown`.

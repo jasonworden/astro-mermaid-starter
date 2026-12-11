@@ -1,10 +1,11 @@
 ---
 // Every page in the docs collection, with its description. Used on the home
-// page and the Docs page, so a new doc appears in both without an edit.
+// page; the header nav lists the same docs in the same order.
 import { getCollection } from 'astro:content';
+import { byDocOrder } from '@/lib/nav';
 import { withBase } from '@/lib/url';
 
-const docs = (await getCollection('docs')).sort((a, b) => a.id.localeCompare(b.id));
+const docs = (await getCollection('docs')).sort(byDocOrder);
 ---
 
 <ul class="mt-2 list-disc pl-6">

@@ -46,7 +46,7 @@ After creating your repository, replace the template's details with your own:
 - **Rendering:** a Sätteri Markdown plugin and a `MermaidDiagram` component (for `.astro` and MDX
   pages) that produce identical figures and captions, a client runtime that follows the light and
   dark theme, and an Enlarge button from [mermaid-lightbox](https://www.npmjs.com/package/mermaid-lightbox).
-- **Navigation:** a header nav (Home, Docs, About) that folds into a menu button on small screens,
+- **Navigation:** a header nav (Home, each doc, About) that folds into a menu button on small screens,
   and an "On this page" list of each doc's `h2` and `h3` headings: a sticky sidebar on wide
   screens, a collapsible block above the content on narrow ones. Both work without JavaScript.
 - **Validation:** [`@mermaid-lint/markdownlint`](https://github.com/jasonworden/mermaid-lint) runs

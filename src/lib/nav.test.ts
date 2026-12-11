@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { navCurrent, tocHeadings } from './nav';
+import { byDocOrder, navCurrent, tocHeadings } from './nav';
 
 describe('tocHeadings', () => {
   it('keeps h2 and h3 in document order', () => {
@@ -24,6 +24,19 @@ describe('tocHeadings', () => {
 
   it('returns an empty list for a page with no sections', () => {
     expect(tocHeadings([])).toEqual([]);
+  });
+});
+
+describe('byDocOrder', () => {
+  const doc = (id: string, order?: number) => ({ id, data: { order } });
+
+  it('sorts by order, then puts unordered docs last by id', () => {
+    const docs = [doc('zeta'), doc('beta', 2), doc('alpha'), doc('gamma', 1)];
+    expect(docs.sort(byDocOrder).map(({ id }) => id)).toEqual(['gamma', 'beta', 'alpha', 'zeta']);
+  });
+
+  it('breaks a tie in order by id', () => {
+    expect([doc('b', 1), doc('a', 1)].sort(byDocOrder).map(({ id }) => id)).toEqual(['a', 'b']);
   });
 });
 

@@ -8,7 +8,10 @@ import { siteConfig } from '@/site.config';
 interface Props {
   title: string;
   description?: string;
-  /** Widen the page at `lg` and up, to make room for a doc page's sidebar. */
+  /**
+   * Let the content fill the page width at `lg` and up, to make room for a doc
+   * page's sidebar. Otherwise it keeps a 3xl reading width under the wider header.
+   */
   wide?: boolean;
 }
 
@@ -25,8 +28,7 @@ const { title, description = siteConfig.description, wide = false } = Astro.prop
   </head>
   <body
     class:list={[
-      'mx-auto flex min-h-screen max-w-3xl flex-col bg-white px-4 text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-200',
-      wide && 'lg:max-w-5xl',
+      'mx-auto flex min-h-screen max-w-3xl flex-col bg-white px-4 text-slate-800 antialiased lg:max-w-5xl dark:bg-slate-900 dark:text-slate-200',
     ]}
   >
     <a
@@ -35,7 +37,11 @@ const { title, description = siteConfig.description, wide = false } = Astro.prop
       >Skip to content</a
     >
     <SiteHeader />
-    <main id="main" tabindex="-1" class="flex-1 py-6 focus:outline-none">
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={['w-full flex-1 py-6 focus:outline-none', !wide && 'lg:max-w-3xl']}
+    >
       <slot />
     </main>
     <footer class="py-6 text-sm text-slate-500 dark:text-slate-400">

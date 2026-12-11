@@ -1,5 +1,20 @@
 import type { MarkdownHeading } from 'astro';
 
+/** The fields of a docs collection entry that decide its place in lists. */
+interface Orderable {
+  id: string;
+  data: { order?: number | undefined };
+}
+
+/**
+ * Sort comparator for docs: by frontmatter `order`, then by id. Docs without
+ * an `order` come after those with one, so a new doc never jumps the queue.
+ */
+export function byDocOrder(a: Orderable, b: Orderable): number {
+  const rank = (doc: Orderable) => doc.data.order ?? Number.POSITIVE_INFINITY;
+  return rank(a) - rank(b) || a.id.localeCompare(b.id);
+}
+
 /** One entry in the "On this page" list. */
 export interface TocItem {
   depth: number;
