@@ -38,7 +38,7 @@ repository, which suits a repository that must stay free of host config, such as
 template's own demo at <https://astro.mermaidlint.com> uses it. For your own site, prefer Workers.
 
 For the reasoning behind these choices and the problems you may hit along the way, see
-[Deploying an Astro Site to Cloudflare: Which Setup, and Why](https://jasonworden.com/blog/deploying-astro-to-cloudflare).
+[Deploying an Astro Site to Cloudflare: Which Setup, and Why](https://jasonworden.com/blog/deploying-astro-to-cloudflare/).
 
 ## Cloudflare
 
