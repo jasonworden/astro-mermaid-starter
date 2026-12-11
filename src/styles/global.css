@@ -89,9 +89,9 @@ pre.mermaid {
 }
 /* The diagram's source, a Shiki code block the source button shows under it.
    The figure is `not-prose`, so give it the look of the page's other code
-   blocks. */
+   blocks, with room to tell it apart from the diagram above. */
 .mermaid-figure > .mermaid-source {
-  margin-block: 0.5rem;
+  margin-block: 1.5rem 0.5rem;
 }
 .mermaid-source pre {
   max-height: 24rem;
