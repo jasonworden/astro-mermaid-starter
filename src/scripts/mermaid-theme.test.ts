@@ -50,6 +50,44 @@ describe('LIGHT_VARS', () => {
   });
 });
 
+describe('Gantt colours', () => {
+  // Mermaid derives Gantt section bands, grid and task text from other
+  // variables; in dark mode that gives a light-grey band and low-contrast text,
+  // so both palettes set them explicitly.
+  const ganttKeys = [
+    'sectionBkgColor',
+    'altSectionBkgColor',
+    'sectionBkgColor2',
+    'gridColor',
+    'taskBkgColor',
+    'taskBorderColor',
+    'taskTextColor',
+    'taskTextLightColor',
+    'taskTextDarkColor',
+    'taskTextOutsideColor',
+  ];
+
+  it.each([
+    ['LIGHT_VARS', LIGHT_VARS],
+    ['DARK_VARS', DARK_VARS],
+  ])('%s sets every Gantt colour', (_name, vars) => {
+    for (const key of ganttKeys) {
+      expect(vars, `missing key: ${key}`).toHaveProperty(key);
+    }
+  });
+
+  it('keeps dark Gantt task text the same light colour as other diagram text', () => {
+    for (const key of [
+      'taskTextColor',
+      'taskTextLightColor',
+      'taskTextDarkColor',
+      'taskTextOutsideColor',
+    ]) {
+      expect(DARK_VARS[key]).toBe(DARK_VARS.textColor);
+    }
+  });
+});
+
 describe('DARK_VARS', () => {
   it('has required mermaid theming keys', () => {
     const required = [

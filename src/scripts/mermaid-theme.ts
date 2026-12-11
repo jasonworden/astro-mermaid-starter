@@ -39,6 +39,17 @@ export const LIGHT_VARS: Record<string, string> = {
   clusterBkg: '#f0f0f4',
   clusterBorder: '#c24c66',
   titleColor: '#2b2e33',
+  // Gantt: two clearly different section bands, a quiet grid, readable task text.
+  sectionBkgColor: '#f5f5f8',
+  altSectionBkgColor: '#ffffff',
+  sectionBkgColor2: '#f5f5f8',
+  gridColor: '#d5d8dc',
+  taskBkgColor: '#f3eef7',
+  taskBorderColor: '#c24c66',
+  taskTextColor: '#2b2e33',
+  taskTextLightColor: '#2b2e33',
+  taskTextDarkColor: '#2b2e33',
+  taskTextOutsideColor: '#2b2e33',
 };
 
 export const DARK_VARS: Record<string, string> = {
@@ -58,6 +69,18 @@ export const DARK_VARS: Record<string, string> = {
   clusterBkg: '#262b33',
   clusterBorder: '#5dc49b',
   titleColor: '#d3d6db',
+  // Gantt: Mermaid would derive a light-grey band and dim text here, so set
+  // dark section bands, a subtle grid and the usual light text explicitly.
+  sectionBkgColor: '#22262e',
+  altSectionBkgColor: '#1b1e24',
+  sectionBkgColor2: '#22262e',
+  gridColor: '#3a4048',
+  taskBkgColor: '#2b2f37',
+  taskBorderColor: '#5dc49b',
+  taskTextColor: '#d3d6db',
+  taskTextLightColor: '#d3d6db',
+  taskTextDarkColor: '#d3d6db',
+  taskTextOutsideColor: '#d3d6db',
   // Uniform dark section surface + light label so timeline/journey sections
   // match the other diagram nodes and never go light-on-light.
   ...sectionScale('#2b2f37', '#d3d6db'),

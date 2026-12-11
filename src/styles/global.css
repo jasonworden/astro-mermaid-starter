@@ -29,9 +29,12 @@ pre.mermaid {
   overflow-x: auto;
   cursor: zoom-in;
 }
+/* Tailwind's preflight makes every svg display:block, so text-align on the
+   <pre> can't centre it; auto inline margins do. */
 pre.mermaid svg {
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 /* keep in sync with LIGHT_VARS / DARK_VARS in src/scripts/mermaid-theme.ts */
 /* Subgraph/cluster titles read as section headers. !important because

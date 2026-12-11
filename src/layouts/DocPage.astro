@@ -10,7 +10,9 @@ const { title, description } = Astro.props;
 ---
 
 <Base title={title} description={description}>
-  <article class="prose dark:prose-invert max-w-none">
+  <article
+    class="prose dark:prose-invert prose-code:before:content-none prose-code:after:content-none max-w-none"
+  >
     <h1 class="mb-2 text-3xl font-bold">{title}</h1>
     <p class="mb-6 text-slate-600 dark:text-slate-400">{description}</p>
     <slot />

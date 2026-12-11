@@ -74,11 +74,12 @@ erDiagram
 gantt
   title Documentation release
   dateFormat YYYY-MM-DD
+  axisFormat %b %d
   section Writing
     Draft pages   :a1, 2026-01-05, 5d
     Add diagrams  :a2, after a1, 3d
   section Release
-    Lint and build :a3, after a2, 1d
+    Lint and build :a3, after a2, 2d
     Publish        :after a3, 1d
 ```
 
