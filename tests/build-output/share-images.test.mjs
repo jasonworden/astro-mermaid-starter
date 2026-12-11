@@ -2,22 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { siteConfig } from '../../src/site.config.ts';
-import { builtPages, dist, readBuilt } from './helpers.mjs';
+import { builtPages, dist, readBuilt, readMetaTags } from './helpers.mjs';
 
 const SITE_ORIGIN = new URL(siteConfig.url).origin;
 const PNG_SIGNATURE = '89504e470d0a1a0a';
-
-/** Every `<meta>` tag's `content`, keyed by its `property` or `name`, whatever the attribute order. */
-function readMetaTags(html) {
-  const tags = {};
-  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gs)) {
-    // Match up to the quote the attribute opened with, so a value can hold the other quote.
-    const key = tag.match(/\b(?:property|name)=(["'])(.+?)\1/)?.[2];
-    const value = tag.match(/\bcontent=(["'])(.*?)\1/)?.[2];
-    if (key && value !== undefined) tags[key] ??= value;
-  }
-  return tags;
-}
 
 const pages = builtPages().map((name) => {
   const html = readBuilt(name);

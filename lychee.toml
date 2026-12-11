@@ -10,4 +10,8 @@ exclude = [
   '^https?://127\.0\.0\.1',
   # npm answers CI runners with 403 (bot protection), not because the page is gone.
   '^https://www\.npmjs\.com/',
+  # The site's own address (`url` in src/site.config.ts; change both together). Canonical links,
+  # the sitemap and robots.txt point there, so checking it would test the deployed site, where a page
+  # this build adds does not exist yet. tests/build-output/seo.test.mjs checks they match dist/.
+  '^https://astro\.mermaidlint\.com/',
 ]

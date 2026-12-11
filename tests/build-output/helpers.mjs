@@ -28,3 +28,36 @@ export function diagramAttributes(html) {
     ([, value]) => value,
   );
 }
+
+/** Every `<meta>` tag's `content`, keyed by its `property` or `name`, whatever the attribute order. */
+export function readMetaTags(html) {
+  const tags = {};
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gs)) {
+    // Match up to the quote the attribute opened with, so a value can hold the other quote.
+    const key = tag.match(/\b(?:property|name)=(["'])(.+?)\1/)?.[2];
+    const value = tag.match(/\bcontent=(["'])(.*?)\1/)?.[2];
+    if (key && value !== undefined) tags[key] ??= value;
+  }
+  return tags;
+}
+
+/** The page's `<title>` and its `<link rel="canonical">` address, or undefined where it has none. */
+export function readHead(html) {
+  return {
+    title: html.match(/<title>([^<]*)<\/title>/)?.[1],
+    canonical: html
+      .match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/)?.[0]
+      .match(/\bhref=(["'])(.*?)\1/)?.[2],
+  };
+}
+
+/** Undoes the HTML escaping Astro applies to text and attribute values. */
+export function decodeEntities(text) {
+  return text
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&#x27;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+}
