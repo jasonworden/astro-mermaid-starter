@@ -53,6 +53,30 @@ link a broken preview. The card's layout and colors are in `src/lib/og-image.ts`
 Nunito font from `@fontsource/nunito`, since the card is drawn at build time with no system fonts.
 Chat apps cache previews, so a changed card can take a while to show for a link already shared.
 
+## Search engines
+
+`src/layouts/Base.astro` gives every page the basics search engines look for:
+
+- A `<title>` of the page's title, a middle dot and the site's `title` ("Getting started · Astro
+  Mermaid Starter"). The home page passes the site's title, so it keeps that alone. `og:title` stays
+  the bare page title. `pageTitle()` in `src/lib/page-title.ts` holds the separator.
+- An absolute canonical link and a matching `og:url`, built from the page's path and Astro's `site`.
+- A meta description. Keep each between 70 and 160 characters, so search results show it whole;
+  the build-output tests fail outside that range.
+- `<meta name="robots" content="noindex, follow">` on the 404 page, which passes `noindex` to
+  `Base`. Pass it on any page you want kept out of search results; it also drops the canonical link.
+
+`@astrojs/sitemap` writes `sitemap-index.xml` and `sitemap-0.xml` with every page but the 404 page,
+and `src/pages/robots.txt.ts` serves a `robots.txt` that allows every crawler and names the sitemap.
+A page you mark `noindex` is still in the sitemap until you add a `filter` to `sitemap()` in
+`astro.config.ts`.
+
+All of these are absolute URLs on the `url` in `src/site.config.ts`, so set it to your real domain
+before you deploy: with the template's address, search engines would treat your pages as copies of
+the demo site's. Change the matching `exclude` entry in `lychee.toml` too, so the link check
+doesn't test your deployed site for pages that aren't live yet. Crawlers read `robots.txt` only at the root of a domain, so a site served under a
+`base` subpath needs the domain's own `robots.txt` to name its sitemap.
+
 ## Logo and favicon
 
 The header shows `src/components/SiteLogo.astro`, a wordmark that spells "Astro Mermaid Starter"

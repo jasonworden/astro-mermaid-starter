@@ -41,7 +41,8 @@ After creating your repository, replace the template's details with your own:
 - `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` and `CODE_OF_CONDUCT.md`: the reporting and
   contact links.
 - `CHANGELOG.md`: clear the template's history.
-- `src/site.config.ts`: the site title and description.
+- `src/site.config.ts`: the site title, description and address (`url`), which canonical links,
+  the sitemap and share images use. Change the same address in `lychee.toml`'s `exclude`.
 - `README.md`: the title and the CI badge URL.
 
 ## What's included

@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- SEO basics: each page's `<title>` names the site after the page's own title (the home page
+  keeps the site's title alone), and pages get an absolute canonical link with a matching `og:url`.
+  `@astrojs/sitemap` builds a sitemap of every page but the 404 page, `robots.txt` points crawlers
+  at it, and the 404 page is `noindex, follow` through a new `noindex` prop on `Base`. The
+  build-output tests check all of it and keep descriptions between 70 and 160 characters; the home
+  page's is shorter to fit. `docs/customizing.md` covers it in a "Search engines" section.
 - Share images: a link to any page now previews with a card showing the site's wordmark and the
   page's title and description, built as a PNG for each doc plus a site-wide one, with the Open Graph and Twitter
   tags that point to it. Set `url` in `src/site.config.ts` to your site's address, which Astro's
