@@ -1,8 +1,8 @@
 # Demo site
 
-This repository's own demo is live at <https://astro.mermaidlint.com>. It is for maintainers. To
-deploy a site made from the template, see [Deploying](../README.md#deploying) in the README
-instead.
+This repository's own demo is live at <https://astro.mermaidlint.com>. This page is for the
+template's maintainers: in a site made from the template, delete it, and see
+[deploying.md](deploying.md) to set up your own deploy.
 
 ## How it deploys
 
@@ -11,8 +11,10 @@ Cloudflare's Git integration. On every push to `main`, Cloudflare clones the rep
 `pnpm build` and publishes `dist/`. Nothing in the repository configures it, and no Cloudflare token
 is stored in GitHub, so sites made from the template inherit nothing.
 
-`main` only takes pull requests that pass the `ci` check, so the demo only builds commits that
-passed it.
+Production follows `main`, which requires the `ci` check before a pull request can merge. Preview
+deployments are different: by default, Cloudflare also builds every other branch and pull request
+and publishes it at a public `*.astro-mermaid-starter.pages.dev` address, whether or not `ci`
+passed.
 
 It uses Cloudflare Pages rather than the Workers setup that [deploying.md](deploying.md) recommends
 because Workers needs a committed `wrangler.jsonc`, which every site made from the template would
@@ -35,8 +37,8 @@ inherit. Pages builds from Git with no file in the repository. See
 3. After the first build, open the project's **Custom domains** and add `astro.mermaidlint.com`.
    The `mermaidlint.com` zone is on the same Cloudflare account, so Cloudflare adds the DNS record.
 
-Preview deployments for other branches and pull requests are optional: turn them off in the
-project's **Settings > Builds** if they are not wanted.
+To stop publishing untested previews, turn off preview deployments in the project's
+**Settings > Builds**.
 
 When `packageManager` or `.node-version` changes, update `PNPM_VERSION` or `NODE_VERSION` in the
 project's **Settings > Variables and secrets** to match.

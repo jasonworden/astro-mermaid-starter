@@ -57,13 +57,12 @@ Astro site needs no adapter.
      "compatibility_date": "2026-12-10",
      "assets": {
        "directory": "./dist",
-       "not_found_handling": "404-page",
      },
    }
    ```
 
-   `not_found_handling` serves `dist/404.html` for unknown paths when your site has a
-   `src/pages/404.astro`; leave it out otherwise.
+   If you add a `src/pages/404.astro`, also set `"not_found_handling": "404-page"` inside
+   `assets`, so unknown paths get your 404 page.
 
 3. Try it locally, then deploy from your machine:
 
@@ -78,7 +77,8 @@ Astro site needs no adapter.
 To deploy on every push instead, connect the repository with Workers Builds: in the Cloudflare
 dashboard go to **Compute > Workers & Pages**, select **Create application**, then
 **Import a repository**. Set the **Build command** to `pnpm build` and the **Deploy command** to
-`pnpm exec wrangler deploy`. The output directory comes from `assets.directory` in
+`pnpm exec wrangler deploy`. Give the Worker the same name as `name` in `wrangler.jsonc`, or
+change `name` to match it. The output directory comes from `assets.directory` in
 `wrangler.jsonc`. Workers Builds deploys every push to `main` without waiting for `ci`, so require
 the `ci` check on `main` first (see [Choosing a setup](#choosing-a-setup)).
 
@@ -119,10 +119,11 @@ after the template's `ci` workflow passes on a push to `main`.
 
    jobs:
      deploy:
-       # Only a successful ci run from a push to this repository. A fork's pull request from a
-       # branch named main also reports head_branch main, so check the event and repository too.
+       # Only a successful ci run from a push to this repository, or a manual run on main. A
+       # fork's pull request from a branch named main also reports head_branch main, so check the
+       # event and repository too.
        if: >-
-         github.event_name == 'workflow_dispatch' ||
+         (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
          (github.event.workflow_run.conclusion == 'success' &&
          github.event.workflow_run.event == 'push' &&
          github.event.workflow_run.head_repository.full_name == github.repository)
@@ -210,7 +211,9 @@ private one on a paid GitHub plan.
          - uses: withastro/action@v6
            with:
              node-version: 26
-             package-manager: pnpm@10
+             # Match packageManager in package.json exactly: the pnpm setup step fails when
+             # the two name different versions.
+             package-manager: pnpm@10.26.1
 
      deploy:
        needs: build
@@ -223,7 +226,8 @@ private one on a paid GitHub plan.
            uses: actions/deploy-pages@v5
    ```
 
-   `withastro/action` defaults to Node 24 and the latest pnpm, so the workflow sets both.
+   `withastro/action` defaults to Node 24 and the latest pnpm, so the workflow sets both. Keep
+   `package-manager` in step with `packageManager` in `package.json` when you upgrade pnpm.
 
 3. In the repository on GitHub, open **Settings > Pages** and set **Source** to
    **GitHub Actions**.
