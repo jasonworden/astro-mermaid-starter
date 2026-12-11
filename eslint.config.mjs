@@ -6,14 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    ignores: [
-      '.astro/**',
-      '.worktrees/**',
-      '.superpowers/**',
-      'dist/**',
-      'docs/superpowers/**',
-      'node_modules/**',
-    ],
+    ignores: ['.astro/**', 'dist/**', 'node_modules/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
