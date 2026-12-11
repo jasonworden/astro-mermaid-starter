@@ -14,6 +14,11 @@ is stored in GitHub, so sites made from the template inherit nothing.
 `main` only takes pull requests that pass the `ci` check, so the demo only builds commits that
 passed it.
 
+It uses Cloudflare Pages rather than the Workers setup that [deploying.md](deploying.md) recommends
+because Workers needs a committed `wrangler.jsonc`, which every site made from the template would
+inherit. Pages builds from Git with no file in the repository. See
+[Choosing a setup](deploying.md#choosing-a-setup).
+
 ## One-time setup
 
 1. In the Cloudflare dashboard go to **Workers & Pages**, select **Create application**, then
