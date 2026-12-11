@@ -30,7 +30,7 @@ live in the `links` array in `src/components/SiteHeader.astro`; pass each href t
 `repoUrl` in `src/site.config.ts` to your repository, or remove it to drop the link. The current
 page's link gets `aria-current="page"` (`navCurrent()` in
 `src/lib/nav.ts`). Below the `lg` breakpoint
-`src/scripts/site-menu.ts` folds the links behind a Menu button; without JavaScript they stay
+`src/scripts/site-menu.ts` folds the links behind a hamburger menu button; without JavaScript they stay
 visible as a list.
 
 Doc pages get an "On this page" nav from the headings `render()` returns. `tocHeadings()` in

@@ -73,6 +73,12 @@ pre.mermaid {
   overflow-x: auto;
   cursor: zoom-in;
 }
+/* mermaid-lightbox pins the Enlarge button to the figure's top-right corner.
+   A diagram that fills the width (most of them on a phone) would sit under it,
+   so reserve a strip above the diagram for the button. */
+.mermaid-figure {
+  padding-top: 2.5rem;
+}
 /* Tailwind's preflight makes every svg display:block, so text-align on the
    <pre> can't centre it; auto inline margins do. */
 pre.mermaid svg {

@@ -49,6 +49,15 @@ describe('site nav', () => {
     expect(count(nav, /aria-current=/g)).toBe(1);
   });
 
+  it('has an icon menu button named "Menu" for assistive tech', () => {
+    const button = readBuilt('index.html').match(
+      /<button type="button" aria-controls="site-nav"[^>]*>(.*?)<\/button>/s,
+    )?.[1];
+    expect(button).toBeDefined();
+    expect(button).toMatch(/<span class="sr-only">Menu<\/span>/);
+    expect(count(button, /<svg aria-hidden="true"/g)).toBe(2);
+  });
+
   it('has a skip link to <main>', () => {
     const html = readBuilt('index.html');
     expect(html).toContain('href="#main"');
