@@ -7,7 +7,7 @@ vi.mock('mermaid', () => ({
   },
 }));
 
-// Separate from mermaid-theme.test.ts: importing the module starts watching the
+// Separate from theme.test.ts: importing the module starts watching the
 // theme, so each test here loads its own copy and stops it afterwards.
 describe('diagram rendering', () => {
   let addListener: MockInstance<typeof document.addEventListener>;
@@ -46,14 +46,14 @@ describe('diagram rendering', () => {
   }
 
   it('does not initialize mermaid on a page without diagrams', async () => {
-    await import('./mermaid-theme');
+    await import('./theme');
     await new Promise((resolve) => setTimeout(resolve));
     expect((await loadMermaid()).initialize).not.toHaveBeenCalled();
   });
 
   it('renders diagrams and re-renders them when data-theme changes', async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
-    const { DARK_VARS, LIGHT_VARS } = await import('./mermaid-theme');
+    const { DARK_VARS, LIGHT_VARS } = await import('./theme');
     const mermaid = await loadMermaid();
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
     expect(mermaid.initialize).toHaveBeenLastCalledWith(
@@ -70,7 +70,7 @@ describe('diagram rendering', () => {
 
   it('renders once for a toggle, which fires theme-change and sets data-theme', async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
-    await import('./mermaid-theme');
+    await import('./theme');
     const mermaid = await loadMermaid();
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
 
@@ -83,7 +83,7 @@ describe('diagram rendering', () => {
 
   it('does not re-render when data-theme is set to the mode already shown', async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
-    await import('./mermaid-theme');
+    await import('./theme');
     const mermaid = await loadMermaid();
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
 
@@ -94,7 +94,7 @@ describe('diagram rendering', () => {
 
   it('leaves room below subgraph titles so they read as headers', async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
-    const { SUBGRAPH_TITLE_MARGIN } = await import('./mermaid-theme');
+    const { SUBGRAPH_TITLE_MARGIN } = await import('./theme');
     const mermaid = await loadMermaid();
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
     expect(SUBGRAPH_TITLE_MARGIN.bottom).toBeGreaterThan(0);
@@ -107,7 +107,7 @@ describe('diagram rendering', () => {
 
   it('pins the Mermaid 11 layout, look and label sizing', async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
-    await import('./mermaid-theme');
+    await import('./theme');
     const mermaid = await loadMermaid();
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
     expect(mermaid.initialize).toHaveBeenLastCalledWith(
@@ -122,7 +122,7 @@ describe('diagram rendering', () => {
 
   it("sets label weight inside Mermaid's own CSS, so labels are measured at it", async () => {
     document.body.innerHTML = '<pre class="mermaid" data-diagram="graph TD">graph TD</pre>';
-    await import('./mermaid-theme');
+    await import('./theme');
     const mermaid = await loadMermaid();
     await vi.waitFor(() => expect(mermaid.run).toHaveBeenCalledTimes(1));
     expect(mermaid.initialize).toHaveBeenLastCalledWith(

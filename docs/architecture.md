@@ -60,13 +60,14 @@ behavior, and the build-output tests check that diagram source survives.
 
 `src/layouts/Base.astro` includes `MermaidRuntime.astro` on every page. It loads two scripts:
 
-- `src/scripts/mermaid-theme.ts` renders all `pre.mermaid` elements with Mermaid, using the light or
-  dark palette from `LIGHT_VARS` and `DARK_VARS`. It watches `data-theme` on `<html>` with a
+- `src/scripts/mermaid/theme.ts` renders all `pre.mermaid` elements with Mermaid, using theme
+  variables that `theme-variables.ts` builds from the colors in `palette.ts`. It
+  watches `data-theme` on `<html>` with a
   `MutationObserver`, and when the mode changes it restores each diagram's source from
   `data-diagram` and renders again, so a theme change never needs a reload. Renders run one at
   a time, and a request that arrives mid-render is applied afterwards. The `mermaid` package is
   imported only when the page has a diagram.
-- `src/scripts/mermaid-interactions.ts` enables mermaid-lightbox on `pre.mermaid`. The Enlarge
+- `src/scripts/mermaid/interactions.ts` enables mermaid-lightbox on `pre.mermaid`. The Enlarge
   button is already in the markup, and the library's stylesheet hides it until Mermaid has drawn the
   diagram. The library is also imported only on pages with a diagram.
 
