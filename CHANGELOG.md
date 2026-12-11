@@ -19,6 +19,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Diagram colors moved to `src/scripts/mermaid-palette.ts`, about 25 named roles per mode. The
+  mapping to Mermaid's theme variables is in `mermaid-theme-variables.ts`, and `mermaid-theme.ts`
+  keeps only the runtime. Diagrams look the same; restyle them by editing the palette.
 - The home page explains what the starter gives you, with links to get started and to the
   diagram gallery. The MDX sample page explains what MDX is, when to use it instead of Markdown,
   and builds a diagram from data.

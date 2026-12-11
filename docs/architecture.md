@@ -60,8 +60,9 @@ behavior, and the build-output tests check that diagram source survives.
 
 `src/layouts/Base.astro` includes `MermaidRuntime.astro` on every page. It loads two scripts:
 
-- `src/scripts/mermaid-theme.ts` renders all `pre.mermaid` elements with Mermaid, using the light or
-  dark palette from `LIGHT_VARS` and `DARK_VARS`. It watches `data-theme` on `<html>` with a
+- `src/scripts/mermaid-theme.ts` renders all `pre.mermaid` elements with Mermaid, using theme
+  variables that `mermaid-theme-variables.ts` builds from the colors in `mermaid-palette.ts`. It
+  watches `data-theme` on `<html>` with a
   `MutationObserver`, and when the mode changes it restores each diagram's source from
   `data-diagram` and renders again, so a theme change never needs a reload. Renders run one at
   a time, and a request that arrives mid-render is applied afterwards. The `mermaid` package is

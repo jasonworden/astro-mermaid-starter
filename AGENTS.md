@@ -18,8 +18,10 @@ small, generic and free of personal content, themes, analytics and deploy config
   `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
 - `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
   (client scripts), `ThemeProvider.astro` and `ThemeToggle.astro`.
-- `src/scripts/`: client code for Mermaid rendering and theme (`mermaid-theme.ts`), the lightbox
-  (`mermaid-interactions.ts`) and the toggle (`theme-toggle.ts`).
+- `src/scripts/`: client code for Mermaid rendering (`mermaid-theme.ts`), the lightbox
+  (`mermaid-interactions.ts`) and the toggle (`theme-toggle.ts`). Diagram colors are in
+  `mermaid-palette.ts`; `mermaid-theme-variables.ts` maps them to Mermaid's theme variables and
+  holds no colors of its own.
 - `src/content/docs/`: sample Markdown and MDX pages, a content collection (`src/content.config.ts`).
 - `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/site.config.ts`: the minimal site.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/lint/`: proves the
