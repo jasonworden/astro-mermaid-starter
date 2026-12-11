@@ -17,17 +17,10 @@ export function sectionScale(bkg: string, label: string): Record<string, string>
   return vars;
 }
 
-// Diagrams render on a transparent container (see global.css), so they inherit
-// the page background. These variables keep arrows, labels, and node text
-// readable in each mode and use a pink/green accent palette rather
-// than mermaid's stock blue. Colours are hex because mermaid's theming engine
-// (khroma) cannot parse oklch().
-/**
- * Pie slices and git branches need clearly different colours. Mermaid derives
- * them from the node colours, which are deliberately close, so slices came out
- * indistinguishable and branches black in dark mode. Spread one series of eight
- * hues over pie1..pie12 (repeating) and git0..git7.
- */
+// Pie slices, git branches and xychart plots need clearly different colours.
+// Mermaid derives them from the node colours, which are deliberately close, so
+// slices came out indistinguishable and branches black in dark mode. Spread one
+// series of eight hues over pie1..pie12 (repeating) and git0..git7.
 export function seriesColours(
   series: readonly string[],
   { onSeries, surface, text }: { onSeries: string; surface: string; text: string },
@@ -55,11 +48,40 @@ export function seriesColours(
   return vars;
 }
 
+// Diagrams render on a transparent container (see global.css), so they inherit
+// the page background. These variables keep arrows, labels, and node text
+// readable in each mode and use a pink/green accent palette rather
+// than mermaid's stock blue. Colours are hex because mermaid's theming engine
+// (khroma) cannot parse oklch().
 // Mermaid's base theme reads `darkMode` when deriving every colour we don't set:
 // with it off it lightens ER rows to near-white and darkens git branches to
 // near-black, which is wrong on a dark page. Set it in both maps so the derived
 // defaults always match the mode.
-export type ThemeVariables = Record<string, string | boolean>;
+export type ThemeVariables = Record<string, string | boolean | Record<string, string>>;
+
+// Deep hues that hold white text and read on the light page.
+export const LIGHT_SERIES = [
+  '#c24c66',
+  '#2f7f78',
+  '#b0661c',
+  '#4c63b6',
+  '#8a4fb0',
+  '#2e8a4e',
+  '#b5477f',
+  '#5f6670',
+] as const;
+
+// Bright hues that hold dark text and read on the dark page.
+export const DARK_SERIES = [
+  '#5dc49b',
+  '#db8ab0',
+  '#e0b45c',
+  '#7fa8f0',
+  '#b996e6',
+  '#6cc4d4',
+  '#f08f7f',
+  '#a3aab2',
+] as const;
 
 export const LIGHT_VARS: ThemeVariables = {
   darkMode: false,
@@ -90,16 +112,28 @@ export const LIGHT_VARS: ThemeVariables = {
   taskTextLightColor: '#2b2e33',
   taskTextDarkColor: '#2b2e33',
   taskTextOutsideColor: '#2b2e33',
+  // Gantt task states and markers: Mermaid's defaults are fixed colours (grey
+  // done tasks, pure red critical tasks, navy markers), so match the palette.
+  doneTaskBkgColor: '#e4e6ea',
+  doneTaskBorderColor: '#9aa4ac',
+  activeTaskBkgColor: '#e7f1ec',
+  activeTaskBorderColor: '#2f7f78',
+  critBkgColor: '#f8dcd6',
+  critBorderColor: '#c0392b',
+  excludeBkgColor: '#eceef1',
+  todayLineColor: '#c24c66',
+  vertLineColor: '#4c63b6',
+  // Notes (sequence, state, class): a warm palette surface, not Mermaid's yellow.
+  noteBkgColor: '#fdf1dc',
+  noteBorderColor: '#b0661c',
+  noteTextColor: '#2b2e33',
   // ER attribute rows: alternate two light surfaces.
   rowOdd: '#ffffff',
   rowEven: '#f5f5f8',
   attributeBackgroundColorOdd: '#ffffff',
   attributeBackgroundColorEven: '#f5f5f8',
-  // Deep hues that hold white text and read on a white page.
-  ...seriesColours(
-    ['#c24c66', '#2f7f78', '#b0661c', '#4c63b6', '#8a4fb0', '#2e8a4e', '#b5477f', '#5f6670'],
-    { onSeries: '#ffffff', surface: '#ffffff', text: '#2b2e33' },
-  ),
+  ...seriesColours(LIGHT_SERIES, { onSeries: '#ffffff', surface: '#ffffff', text: '#2b2e33' }),
+  xyChart: { plotColorPalette: LIGHT_SERIES.join(', ') },
 };
 
 export const DARK_VARS: ThemeVariables = {
@@ -132,6 +166,22 @@ export const DARK_VARS: ThemeVariables = {
   taskTextLightColor: '#d3d6db',
   taskTextDarkColor: '#d3d6db',
   taskTextOutsideColor: '#d3d6db',
+  // Gantt task states and markers: Mermaid's defaults are fixed light colours
+  // (light grey done tasks and excluded days, pure red critical tasks) that hide
+  // the light task text, so use dark surfaces with coloured borders.
+  doneTaskBkgColor: '#3a4048',
+  doneTaskBorderColor: '#9aa4ac',
+  activeTaskBkgColor: '#2f3a39',
+  activeTaskBorderColor: '#5dc49b',
+  critBkgColor: '#4a2a2d',
+  critBorderColor: '#f08f7f',
+  excludeBkgColor: '#2b2f37',
+  todayLineColor: '#f08f7f',
+  vertLineColor: '#7fa8f0',
+  // Notes (sequence, state, class): Mermaid's light yellow glares on the dark page.
+  noteBkgColor: '#3b3424',
+  noteBorderColor: '#e0b45c',
+  noteTextColor: '#d3d6db',
   // ER attribute rows: Mermaid would lighten one row to near-white under the
   // light text, so alternate two dark surfaces instead.
   rowOdd: '#22262e',
@@ -141,11 +191,8 @@ export const DARK_VARS: ThemeVariables = {
   // Uniform dark section surface + light label so timeline/journey sections
   // match the other diagram nodes and never go light-on-light.
   ...sectionScale('#2b2f37', '#d3d6db'),
-  // Bright hues that hold dark text and read on the dark page.
-  ...seriesColours(
-    ['#5dc49b', '#db8ab0', '#e0b45c', '#7fa8f0', '#b996e6', '#6cc4d4', '#f08f7f', '#a3aab2'],
-    { onSeries: '#1b1e24', surface: '#1b1e24', text: '#d3d6db' },
-  ),
+  ...seriesColours(DARK_SERIES, { onSeries: '#1b1e24', surface: '#1b1e24', text: '#d3d6db' }),
+  xyChart: { plotColorPalette: DARK_SERIES.join(', ') },
 };
 
 // Space in pixels above and below subgraph titles ("Authoring"). Mermaid's

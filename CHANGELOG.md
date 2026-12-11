@@ -35,6 +35,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Gantt task states (done, active, critical, excluded days, markers), notes in sequence, state and
+  class diagrams, and xychart plots now use the theme palette in both modes. Mermaid's fixed light
+  defaults made done tasks and notes unreadable in dark mode.
 - The Enlarge button no longer covers part of a diagram that fills the page width, as most do on
   a phone: figures reserve a strip above the diagram for it.
 - Dark-mode diagrams now tell Mermaid they are dark (`darkMode: true`), so colours the theme
