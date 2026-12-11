@@ -80,10 +80,11 @@ flowchart LR
 fails the lint step, with its line and column, instead of showing a broken figure to readers.
 `pnpm format` lays out diagram source consistently. Before you push, run every check CI runs.
 The spelling, link and workflow checks use tools that are not on npm, so install them once with
-[Homebrew](https://brew.sh/) first:
+[Homebrew](https://brew.sh/), and install the browser the smoke tests run in:
 
 ```bash
 brew bundle
+pnpm exec playwright install chromium
 pnpm verify
 ```
 

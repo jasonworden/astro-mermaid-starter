@@ -7,7 +7,7 @@ Thanks for helping improve astro-mermaid-starter. This project follows the
 
 The template shows one recommended Astro setup for Mermaid-heavy content sites, and it is meant to
 stay small. These are out of scope: personal content, a site theme, search, RSS, OG images,
-analytics, deploy workflows, Playwright, and an npm package or Astro integration. Bug fixes,
+analytics, deploy workflows, cross-browser or visual-regression testing, and an npm package or Astro integration. Bug fixes,
 accuracy and clarity improvements to docs, and keeping the setup current with Astro, Mermaid and
 mermaid-lint are welcome. For anything larger, open an issue first.
 
@@ -25,9 +25,12 @@ The spelling, link and workflow checks use [typos](https://github.com/crate-ci/t
 [lychee](https://lychee.cli.rs), [actionlint](https://github.com/rhysd/actionlint) and
 [zizmor](https://docs.zizmor.sh), which are not on npm; `brew bundle` installs them.
 
+The browser smoke tests run in Chromium through Playwright. Install it once:
+
 ```bash
 pnpm install
 brew bundle
+pnpm exec playwright install chromium
 pnpm dev
 ```
 
@@ -41,7 +44,8 @@ links and `astro check` run in `pnpm verify` and CI.
 2. Make the change, with tests for new or changed behavior. See [AGENTS.md](AGENTS.md) for the
    layout and conventions.
 3. Run `pnpm format` if the format check fails, then `pnpm verify`. It runs format check, lint,
-   `astro check`, unit tests, a build and the build-output tests, which are the same checks CI runs.
+   `astro check`, unit tests, a build, the build-output tests and the browser smoke tests, which are
+   the same checks CI runs.
 4. Add a line under Unreleased in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
 5. Open a pull request and fill in the template. Pull requests are squash-merged and need the `ci`
    check to pass.

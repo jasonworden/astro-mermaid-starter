@@ -1,0 +1,30 @@
+import { readdirSync } from 'node:fs';
+import { expect, type Page } from '@playwright/test';
+
+/** Every docs page, from the content collection, plus the home page (which has a diagram). */
+export const DIAGRAM_PAGES = [
+  '/',
+  ...readdirSync(new URL('../../src/content/docs/', import.meta.url))
+    .filter((file) => /\.mdx?$/.test(file))
+    .map((file) => `/docs/${file.replace(/\.mdx?$/, '')}/`),
+];
+
+/** Collects console errors and uncaught exceptions, so a test can assert there were none. */
+export function collectErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+/** Waits until every `pre.mermaid` on the page holds a rendered `<svg>`. */
+export async function expectDiagramsRendered(page: Page): Promise<void> {
+  const diagrams = page.locator('pre.mermaid');
+  const count = await diagrams.count();
+  expect(count, 'page has diagrams').toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await expect(diagrams.nth(i).locator(':scope > svg')).toBeVisible();
+  }
+}

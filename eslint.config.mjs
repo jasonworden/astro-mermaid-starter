@@ -7,7 +7,14 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: ['.astro/**', 'dist/**', 'node_modules/**', 'tests/lint/fixtures/**'],
+    ignores: [
+      '.astro/**',
+      'dist/**',
+      'node_modules/**',
+      'tests/lint/fixtures/**',
+      'test-results/**',
+      'playwright-report/**',
+    ],
   },
   js.configs.recommended,
   // Type-aware rules (floating promises, unsafe `any`, ...) read types through the project service.

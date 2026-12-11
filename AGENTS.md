@@ -24,7 +24,8 @@ small, generic and free of personal content, themes, analytics and deploy config
   toggle (`theme-toggle.ts`) and the site menu.
 - `src/content/docs/`: sample Markdown and MDX pages, a content collection (`src/content.config.ts`).
 - `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/site.config.ts`: the minimal site.
-- `tests/build-output/`: Vitest checks against the built `dist/`. `tests/lint/`: proves the
+- `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
+  tests in Chromium against `astro preview`, for what only runs in a browser. `tests/lint/`: proves the
   Mermaid lint gate fails on a broken diagram.
 - `docs/`: `architecture.md` and `customizing.md`.
 
@@ -32,7 +33,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 
 Node 22.23.4+, 24.16+ or 26.3+ (26 is the default, in `.node-version`) and pnpm 10 are required;
 CI's `compat` job checks 22 and 24. typos, lychee, actionlint and zizmor are not on npm:
-`brew bundle` installs them from the `Brewfile`.
+`brew bundle` installs them from the `Brewfile`. Run
+`pnpm exec playwright install chromium` once for the browser tests.
 
 | Command                  | Purpose                                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -44,6 +46,7 @@ CI's `compat` job checks 22 and 24. typos, lychee, actionlint and zizmor are not
 | `pnpm check`             | `astro check`.                                                                                 |
 | `pnpm test`              | Unit tests.                                                                                    |
 | `pnpm test:build-output` | Tests against `dist/`; run `pnpm build` first.                                                 |
+| `pnpm test:e2e`          | Browser smoke tests (Playwright, Chromium) against `astro preview`; run `pnpm build` first.    |
 | `pnpm verify`            | Everything CI runs. Run it before opening a PR.                                                |
 
 For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test.ts`.
@@ -69,7 +72,11 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
 - Prettier settings are in `prettier.config.mjs` (single quotes, 100 columns, double quotes in
   Markdown). Do not reformat unrelated files.
 - Write tests for behavior changes. Plugin and script tests sit next to the code; rendered-HTML
-  checks go in `tests/build-output/`.
+  checks go in `tests/build-output/`, and checks that need scripts to run (rendering, the toggle,
+  Enlarge, the menu) in `tests/e2e/`. Keep the browser suite a small smoke test in Chromium: the
+  lightbox's own cross-browser tests live in mermaid-lightbox.
+- The Playwright container tag in `ci.yml` must match the `@playwright/test` version in
+  `pnpm-lock.yaml`; bump it by hand when Dependabot bumps the package.
 - Workflow actions are pinned to commit SHAs with a version comment; Dependabot bumps both. The
   versions of typos, actionlint, zizmor and lychee in `ci.yml` are bumped by hand. Shared setup
   (pnpm, Node from `.node-version`, install) lives in `.github/actions/setup`.
