@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import MermaidRuntime from '@/components/MermaidRuntime.astro';
 import ThemeProvider from '@/components/ThemeProvider.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
+import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
 interface Props {
@@ -25,7 +26,7 @@ const { title, description = siteConfig.description } = Astro.props;
     class="mx-auto flex min-h-screen max-w-3xl flex-col bg-white px-4 text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-200"
   >
     <header class="flex items-center justify-between py-4">
-      <a href="/" class="text-lg font-semibold">{siteConfig.title}</a>
+      <a href={withBase('')} class="text-lg font-semibold">{siteConfig.title}</a>
       <ThemeToggle />
     </header>
     <main class="flex-1 py-6">

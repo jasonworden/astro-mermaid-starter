@@ -30,6 +30,17 @@ pnpm dev
 
 It needs Node 26 or newer and pnpm 10 (see `engines` and `packageManager` in `package.json`).
 
+After creating your repository, replace the template's details with your own:
+
+- `.github/CODEOWNERS`: your user or team.
+- `package.json`: `name`, `version`, `description` and `repository`.
+- `LICENSE`: the copyright holder.
+- `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` and `CODE_OF_CONDUCT.md`: the reporting and
+  contact links.
+- `CHANGELOG.md`: clear the template's history.
+- `src/site.config.ts`: the site title and description.
+- `README.md`: the title and the CI badge URL.
+
 ## What's included
 
 - **Rendering:** a Sätteri Markdown plugin and a `MermaidDiagram` component (for `.astro` and MDX
@@ -104,8 +115,9 @@ for [Cloudflare Pages](https://docs.astro.build/en/guides/deploy/cloudflare/),
 
 This template has no deploy workflow and sets no `site` or `base`. If you serve the site from a
 subpath, such as a GitHub Pages project site, set Astro's
-[`base`](https://docs.astro.build/en/reference/configuration-reference/#base) option. The template's
-links and assets are not tested under a base path.
+[`base`](https://docs.astro.build/en/reference/configuration-reference/#base) option. Internal
+links honor it: pages build them with `withBase()` from `src/lib/url.ts`, and Markdown content uses
+relative links. The tests only build with the default base, so base-path builds are not covered.
 
 ## Documentation
 

@@ -33,5 +33,5 @@ fails the lint step instead of showing a broken figure to readers.
 
 ## Next steps
 
-- Browse the [diagram gallery](/docs/diagram-gallery/) for one example of each supported type.
-- See [MDX components](/docs/mdx-components/) to render a diagram from a component.
+- Browse the [diagram gallery](../diagram-gallery/) for one example of each supported type.
+- See [MDX components](../mdx-components/) to render a diagram from a component.

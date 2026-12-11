@@ -15,6 +15,7 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `src/plugins/`: Sätteri plugins. `mermaid.ts` turns fences into figures, `external-links.ts`
   opens outside links in a new tab. Registered in `astro.config.ts`.
 - `src/lib/mermaid-meta.ts`: diagram type to caption label and docs URL; Enlarge button attributes.
+  `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
 - `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
   (client scripts), `ThemeProvider.astro` and `ThemeToggle.astro`.
 - `src/scripts/`: client code for Mermaid rendering and theme (`mermaid-theme.ts`), the lightbox
@@ -23,7 +24,7 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/site.config.ts`: the minimal site.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/lint/`: proves the
   Mermaid lint gate fails on a broken diagram.
-- `docs/`: `architecture.md` and `customizing.md`. Leave `docs/superpowers/` alone.
+- `docs/`: `architecture.md` and `customizing.md`.
 
 ## Commands
 

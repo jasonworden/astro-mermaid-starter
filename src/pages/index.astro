@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import MermaidDiagram from '@/components/MermaidDiagram.astro';
 import Base from '@/layouts/Base.astro';
+import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
 const docs = (await getCollection('docs')).sort((a, b) => a.id.localeCompare(b.id));
@@ -16,7 +17,7 @@ const docs = (await getCollection('docs')).sort((a, b) => a.id.localeCompare(b.i
     {
       docs.map((doc) => (
         <li>
-          <a class="underline" href={`/docs/${doc.id}/`}>
+          <a class="underline" href={withBase(`docs/${doc.id}/`)}>
             {doc.data.title}
           </a>
           : {doc.data.description}

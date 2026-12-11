@@ -3,7 +3,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { builtPages, count, dist, readBuilt } from './helpers.mjs';
 
-const runtimeEntryPattern = /src="\/(_astro\/MermaidRuntime[^"]+\.js)"/;
+// Any `base` prefix is skipped: dist/ holds `_astro/` at its root either way.
+const runtimeEntryPattern = /src="[^"]*?\/(_astro\/MermaidRuntime[^"]+\.js)"/;
 
 // Follows static imports only (`import "./x.js"`, `from"./x.js"`): those download as soon
 // as the page loads, whereas a dynamic `import(...)` waits until the code asks for it.
@@ -64,7 +65,9 @@ describe('built MermaidDiagram component', () => {
   const html = readBuilt('index.html');
 
   it('wraps the diagram and its Enlarge button in a figure', () => {
-    expect(html).toMatch(/<div class="mermaid-figure">\s*<pre class="mermaid" data-diagram="/);
+    expect(html).toMatch(
+      /<div class="mermaid-figure not-prose">\s*<pre class="mermaid" data-diagram="/,
+    );
   });
 
   it("names the Enlarge button after the diagram's type", () => {
