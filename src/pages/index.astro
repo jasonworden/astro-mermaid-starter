@@ -1,40 +1,23 @@
 ---
 import DocList from '@/components/DocList.astro';
-import MermaidDiagram from '@/components/MermaidDiagram.astro';
+import HomeDemo from '@/components/home-demo/HomeDemo.astro';
 import DocPage from '@/layouts/DocPage.astro';
 import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
 // Each benefit card is marked with a Mermaid node shape, like the ones in the
-// logo, in one of the --logo-* colours from global.css: diamond, rectangle,
-// circle, stadium, parallelogram and hexagon.
+// logo, in one of the --logo-* colours from global.css: diamond, rectangle
+// and circle.
 const nodes = [
   { shape: 'w-5 rotate-45 rounded-sm', color: 'pink' },
   { shape: 'w-6 rounded-md', color: 'green' },
   { shape: 'w-5 rounded-full', color: 'amber' },
-  { shape: 'w-9 rounded-full', color: 'amber' },
-  { shape: 'w-7 -skew-x-12 rounded-sm', color: 'pink' },
-  {
-    shape: 'w-6 [clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)]',
-    color: 'green',
-  },
 ];
+// The demo above the cards shows the rest: linting, zooming and the themes.
 const benefits = [
   {
     title: 'Diagrams as text',
     body: 'Write a diagram in a Markdown fence, right next to the prose it explains. It diffs, reviews and versions like the rest of your docs, with no image exports to keep in sync.',
-  },
-  {
-    title: 'Broken diagrams never ship',
-    body: 'Every fence is checked before it ships, so a syntax error fails the lint step and CI with its line and column instead of reaching readers as an error box.',
-  },
-  {
-    title: 'Readable in light and dark',
-    body: 'A tuned palette for both themes, which follows the theme toggle without a reload and fixes the dark-mode gaps in Mermaid’s defaults.',
-  },
-  {
-    title: 'Zoom into the detail',
-    body: 'Every diagram has an Enlarge button that opens a zoomable view, so large diagrams stay usable on a phone.',
   },
   {
     title: 'Consistent without effort',
@@ -69,14 +52,11 @@ const benefits = [
     >
   </div>
 
-  <h2 id="how-it-works" class="not-prose mt-12 text-xl font-semibold">How it works</h2>
-  <MermaidDiagram
-    code={`flowchart LR
-  Markdown --> Lint --> Build --> Site`}
-  />
+  <h2 id="try-it" class="not-prose mt-12 text-xl font-semibold">Try it</h2>
+  <HomeDemo />
 
   <h2 id="why-use-it" class="not-prose mt-12 text-xl font-semibold">Why use it</h2>
-  <ul class="not-prose mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="not-prose mt-5 grid gap-4 md:grid-cols-3">
     {
       benefits.map(({ title, body }, i) => {
         const { shape, color } = nodes[i % nodes.length]!;

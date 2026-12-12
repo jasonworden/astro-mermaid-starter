@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A "Try it" demo on the home page, in place of the one-line "How it works" diagram: a detailed
+  flowchart, sequence diagram or state diagram, under three labelled buttons that enlarge it, show
+  its source and switch the theme. Below it, a Markdown file with one bad line sits beside the lint
+  finding for it. It lives in `src/components/home-demo/` so it is easy to delete;
+  `docs/customizing.md` lists the steps. The benefit cards drop the three the demo now shows.
 - SEO basics: each page's `<title>` names the site after the page's own title (the home page
   keeps the site's title alone), and pages get an absolute canonical link with a matching `og:url`.
   `@astrojs/sitemap` builds a sitemap of every page but the 404 page, `robots.txt` points crawlers
