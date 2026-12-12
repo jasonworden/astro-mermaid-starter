@@ -98,9 +98,12 @@ Use this instead of Workers Builds when your repository is private on GitHub Fre
 after the template's `ci` workflow passes on a push to `main`.
 
 1. Follow steps 1 and 2 above to add Wrangler and `wrangler.jsonc`.
-2. In the Cloudflare dashboard, create an API token from the **Edit Cloudflare Workers** template,
-   limited to your account. In the repository's **Settings > Secrets and variables > Actions**, add
-   it as `CLOUDFLARE_API_TOKEN`, and your account ID as `CLOUDFLARE_ACCOUNT_ID`.
+2. In the Cloudflare dashboard, create a custom API token with only **Workers Scripts (Legacy):
+   Edit**, limited to your account. If `wrangler.jsonc` sets up a custom domain, also add
+   **Workers Routes: Edit** for that zone. The **Edit Cloudflare Workers** template grants much
+   more than a deploy needs, and the token sits in GitHub, so keep it narrow in case it ever
+   leaks. In the repository's **Settings > Secrets and variables > Actions**, add it as
+   `CLOUDFLARE_API_TOKEN`, and your account ID as `CLOUDFLARE_ACCOUNT_ID`.
 3. Add `.github/workflows/deploy.yml`:
 
    ```yaml
