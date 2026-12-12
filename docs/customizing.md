@@ -38,6 +38,15 @@ page background in `src/layouts/Base.astro`.
 `src/site.config.ts` holds the site title, description and address (`url`), and
 `src/layouts/Base.astro` is the page shell to replace with your own layout.
 
+## Home page demo
+
+The home page's "Try it" section is a demo of this template, not something your site needs. It
+lives in `src/components/home-demo/`: `HomeDemo.astro` (markup, styles and script), `examples.ts`
+(the three diagrams to try, and a file with one broken line and the lint finding for it) and a test
+that runs the linter over them. To remove it, delete that folder and
+`tests/e2e/home-demo.spec.ts`, then take the `HomeDemo` import and the "Try it" section out of
+`src/pages/index.astro`.
+
 ## Share images
 
 When a page's link is pasted into a chat app or a social site, the preview shows a share image (an

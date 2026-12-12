@@ -1,0 +1,267 @@
+---
+// The home page demo, in two parts. First a figure to try: an ordinary
+// MermaidDiagram, so its Enlarge and source buttons and its light and dark
+// colours are the real ones, with three labelled buttons above it that only
+// press those. Then a Markdown file with one bad line beside what the lint
+// step prints for it (examples.ts), which needs no script.
+//
+// This folder is the whole demo. To remove it, delete the folder,
+// tests/e2e/home-demo.spec.ts and the HomeDemo lines in src/pages/index.astro.
+import MermaidDiagram from '@/components/MermaidDiagram.astro';
+import { LINT_EXAMPLE, SHOWCASES } from './examples';
+
+const pane =
+  'flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700';
+const paneHeader =
+  'flex min-h-10 items-center gap-2 border-b border-slate-200 px-4 py-2 text-xs font-semibold tracking-wider text-slate-600 uppercase dark:border-slate-700 dark:text-slate-300';
+const chip =
+  'cursor-pointer rounded-full border border-slate-300 px-3 py-1 text-sm font-medium hover:border-blue-600 hover:text-blue-600 dark:border-slate-600 dark:hover:border-blue-400 dark:hover:text-blue-400';
+
+// The three things to try, each with the icon of the control it presses.
+const actions = [
+  {
+    press: 'enlarge',
+    label: 'Enlarge',
+    hint: 'Opens the diagram in a dialog that fills the screen.',
+    icon: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',
+  },
+  {
+    press: 'source',
+    label: 'View source',
+    hint: 'Shows the Mermaid text under the diagram.',
+    icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5',
+  },
+  {
+    press: 'theme',
+    label: 'Switch theme',
+    hint: 'Redraws every diagram in the other palette.',
+    icon: 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z',
+  },
+];
+---
+
+<div class="home-demo not-prose mt-5">
+  <div class="mb-3 flex flex-wrap gap-2" role="group" aria-label="Example diagram">
+    {
+      SHOWCASES.map(({ id, label }, i) => (
+        <button type="button" class:list={[chip, 'tab']} data-tab={id} aria-pressed={i === 0}>
+          {label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class={pane}>
+    <ul class="actions border-b border-slate-200 dark:border-slate-700">
+      {
+        actions.map(({ press, label, hint, icon }) => (
+          <li>
+            <button type="button" class="action" data-press={press}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icon} />
+              </svg>
+              <span>
+                <span class="block font-semibold">{label}</span>
+                <span class="hint block text-sm text-slate-600 dark:text-slate-300">{hint}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="showcases px-4 pt-2 pb-4">
+      {
+        SHOWCASES.map(({ id, diagram }, i) => (
+          <div class="showcase" data-panel={id} inert={i !== 0}>
+            <MermaidDiagram code={diagram} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <h3 class="mt-10 font-sans text-lg font-semibold">And a broken diagram never ships</h3>
+  <p class="mt-2 max-w-3xl text-base text-slate-600 dark:text-slate-300">
+    One bad line fails the lint step, on your machine and in CI, with the line and column to fix.
+  </p>
+  <div class="mt-4 grid gap-4 lg:grid-cols-2">
+    <section class={pane} aria-label={`${LINT_EXAMPLE.file}, a file with a broken diagram`}>
+      <header class={paneHeader}>
+        <span>You write</span>
+        <span class="ml-auto font-mono font-normal tracking-normal normal-case">
+          {LINT_EXAMPLE.file}
+        </span>
+      </header>
+      <div class="code grow bg-slate-50 dark:bg-slate-900/40">
+        {
+          LINT_EXAMPLE.lines.map((line, n) => (
+            <div class:list={['line', { bad: n + 1 === LINT_EXAMPLE.line }]}>
+              <span class="no">{n + 1}</span>
+              <span class="text">{line}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section class={pane} aria-label="What the lint step prints">
+      <header class={paneHeader}>The lint step says</header>
+      <div class="term grow bg-slate-900 text-slate-200">
+        <div class="text-white"><span class="text-emerald-400">$</span> pnpm lint</div>
+        <div>
+          <b class="text-white">{LINT_EXAMPLE.file}:{LINT_EXAMPLE.line}:{LINT_EXAMPLE.column}</b>
+          <span class="font-bold text-rose-400">error</span> mermaid-syntax
+        </div>
+        <div class="pl-4 text-amber-300">{LINT_EXAMPLE.message}</div>
+        <div>Summary: <span class="font-bold text-rose-400">1 issue</span> in 1 file</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('.home-demo')) {
+    const tabs = demo.querySelectorAll<HTMLElement>('[data-tab]');
+    const panels = demo.querySelectorAll<HTMLElement>('[data-panel]');
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        for (const other of tabs) other.setAttribute('aria-pressed', String(other === tab));
+        for (const panel of panels) panel.inert = panel.dataset.panel !== tab.dataset.tab;
+      });
+    }
+
+    // The buttons above the figure press the page's real controls, for the
+    // diagram in view.
+    const targets: Record<string, () => Element | null | undefined> = {
+      enlarge: () => demo.querySelector('[data-panel]:not([inert]) button.mermaid-enlarge'),
+      source: () => demo.querySelector('[data-panel]:not([inert]) button.mermaid-source-toggle'),
+      theme: () => document.querySelector('theme-toggle button'),
+    };
+    for (const button of demo.querySelectorAll<HTMLElement>('[data-press]')) {
+      button.addEventListener('click', () => {
+        const target = targets[button.dataset.press ?? '']?.();
+        if (target instanceof HTMLElement) target.click();
+      });
+    }
+  }
+</script>
+
+<style>
+  /* The diagrams out of view are only hidden, in a box of no height. Mermaid
+     measures a diagram where it stands, so one under `display: none` would be
+     drawn with no sizes. */
+  .showcases {
+    position: relative;
+  }
+  .showcase[inert] {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .tab[aria-pressed='true'] {
+    border-color: currentcolor;
+    background: color-mix(in srgb, currentcolor 10%, transparent);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .action {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem 1rem;
+    text-align: start;
+    cursor: pointer;
+  }
+  /* On a narrow screen the three sit in one row, icon over label, without
+     their descriptions. */
+  @media (width < 48rem) {
+    .action {
+      flex-direction: column;
+      gap: 0.375rem;
+      padding-inline: 0.25rem;
+      font-size: 0.875rem;
+      text-align: center;
+    }
+    .action .hint {
+      display: none;
+    }
+  }
+  .action:hover {
+    background: color-mix(in srgb, currentcolor 6%, transparent);
+  }
+  .action svg {
+    flex: none;
+    width: 2.25rem;
+    padding: 0.5rem;
+    border-radius: 999px;
+    background: var(--logo-green);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .actions li:nth-child(2) svg {
+    background: var(--logo-pink);
+  }
+  .actions li:nth-child(3) svg {
+    background: var(--logo-amber);
+  }
+  :global(html[data-theme='dark']) .action svg {
+    stroke: #0f172a;
+  }
+
+  .code,
+  .term {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .code {
+    padding-block: 0.75rem;
+  }
+  /* A long line wraps under its own text, beside the line number. */
+  .line {
+    display: flex;
+    padding-inline-end: 1rem;
+    border-inline-start: 3px solid transparent;
+  }
+  .no {
+    flex: none;
+    width: 2.5rem;
+    padding-inline-end: 0.9rem;
+    text-align: end;
+    opacity: 0.5;
+    user-select: none;
+  }
+  .text {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .line.bad {
+    border-inline-start-color: var(--logo-pink);
+    background: color-mix(in srgb, var(--logo-pink) 14%, transparent);
+  }
+  .line.bad .text {
+    text-decoration: underline wavy var(--logo-pink);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.25em;
+  }
+  .term {
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep a tall diagram to a screenful; Enlarge shows it at full size. */
+  .home-demo :global(pre.mermaid svg) {
+    max-height: 26rem;
+  }
+</style>
