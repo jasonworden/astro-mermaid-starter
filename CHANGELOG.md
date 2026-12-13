@@ -70,7 +70,7 @@ All notable changes to this project are documented here. The format follows
   two icons' different sizes no longer look like a mistake.
 - `docs/deploying.md` now has the GitHub Actions route use a custom Cloudflare API token with
   only Workers Scripts edit access, instead of the broader **Edit Cloudflare Workers** template.
-- mermaid-lightbox 0.3 to 0.5. The library now reserves the space above each diagram for its
+- mermaid-lightbox 0.3 to 0.7. The source button's icon is now `</>`. The library now reserves the space above each diagram for its
   buttons, so `global.css` drops its own padding for them; it also drops the library's padding
   below the diagram, where the caption already leaves room.
 - The footer credits mermaid-lightbox alongside Astro, Mermaid and mermaid-lint, and mermaid-lint
