@@ -1,5 +1,6 @@
 ---
 import { Code } from 'astro:components';
+import { mermaidGrammar } from '@/lib/mermaid-grammar.mjs';
 import { diagramMeta, enlargeButtonAttributes } from '@/lib/mermaid-meta';
 
 interface Props {
@@ -15,7 +16,7 @@ const { label, docUrl, article, before, keyword, after } = diagramMeta(code);
   <pre class="mermaid" data-diagram={code}>{code}</pre>
   <button {...enlargeButtonAttributes(label)}></button>
   <!-- Shown and hidden by mermaid-lightbox's source button, highlighted like the Markdown plugin's. -->
-  <div class="mermaid-source" hidden><Code code={code} lang="mermaid" /></div>
+  <div class="mermaid-source" hidden><Code code={code} lang={mermaidGrammar} /></div>
 </div>
 <p class="mermaid-caption not-prose">
   {article}

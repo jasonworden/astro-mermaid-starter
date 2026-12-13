@@ -94,6 +94,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The source under a `timeline`, `kanban` or other diagram of a type that Shiki's Mermaid grammar
+  has no rule for is now highlighted, instead of showing in one color. `src/lib/mermaid-grammar.mjs`
+  extends the grammar, and a build-output test fails if any diagram's source is a single color.
 - Light-mode subgraph titles were 4.1:1 against the subgraph fill, under the 4.5:1 WCAG AA minimum.
   A new `clusterTitle` palette role sets them to a darker pink (4.8:1), and the palette tests now
   check the contrast of every text color against its background.

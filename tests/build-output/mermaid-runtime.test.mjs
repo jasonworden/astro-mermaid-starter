@@ -137,3 +137,23 @@ describe('built diagram styles', () => {
     expect(css).toMatch(/--mermaid-lightbox-bg:var\(--mermaid-page\)/);
   });
 });
+
+// Shiki's Mermaid grammar has no rule for some diagram types, such as `timeline`
+// and `kanban`, and leaves their source one color. src/lib/mermaid-grammar.mjs adds them.
+describe('every built diagram source', () => {
+  const sources = builtPages().flatMap((page) =>
+    [...readBuilt(page).matchAll(/<div class="mermaid-source" hidden(?:="")?>(.*?)<\/pre>/gs)].map(
+      ([, block], index) => [`${page} #${index + 1}`, block],
+    ),
+  );
+
+  it('is found on the site', () => {
+    expect(sources.length).toBeGreaterThan(15);
+  });
+
+  it.each(sources)('has more than one color: %s', (_name, block) => {
+    const code = block.slice(block.indexOf('<code'));
+    const colors = new Set([...code.matchAll(/<span style="([^"]*)"/g)].map(([, style]) => style));
+    expect(colors.size).toBeGreaterThan(1);
+  });
+});
