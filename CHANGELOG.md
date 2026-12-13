@@ -58,8 +58,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - The home page opens with a hero: a larger heading with a wavy accent, pill buttons and a drawing
-  of a small diagram in the logo's colors. "zoomable" zooms in when the page loads and under the
-  pointer. It lives in `src/components/home-hero/` and fills a new
+  of a small diagram in the logo's colors. The wavy line draws itself in when the page loads, then
+  "zoomable" zooms in, and again under the pointer. It lives in `src/components/home-hero/` and fills a new
   `hero` slot on `DocPage`, so it is easy to delete; `docs/customizing.md` says how.
 - The home page's "Why use it" cards each open with a small picture of the benefit: a diagram
   diff, a formatted line with its caption, and the checks `pnpm verify` runs.

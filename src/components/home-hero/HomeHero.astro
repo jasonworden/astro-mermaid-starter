@@ -178,14 +178,25 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
   }
   /* The wavy line a linter draws under a mistake. */
   .accent {
-    text-decoration: underline wavy var(--logo-pink);
-    text-decoration-thickness: 0.07em;
-    text-decoration-skip-ink: none;
-    text-underline-offset: 0.1em;
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+  }
+  /* The line is a wave cut out of a pink bar, so it can be drawn in from the
+     left when the page loads. It finishes as "zoomable" starts to zoom. */
+  .accent::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -0.2em;
+    height: 0.17em;
+    background: var(--logo-pink);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q5 -2.5 10 4T20 4' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E")
+      left center / 0.4em 100% repeat-x;
+    animation: hero-squiggle 0.6s 0.25s ease-out backwards;
   }
 
   /* "zoomable" sits between the two corner marks of the Enlarge icon. It zooms
-     in once when the page loads, and again under the pointer. */
+     in once when the page loads, after the wavy line is drawn, and again under the pointer. */
   .zoom {
     position: relative;
     display: inline-block;
@@ -195,7 +206,7 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
     transform-origin: 20% 80%;
     cursor: zoom-in;
     transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    animation: hero-zoom 0.9s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation: hero-zoom 0.9s 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
   }
   .zoom::before,
   .zoom::after {
@@ -225,12 +236,21 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
   .zoom:hover::after {
     translate: -0.08em 0.08em;
   }
+  @keyframes hero-squiggle {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   @keyframes hero-zoom {
     from {
       scale: 0.7;
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .accent::after,
     .zoom,
     .zoom::before,
     .zoom::after {
