@@ -38,6 +38,15 @@ page background in `src/layouts/Base.astro`.
 `src/site.config.ts` holds the site title, description and address (`url`), and
 `src/layouts/Base.astro` is the page shell to replace with your own layout.
 
+## Home page hero
+
+The top of the home page (the large heading with the wavy underline, the buttons and the drawing
+beside them) is a hero for this template's demo site. It lives in `src/components/home-hero/` and
+fills the `hero` slot of `DocPage`, which stands in for the plain heading and description. To
+remove it, delete that folder and the two `HomeHero` lines in `src/pages/index.astro`; the home page
+then opens with the `heading` and `description` it passes to `DocPage`, like every other page. To
+keep it, change the heading, the links and the drawing in `HomeHero.astro`.
+
 ## Home page demo
 
 The home page's "Try it" section is a demo of this template, not something your site needs. It

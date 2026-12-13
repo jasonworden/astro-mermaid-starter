@@ -25,6 +25,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
   (client scripts), `ThemeProvider.astro`, `ThemeToggle.astro` and `SiteLogo.astro` (the header
   wordmark; the favicon is `public/favicon.svg`).
+- `src/components/home-hero/`: the home page's hero, in `DocPage`'s `hero` slot, kept in one folder
+  so a site built from the template can delete it.
 - `src/components/home-demo/`: the home page's "Try it" demo, kept in one folder so a site built
   from the template can delete it (`docs/customizing.md` lists the steps).
 - `src/scripts/mermaid/`: client code for Mermaid rendering (`theme.ts`), diagram colors
