@@ -5,29 +5,34 @@ import HomeDemo from '@/components/home-demo/HomeDemo.astro';
 import DocPage from '@/layouts/DocPage.astro';
 import { siteConfig } from '@/site.config';
 
-// Each benefit card is marked with a Mermaid node shape, like the ones in the
-// logo, in one of the --logo-* colours from global.css: diamond, rectangle
-// and circle.
-const nodes = [
-  { shape: 'w-5 rotate-45 rounded-sm', color: 'pink' },
-  { shape: 'w-6 rounded-md', color: 'green' },
-  { shape: 'w-5 rounded-full', color: 'amber' },
-];
-// The demo above the cards shows the rest: linting, zooming and the themes.
+// Each benefit card opens with a small picture of the benefit, tinted in one
+// of the --logo-* colours from global.css, and marks its title with a Mermaid
+// node shape like the ones in the logo: diamond, rectangle and circle.
 const benefits = [
   {
+    visual: 'diff',
+    shape: 'w-3.5 rotate-45 rounded-sm',
+    color: 'pink',
     title: 'Diagrams as text',
     body: 'Write a diagram in a Markdown fence, right next to the prose it explains. It diffs, reviews and versions like the rest of your docs, with no image exports to keep in sync.',
   },
   {
+    visual: 'format',
+    shape: 'w-4.5 rounded',
+    color: 'green',
     title: 'Consistent without effort',
     body: 'Prettier formats diagram source, and every figure gets a generated caption that links to the Mermaid docs for its type.',
   },
   {
+    visual: 'verify',
+    shape: 'w-3.5 rounded-full',
+    color: 'amber',
     title: 'Ready to build on',
     body: 'Astro 7, Tailwind, MDX, tests against the built HTML, CI and a single verify command, all wired up and kept small.',
   },
 ];
+// What `pnpm verify` runs, for the third card's picture.
+const checks = ['format', 'lint', 'types', 'tests', 'build', 'e2e', 'links'];
 const description =
   'Write Mermaid diagrams as text beside your prose and publish them as themed, zoomable figures. Broken diagrams are caught before they reach a reader.';
 // The home page has no "On this page" sidebar (`toc` is empty); `wide` lets it
@@ -47,24 +52,114 @@ const description =
   <HomeDemo />
 
   <h2 id="why-use-it" class="not-prose mt-12 text-xl font-semibold">Why use it</h2>
-  <ul class="not-prose mt-5 grid gap-4 md:grid-cols-3">
+  <ul class="benefits not-prose mt-5 grid gap-4 md:grid-cols-3">
     {
-      benefits.map(({ title, body }, i) => {
-        const { shape, color } = nodes[i % nodes.length]!;
-        return (
-          <li
-            style={`--c: var(--logo-${color})`}
-            class="rounded-xl border border-slate-200 p-5 dark:border-slate-700"
-          >
-            <span aria-hidden="true" class:list={['block h-5 bg-[var(--c)]', shape]} />
-            <h3 class="mt-4 font-sans text-lg font-semibold">{title}</h3>
+      benefits.map(({ visual, shape, color, title, body }) => (
+        <li
+          style={`--c: var(--logo-${color})`}
+          class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700"
+        >
+          <div class="visual" aria-hidden="true">
+            {visual === 'diff' && (
+              <>
+                <div class="row">flowchart LR</div>
+                <div class="row del">- Write --&gt; Ship</div>
+                <div class="row add">+ Write --&gt; Lint --&gt; Ship</div>
+              </>
+            )}
+            {visual === 'format' && (
+              <>
+                <div class="row">
+                  <s class="opacity-60">A--&gt;B;B--&gt;C</s>
+                  <span class="mx-1 text-[var(--c)]">→</span>
+                  <b>A --&gt; B --&gt; C</b>
+                </div>
+                <div class="row mt-2 font-serif text-sm italic">
+                  A <span class="kw">flowchart</span> in <u>Mermaid</u>
+                </div>
+              </>
+            )}
+            {visual === 'verify' && (
+              <>
+                <div class="row">
+                  <span class="text-[var(--c)]">$</span> pnpm verify
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5 px-5">
+                  {checks.map((check) => (
+                    <span class="check">✓ {check}</span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+          <div class="p-5">
+            <h3 class="flex items-center gap-3 font-sans text-lg font-semibold">
+              <span
+                aria-hidden="true"
+                class:list={['block h-3.5 flex-none bg-[var(--c)]', shape]}
+              />
+              {title}
+            </h3>
             <p class="mt-2 text-base leading-normal text-slate-600 dark:text-slate-300">{body}</p>
-          </li>
-        );
-      })
+          </div>
+        </li>
+      ))
     }
   </ul>
 
   <h2 id="docs" class="not-prose mt-12 text-xl font-semibold">Docs</h2>
   <DocList />
 </DocPage>
+
+<style>
+  /* The picture at the top of each benefit card, tinted in the card's colour. */
+  .benefits li {
+    transition: border-color 0.15s;
+  }
+  .benefits li:hover {
+    border-color: var(--c);
+  }
+  .visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 8.5rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    background: color-mix(in srgb, var(--c) 11%, transparent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .row {
+    padding-inline: 1.25rem;
+    border-inline-start: 3px solid transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .del {
+    border-inline-start-color: var(--logo-pink);
+    background: color-mix(in srgb, var(--logo-pink) 16%, transparent);
+    text-decoration: line-through;
+    opacity: 0.75;
+  }
+  .add {
+    border-inline-start-color: var(--logo-green);
+    background: color-mix(in srgb, var(--logo-green) 18%, transparent);
+  }
+  .kw {
+    padding: 0 0.15em;
+    border: 1px dotted currentcolor;
+    border-radius: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+  }
+  .check {
+    padding: 0 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    font-size: 0.75rem;
+  }
+</style>

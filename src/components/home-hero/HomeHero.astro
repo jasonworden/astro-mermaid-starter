@@ -39,7 +39,9 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
       )
     }
     <h1>
-      Mermaid diagrams for Astro, <span class="accent">linted</span> and zoomable
+      Mermaid diagrams for Astro, <span class="accent">linted</span> and <span class="zoom"
+        >zoomable</span
+      >
     </h1>
     <p class="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-300">{description}</p>
     <div class="mt-8 flex flex-wrap gap-3">
@@ -168,6 +170,59 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
     text-decoration-thickness: 0.07em;
     text-decoration-skip-ink: none;
     text-underline-offset: 0.16em;
+  }
+
+  /* "zoomable" sits between the two corner marks of the Enlarge icon. It zooms
+     in once when the page loads, and again under the pointer. */
+  .zoom {
+    position: relative;
+    display: inline-block;
+    transform-origin: 20% 80%;
+    cursor: zoom-in;
+    transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: hero-zoom 0.9s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .zoom::before,
+  .zoom::after {
+    content: '';
+    position: absolute;
+    width: 0.22em;
+    height: 0.22em;
+    border: 0.07em solid var(--logo-amber);
+    transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .zoom::before {
+    top: 0.16em;
+    right: -0.2em;
+    border-width: 0.07em 0.07em 0 0;
+  }
+  .zoom::after {
+    bottom: 0.02em;
+    left: -0.18em;
+    border-width: 0 0 0.07em 0.07em;
+  }
+  .zoom:hover {
+    scale: 1.14;
+  }
+  .zoom:hover::before {
+    translate: 0.08em -0.08em;
+  }
+  .zoom:hover::after {
+    translate: -0.08em 0.08em;
+  }
+  @keyframes hero-zoom {
+    from {
+      scale: 0.7;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zoom,
+    .zoom::before,
+    .zoom::after {
+      transition: none;
+      animation: none;
+    }
   }
 
   .art {
