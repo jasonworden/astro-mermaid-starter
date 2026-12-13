@@ -63,6 +63,7 @@ All notable changes to this project are documented here. The format follows
   `hero` slot on `DocPage`, so it is easy to delete; `docs/customizing.md` says how.
 - The home page's "Why use it" cards each open with a small picture of the benefit: a diagram
   diff, a formatted line with its caption, and the checks `pnpm verify` runs.
+- In the home page demo, the diagram picker is a row of tabs along the top of the box.
 - In the home page demo, Enlarge, View source and Switch theme are drawn as raised buttons, and the
   diagram's own buttons sit the same distance from the top and the side of its box.
 - The header has a thin rule between the GitHub icon and the theme toggle on wide screens, so the

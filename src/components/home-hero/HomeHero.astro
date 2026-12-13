@@ -26,16 +26,13 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
   <div class="copy">
     {
       repoUrl && (
-        <a
-          href={`${repoUrl}/generate`}
-          target="_blank"
-          rel="noreferrer noopener"
-          class="eyebrow border-slate-200 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500"
-        >
+        <p class="eyebrow text-slate-600 dark:text-slate-300">
           <span class="badge">Template</span>
-          Use it on GitHub
-          <span aria-hidden="true">→</span>
-        </a>
+          <a href={`${repoUrl}/generate`} target="_blank" rel="noreferrer noopener">
+            Start your own site from it on GitHub
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
       )
     }
     <h1>
@@ -137,22 +134,37 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
     mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
   }
 
+  /* A small label and a text link, above the heading. */
   .eyebrow {
-    display: inline-flex;
-    gap: 0.5rem;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    padding: 0.25rem 0.875rem 0.25rem 0.25rem;
-    border-width: 1px;
-    border-radius: 999px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
     font-size: 0.875rem;
-    font-weight: 600;
   }
   .badge {
-    padding: 0.125rem 0.625rem;
-    border-radius: 999px;
-    background: var(--logo-green);
-    color: var(--hero-ink);
+    color: var(--logo-green);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .eyebrow a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+    text-underline-offset: 0.25em;
+  }
+  .eyebrow a:hover {
+    text-decoration-color: currentcolor;
+  }
+  .eyebrow a span {
+    display: inline-block;
+    transition: translate 0.15s;
+  }
+  .eyebrow a:hover span {
+    translate: 0.2em 0;
   }
 
   h1 {
@@ -216,7 +228,6 @@ const outline = `${button} border border-slate-300 hover:border-blue-600 hover:t
   @keyframes hero-zoom {
     from {
       scale: 0.7;
-      opacity: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
