@@ -98,6 +98,9 @@ const { pathname } = Astro.url;
         <path d="M6 6l12 12M18 6L6 18"></path>
       </svg>
     </button>
+    <!-- Divider between the nav (which ends in the GitHub icon) and the theme toggle: the two
+         icons differ in size, and a rule between them keeps that from reading as a mistake. -->
+    <span aria-hidden="true" class="hidden h-5 w-px bg-slate-300 lg:block dark:bg-slate-700"></span>
     <ThemeToggle />
   </site-menu>
 </header>
