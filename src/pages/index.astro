@@ -1,8 +1,8 @@
 ---
 import DocList from '@/components/DocList.astro';
+import HomeHero from '@/components/home-hero/HomeHero.astro';
 import HomeDemo from '@/components/home-demo/HomeDemo.astro';
 import DocPage from '@/layouts/DocPage.astro';
-import { withBase } from '@/lib/url';
 import { siteConfig } from '@/site.config';
 
 // Each benefit card is marked with a Mermaid node shape, like the ones in the
@@ -28,6 +28,8 @@ const benefits = [
     body: 'Astro 7, Tailwind, MDX, tests against the built HTML, CI and a single verify command, all wired up and kept small.',
   },
 ];
+const description =
+  'Write Mermaid diagrams as text beside your prose and publish them as themed, zoomable figures. Broken diagrams are caught before they reach a reader.';
 // The home page has no "On this page" sidebar (`toc` is empty); `wide` lets it
 // use the full page width instead.
 ---
@@ -35,24 +37,13 @@ const benefits = [
 <DocPage
   title={siteConfig.title}
   heading="Mermaid diagrams for Astro, linted and zoomable"
-  description="Write Mermaid diagrams as text beside your prose and publish them as themed, zoomable figures. Broken diagrams are caught before they reach a reader."
+  {description}
   toc={[]}
   wide
 >
-  <div class="not-prose flex flex-wrap gap-3">
-    <a
-      href={withBase('docs/getting-started/')}
-      class="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 dark:text-slate-900"
-      >Get started</a
-    >
-    <a
-      href={withBase('docs/diagram-gallery/')}
-      class="rounded border border-slate-300 px-4 py-2 font-medium hover:border-blue-600 hover:text-blue-600 dark:border-slate-600 dark:hover:border-blue-400 dark:hover:text-blue-400"
-      >See the diagram gallery</a
-    >
-  </div>
+  <HomeHero slot="hero" {description} />
 
-  <h2 id="try-it" class="not-prose mt-12 text-xl font-semibold">Try it</h2>
+  <h2 id="try-it" class="not-prose mt-2 text-xl font-semibold">Try it</h2>
   <HomeDemo />
 
   <h2 id="why-use-it" class="not-prose mt-12 text-xl font-semibold">Why use it</h2>

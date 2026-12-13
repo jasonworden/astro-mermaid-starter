@@ -1,0 +1,225 @@
+---
+// The home page hero: the page's <h1> with a wavy accent, the description, the
+// main links and a drawing of a small diagram in the logo's colours, over a
+// dotted backdrop. It fills DocPage's `hero` slot, which replaces the plain
+// heading and description.
+//
+// This folder is the whole hero. To remove it, delete the folder and the two
+// HomeHero lines in src/pages/index.astro; the page then shows the `heading`
+// and `description` it passes to DocPage, like every other page.
+import { withBase } from '@/lib/url';
+import { siteConfig } from '@/site.config';
+
+interface Props {
+  description: string;
+}
+
+const { description } = Astro.props;
+const { repoUrl } = siteConfig;
+
+const button =
+  'inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-colors';
+const outline = `${button} border border-slate-300 hover:border-blue-600 hover:text-blue-600 dark:border-slate-600 dark:hover:border-blue-400 dark:hover:text-blue-400`;
+---
+
+<section class="home-hero not-prose">
+  <div class="copy">
+    {
+      repoUrl && (
+        <a
+          href={`${repoUrl}/generate`}
+          target="_blank"
+          rel="noreferrer noopener"
+          class="eyebrow border-slate-200 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500"
+        >
+          <span class="badge">Template</span>
+          Use it on GitHub
+          <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+    <h1>
+      Mermaid diagrams for Astro, <span class="accent">linted</span> and zoomable
+    </h1>
+    <p class="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-300">{description}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href={withBase('docs/getting-started/')}
+        class:list={[
+          button,
+          'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-400 dark:text-slate-900 dark:hover:bg-blue-300',
+        ]}
+      >
+        Get started
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href={withBase('docs/diagram-gallery/')} class={outline}>Diagram gallery</a>
+      {
+        repoUrl && (
+          <a href={repoUrl} target="_blank" rel="noreferrer noopener" class={outline}>
+            GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-current">
+              <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <!-- A write, check, read diagram: a node of text, an Enlarge diamond and a
+       linted (ticked) circle. Decoration only. -->
+  <svg class="art" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+    <g class="edges">
+      <path class="s-pink" d="M150 70H236"></path>
+      <path class="s-green" d="M236 120 150 212"></path>
+      <path class="s-muted dotted" d="M262 150 290 214"></path>
+    </g>
+    <rect class="f-green" x="40" y="40" width="116" height="60" rx="14"></rect>
+    <path class="glyph" d="M62 62h72M62 80h44"></path>
+    <rect
+      class="f-amber"
+      x="200"
+      y="50"
+      width="72"
+      height="72"
+      rx="10"
+      transform="rotate(45 236 86)"></rect>
+    <path class="glyph" d="M240 70h12v12M232 102h-12V90M252 70l-13 13M220 102l13-13"></path>
+    <circle class="f-pink" cx="132" cy="226" r="42"></circle>
+    <path class="glyph" d="M114 227l13 13 24-27"></path>
+    <rect class="s-muted pill" x="246" y="216" width="100" height="46" rx="23"></rect>
+    <path class="s-muted" d="M272 239h48"></path>
+    <path class="s-muted" d="M284 22h56"></path>
+    <path class="s-pink thin" d="M284 40q7-8 14 0t14 0 14 0 14 0"></path>
+    <circle class="f-amber" cx="52" cy="150" r="8"></circle>
+    <rect class="f-pink" x="322" y="96" width="14" height="14" rx="2" transform="rotate(45 329 103)"
+    ></rect>
+    <rect
+      class="f-green"
+      x="196"
+      y="262"
+      width="16"
+      height="16"
+      rx="4"
+      transform="rotate(-15 204 270)"></rect>
+  </svg>
+</section>
+
+<style>
+  /* The --logo-* colours are set in src/styles/global.css. */
+  .home-hero {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: 2rem 3.5rem;
+  }
+  @media (width >= 64rem) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      padding-block: 3rem 4rem;
+    }
+  }
+  /* A grid of dots behind the hero that fades out toward its edges. */
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 -1rem;
+    z-index: -1;
+    background-image: radial-gradient(
+      color-mix(in srgb, currentcolor 22%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 1.5rem 1.5rem;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+    border-width: 1px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .badge {
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--logo-green);
+    color: var(--hero-ink);
+  }
+
+  h1 {
+    /* The logo's rounded face, where the system has one. */
+    font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  /* The wavy line a linter draws under a mistake. */
+  .accent {
+    text-decoration: underline wavy var(--logo-pink);
+    text-decoration-thickness: 0.07em;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.16em;
+  }
+
+  .art {
+    display: none;
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (width >= 64rem) {
+    .art {
+      display: block;
+    }
+  }
+  .home-hero {
+    --hero-ink: #fff;
+  }
+  :global(html[data-theme='dark']) .home-hero {
+    --hero-ink: #0f172a;
+  }
+  .glyph {
+    stroke: var(--hero-ink);
+    stroke-width: 7;
+  }
+  .f-pink {
+    fill: var(--logo-pink);
+  }
+  .f-green {
+    fill: var(--logo-green);
+  }
+  .f-amber {
+    fill: var(--logo-amber);
+  }
+  .s-pink {
+    stroke: var(--logo-pink);
+  }
+  .s-green {
+    stroke: var(--logo-green);
+  }
+  .s-muted {
+    stroke: color-mix(in srgb, currentcolor 35%, transparent);
+  }
+  .pill {
+    stroke-width: 7;
+  }
+  .thin {
+    stroke-width: 4;
+  }
+  .dotted {
+    stroke-dasharray: 0.1 18;
+  }
+</style>
