@@ -79,6 +79,17 @@ describe('Mermaid grammar', () => {
     expect(colourOf('treeView-beta\n  "src"', 'treeView-beta')).toBe(keyword);
   });
 
+  it('colours the ids, brackets and labels of a kanban board differently', () => {
+    const kanban = 'kanban\n  todo[To do]\n    a[Draft gallery page]\n  done[Done]';
+    const id = colourOf(kanban, 'todo');
+    const bracket = colourOf(kanban, '[');
+    const label = colourOf(kanban, 'To do');
+    expect(new Set([id, bracket, label]).size).toBe(3);
+    expect(colourOf(kanban, 'a')).toBe(id);
+    expect(colourOf(kanban, 'Draft gallery page')).toBe(label);
+    expect(colourOf(kanban, 'kanban')).toBe(bracket);
+  });
+
   it("doesn't take a front matter line for a diagram type", () => {
     const code = '---\ntitle: My diagram\n---\nflowchart LR\n  A["start"] --> B';
     expect(tokens(ours, code)).toEqual(tokens(stock, code));

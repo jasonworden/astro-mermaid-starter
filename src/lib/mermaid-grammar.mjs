@@ -5,8 +5,8 @@
 // most types Mermaid has added since, so a diagram of one of those gets no
 // color at all. This adds a rule for `timeline` and one looser rule for any
 // type without a rule of its own, including types Mermaid adds later.
-// astro.config.ts and MermaidDiagram.astro use the result as `mermaid`, in
-// place of the bundled grammar.
+// The site's highlighter config registers the result as `mermaid`, in place of
+// the bundled grammar.
 //
 // It's an .mjs file so that a config file that can't import TypeScript can use it too.
 import bundled from 'shiki/langs/mermaid.mjs';
@@ -59,6 +59,11 @@ const otherTypes = {
     comment,
     headingLine('title'),
     { match: '"[^"\\n]*"', name: 'string' },
+    // A label in square brackets, as on a kanban column or card: `todo[To do]`.
+    {
+      match: '(\\[)([^\\[\\]"\\n]+)(\\])',
+      captures: { 1: { name: KEYWORD }, 2: { name: 'string' }, 3: { name: KEYWORD } },
+    },
     {
       match: '(?<![\\w.])[-+]?\\d+(?:\\.\\d+)?(?![\\w.])',
       name: 'constant.numeric.decimal.mermaid',
