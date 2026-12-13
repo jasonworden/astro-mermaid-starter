@@ -33,6 +33,11 @@ plugins:
   - a `p.mermaid-caption` after it, such as "A flowchart in Mermaid", with links to the Mermaid
     docs for the diagram type and to the Mermaid intro.
 
+  Shiki's own Mermaid grammar has no rule for some diagram types, such as `timeline` and `kanban`,
+  and leaves their source one color. `src/lib/mermaid-grammar.mjs` is that grammar plus a rule for
+  `timeline` and a looser one for any type without a rule of its own. `astro.config.ts` registers
+  it as `mermaid` in `markdown.shikiConfig.langs`, and `MermaidDiagram.astro` passes it to `<Code>`.
+
   Both carry `not-prose`, so the Tailwind Typography `prose` styles on Markdown pages
   (`src/layouts/DocPage.astro`) leave the diagram and caption alone.
 

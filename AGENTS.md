@@ -15,6 +15,8 @@ small, generic and free of personal content, themes, analytics and deploy config
 - `src/plugins/`: Sätteri plugins. `mermaid.ts` turns fences into figures, `external-links.ts`
   opens outside links in a new tab. Registered in `astro.config.ts`.
 - `src/lib/mermaid-meta.ts`: diagram type to caption label and docs URL; Enlarge button attributes.
+  `src/lib/mermaid-grammar.mjs`: Shiki's Mermaid grammar plus the diagram types it leaves plain,
+  for the highlighted source under each diagram.
   `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
   `src/lib/og-image.ts`: the share image (Open Graph card), built per page by
   `src/pages/og/[...key].png.ts`. `src/lib/logo.ts`: the wordmark's drawing, for `SiteLogo.astro`
