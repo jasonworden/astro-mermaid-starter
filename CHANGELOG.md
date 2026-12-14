@@ -57,6 +57,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `astro-mermaid-kit` moves from 0.1.0 to 0.2.0. Pages are unchanged in current Chromium: the figure
+  markup is identical, and the built CSS gains only a fallback that keeps figures laid out in
+  browsers without CSS `:has()`.
+
 - Diagrams now come from the `astro-mermaid-kit` integration, registered in `astro.config.ts` with
   its `rose-teal` palette (this template's colors, with the dark page background kept) and
   `figureClass: 'not-prose'`. The site's own Mermaid code is gone: the Sätteri plugin
