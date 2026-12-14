@@ -89,11 +89,12 @@ describe('"On this page" nav', () => {
 describe('footer', () => {
   const footer = readBuilt('index.html').match(/<footer\b.*?<\/footer>/s)?.[0] ?? '';
 
-  it('credits Astro, Mermaid, mermaid-lint and mermaid-lightbox', () => {
+  it('credits Astro, Mermaid, mermaid-lint, astro-mermaid-kit and mermaid-lightbox', () => {
     expect(footer).toMatch(
-      /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a>,\s+<a [^>]*>mermaid-lint<\/a> and\s+<a [^>]*>mermaid-lightbox<\/a>\./,
+      /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a>,\s+<a [^>]*>mermaid-lint<\/a>,\s+<a [^>]*>astro-mermaid-kit<\/a> and\s+<a [^>]*>mermaid-lightbox<\/a>\./,
     );
     expect(footer).toContain('href="https://jasonworden.com/mermaid-lint"');
+    expect(footer).toContain('href="https://github.com/jasonworden/astro-mermaid-kit"');
     expect(footer).toContain('href="https://jasonworden.com/blog/introducing-mermaid-lightbox/"');
   });
 
