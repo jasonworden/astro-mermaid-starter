@@ -57,6 +57,21 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Diagrams now come from the `astro-mermaid-kit` integration, registered in `astro.config.ts` with
+  its `rose-teal` palette (this template's colors, with the dark page background kept) and
+  `figureClass: 'not-prose'`. The site's own Mermaid code is gone: the Sätteri plugin
+  (`src/plugins/mermaid.ts`), `src/lib/mermaid-meta.ts`, `src/lib/mermaid-grammar.mjs`,
+  `MermaidDiagram.astro`, `MermaidRuntime.astro`, `src/scripts/mermaid/` and the diagram rules in
+  `global.css`, with their unit tests. Import the component with
+  `import { MermaidDiagram } from 'astro-mermaid-kit/components'`. Figures and captions are
+  unchanged. The `rose-teal` preset darkens three light-mode colors so every contrast check passes:
+  the third and sixth series colors (`#b0661c` to `#ac641b`, `#2e8a4e` to `#2c844b`) and the done-task
+  border (`#9aa4ac` to `#8b949b`); the palette's CSS variables now ship in the page stylesheet instead of an inline
+  `<style>`, and component figures no longer have whitespace between their tags. The kit's stylesheet
+  is imported by `src/styles/global.css` into Tailwind's `components` layer, where the
+  mermaid-lightbox styles were before; it includes mermaid-lightbox's styles. `mermaid-lightbox` and `shiki` are no longer direct dependencies. Palette, caption and lightbox changes now go
+  through the kit's options; `docs/customizing.md` covers them.
+
 - The home page opens with a hero: a larger heading with a wavy accent, pill buttons and a drawing
   of a small diagram in the logo's colors. The wavy line draws itself in when the page loads, then
   "zoomable" zooms in, and again under the pointer. It lives in `src/components/home-hero/` and fills a new

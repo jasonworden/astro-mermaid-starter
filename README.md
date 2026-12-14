@@ -47,9 +47,11 @@ After creating your repository, replace the template's details with your own:
 
 ## What's included
 
-- **Rendering:** a Sätteri Markdown plugin and a `MermaidDiagram` component (for `.astro` and MDX
-  pages) that produce identical figures and captions, a client runtime that follows the light and
-  dark theme, and an Enlarge button from [mermaid-lightbox](https://www.npmjs.com/package/mermaid-lightbox).
+- **Rendering:** the [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit)
+  integration, set up in `astro.config.ts`. It turns `mermaid` fences into captioned figures, and
+  its `MermaidDiagram` component (for `.astro` and MDX pages) produces identical ones. A client
+  runtime follows the light and dark theme, and an Enlarge button comes from
+  [mermaid-lightbox](https://www.npmjs.com/package/mermaid-lightbox).
 - **Navigation:** a header nav (Home and each doc) that folds into a menu button on small screens, a
   footer with About and source links, and an "On this page" list of each doc's `h2` and `h3`
   headings: a sticky sidebar on wide screens, a collapsible block above the content on narrow ones.
@@ -112,7 +114,7 @@ Mermaid docs for the diagram type.
 In an MDX or `.astro` page, use the component when the source comes from code:
 
 ```mdx
-import MermaidDiagram from "@/components/MermaidDiagram.astro";
+import { MermaidDiagram } from "astro-mermaid-kit/components";
 
 <MermaidDiagram code={"flowchart LR\n    A --> B"} />
 ```

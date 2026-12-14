@@ -20,6 +20,9 @@ test('Enlarge opens the diagram in a dialog and the close button closes it', asy
 
 test('Enlarge works from the keyboard and Escape returns focus', async ({ page }) => {
   const enlarge = page.locator('button.mermaid-enlarge').first();
+  // The button stays hidden until the lightbox is set up, which astro-mermaid-kit does after
+  // Mermaid has drawn the diagram; focusing it earlier focuses nothing.
+  await expect(enlarge).toBeVisible();
   await enlarge.focus();
   await page.keyboard.press('Enter');
 

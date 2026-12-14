@@ -5,34 +5,33 @@ Guidance for AI agents and contributors working in this repository.
 ## What this is
 
 `astro-mermaid-starter` is a public GitHub template for Astro 7 content sites with many Mermaid
-diagrams. It shows one recommended setup: a build-time plugin that turns `mermaid` fences into
-captioned figures, a client runtime that renders them (light and dark, with a lightbox), and
-Mermaid validation and formatting in the lint and Prettier steps. It is a template, so keep it
+diagrams. It shows one recommended setup: the `astro-mermaid-kit` integration, which turns
+`mermaid` fences into captioned figures and renders them in the browser (light and dark, with a
+lightbox), and Mermaid validation and formatting in the lint and Prettier steps. The Mermaid code
+itself lives in astro-mermaid-kit, not in this repository. It is a template, so keep it
 small, generic and free of personal content, themes, analytics and deploy configuration.
 
 ## Layout
 
-- `src/plugins/`: Sätteri plugins. `mermaid.ts` turns fences into figures, `external-links.ts`
-  opens outside links in a new tab. Registered in `astro.config.ts`.
-- `src/lib/mermaid-meta.ts`: diagram type to caption label and docs URL; Enlarge button attributes.
-  `src/lib/mermaid-grammar.mjs`: Shiki's Mermaid grammar plus the diagram types it leaves plain,
-  for the highlighted source under each diagram.
-  `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
+- `astro.config.ts`: registers `mermaidKit()` from `astro-mermaid-kit`, with the diagram palette
+  (the kit's `rose-teal` preset, dark `page` set to the site's dark background) and
+  `figureClass: 'not-prose'` and `inject: { styles: false }`. The kit adds its Sätteri plugin, the
+  Mermaid grammar for Shiki, the browser runtime and the palette variables itself;
+  `src/styles/global.css` imports its stylesheet into Tailwind's `components` layer.
+- `src/plugins/external-links.ts`: a Sätteri plugin that opens outside links in a new tab.
+  Registered in `astro.config.ts`.
+- `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
   `src/lib/og-image.ts`: the share image (Open Graph card), built per page by
   `src/pages/og/[...key].png.ts`. `src/lib/logo.ts`: the wordmark's drawing, for `SiteLogo.astro`
   and the share image. `src/lib/page-title.ts`: `pageTitle()`, the `<title>` with the site's name.
 - `src/pages/robots.txt.ts`: `robots.txt`, naming the sitemap that `@astrojs/sitemap` builds.
-- `src/components/`: `MermaidDiagram.astro` (component form of a figure), `MermaidRuntime.astro`
-  (client scripts), `ThemeProvider.astro`, `ThemeToggle.astro` and `SiteLogo.astro` (the header
+- `src/components/`: `ThemeProvider.astro`, `ThemeToggle.astro` and `SiteLogo.astro` (the header
   wordmark; the favicon is `public/favicon.svg`).
 - `src/components/home-hero/`: the home page's hero, in `DocPage`'s `hero` slot, kept in one folder
   so a site built from the template can delete it.
 - `src/components/home-demo/`: the home page's "Try it" demo, kept in one folder so a site built
   from the template can delete it (`docs/customizing.md` lists the steps).
-- `src/scripts/mermaid/`: client code for Mermaid rendering (`theme.ts`), diagram colors
-  (`palette.ts`), the mapping to Mermaid's theme variables (`theme-variables.ts`) and the lightbox
-  (`interactions.ts`). Its `README.md` explains each file. `src/scripts/` also holds the theme
-  toggle (`theme-toggle.ts`) and the site menu.
+- `src/scripts/`: the theme toggle (`theme-toggle.ts`) and the site menu.
 - `src/content/docs/`: sample Markdown and MDX pages, a content collection (`src/content.config.ts`).
 - `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/site.config.ts`: the minimal site.
 - `tests/build-output/`: Vitest checks against the built `dist/`. `tests/e2e/`: Playwright smoke
@@ -70,14 +69,13 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
 - Mermaid validation lives in markdownlint (`@mermaid-lint/markdownlint`), not in the Astro build or
   in custom scripts. Do not add a second validator. New Markdown outside the folders in
   `.markdownlint-cli2.mjs` `globs` needs a glob added.
-- Do not hand-write diagram captions. The plugin and `MermaidDiagram` generate them from
-  `src/lib/mermaid-meta.ts`; change them there. It is the single place labels and docs links live, used by both the
-  Markdown plugin and `MermaidDiagram.astro`.
+- Do not hand-write diagram captions. astro-mermaid-kit generates them, for fences and for its
+  `MermaidDiagram` component alike. Change their wording or docs links per diagram type with the
+  kit's `captions: { types, mermaidLink }` option in `astro.config.ts`.
 - Let Prettier lay out diagram source: run `pnpm format` instead of re-indenting by hand.
-- Keep `compressHTML: true` in `astro.config.ts`. Astro 7's default breaks diagram source and prose
-  whitespace.
-- Pin Mermaid's layout, look and flowchart sizing in `mermaid/theme.ts`; the palette is tuned for
-  them.
+- Keep `compressHTML: true` in `astro.config.ts`. Astro 7's default joins words in `.astro` prose.
+- astro-mermaid-kit pins Mermaid's layout, look and flowchart sizing, which the palette is tuned
+  for. Do not override them through its `mermaidConfig` option without checking every diagram.
 - ESLint uses type-aware typescript-eslint rules for TS. Fix a `no-floating-promises` or
   `no-unsafe-*` report with a type or an `await` rather than disabling the rule.
 - Add a real word that typos flags to `[default.extend-words]` in `_typos.toml`.
@@ -116,6 +114,8 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
    with line and column.
 3. Run `pnpm dev` and check the diagram in both themes, and that Enlarge works.
 4. Run `pnpm verify`. The caption is generated; do not add one. To render a diagram from code in an
-   MDX or `.astro` page, use `<MermaidDiagram code={...} />` instead.
-5. To support a new diagram type's caption, add it to `DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`
-   and a test for it.
+   MDX or `.astro` page, use `<MermaidDiagram code={...} />` from `astro-mermaid-kit/components`
+   instead.
+5. A diagram type astro-mermaid-kit does not know is captioned "A diagram in Mermaid". To caption
+   it, add it under `captions.types` in `mermaidKit()` (see `docs/customizing.md`), and a
+   build-output test for it.
