@@ -10,101 +10,102 @@ flowchart TB
         Fence["mermaid fence in .md or .mdx"] --> Gate["pnpm lint:markdown and pnpm format:check"]
     end
     subgraph Build ["Build (astro build)"]
-        Plugin["satteriMermaidPlugin"] --> Figure["div.mermaid-figure with pre.mermaid and Enlarge button"]
+        Plugin["astro-mermaid-kit's Markdown plugin"] --> Figure["div.mermaid-figure with pre.mermaid and Enlarge button"]
         Plugin --> Caption["p.mermaid-caption"]
     end
     subgraph Browser
-        Runtime["MermaidRuntime scripts"] --> Svg["Mermaid replaces the pre contents with SVG"]
+        Runtime["astro-mermaid-kit's runtime"] --> Svg["Mermaid replaces the pre contents with SVG"]
         Svg --> Lightbox["mermaid-lightbox opens the Enlarge view"]
     end
     Gate --> Plugin
     Figure --> Runtime
 ```
 
+The Mermaid code lives in the [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit)
+package, an Astro integration. Its README is the reference for its options and markup; this page
+says how this site uses it.
+
 ## Build-time plugin
 
-`astro.config.ts` sets Astro's Markdown processor to `@astrojs/markdown-satteri` and registers two
-plugins:
+`astro.config.ts` sets Astro's Markdown processor to `@astrojs/markdown-satteri` and adds two
+things to it:
 
-- `satteriMermaidPlugin` (`src/plugins/mermaid.ts`) visits every code block whose language is
-  `mermaid` and replaces it with:
+- `mermaidKit({ palette, figureClass: 'not-prose' })` in `integrations`. The integration adds its
+  Sätteri plugin first in the processor's `mdastPlugins`, so the order of `integrations` does not
+  matter. The plugin replaces every code block whose language is `mermaid` with:
   - a `div.mermaid-figure` holding `pre.mermaid`, an Enlarge `button` and a hidden
     `div.mermaid-source` with the same source as a `mermaid` code block, which Shiki highlights, and
   - a `p.mermaid-caption` after it, such as "A flowchart in Mermaid", with links to the Mermaid
-    docs for the diagram type and to the Mermaid intro.
+    docs for the diagram type and to the Mermaid intro. The kit opens them in a new tab.
 
   Shiki's own Mermaid grammar has no rule for some diagram types, such as `timeline` and `kanban`,
-  and leaves their source one color. `src/lib/mermaid-grammar.mjs` is that grammar plus a rule for
-  `timeline` and a looser one for any type without a rule of its own. `astro.config.ts` registers
-  it as `mermaid` in `markdown.shikiConfig.langs`, and `MermaidDiagram.astro` passes it to `<Code>`.
+  and leaves their source one color. The kit registers its own grammar, Shiki's plus a rule for
+  `timeline` and a looser one for any type without a rule of its own, in
+  `markdown.shikiConfig.langs`.
 
-  Both carry `not-prose`, so the Tailwind Typography `prose` styles on Markdown pages
-  (`src/layouts/DocPage.astro`) leave the diagram and caption alone.
+  `figureClass: 'not-prose'` puts `not-prose` on the figure and caption, so the Tailwind Typography
+  `prose` styles on Markdown pages (`src/layouts/DocPage.astro`) leave them alone.
 
-- `satteriExternalLinksPlugin` (`src/plugins/external-links.ts`) adds `target="_blank"` and
-  `rel="noreferrer noopener"` to links that point at other sites, including the caption links.
+- `satteriExternalLinksPlugin` (`src/plugins/external-links.ts`) in `hastPlugins`. It adds
+  `target="_blank"` and `rel="noreferrer noopener"` to links that point at other sites. The caption
+  links already have both, and the plugin sets each attribute rather than adding a second one.
 
-Because the figure is built from Sätteri nodes instead of an HTML string, Sätteri escapes the
-diagram source. The source goes into a leaf node with a `value`, which keeps its indentation, and
-indentation is syntax in diagrams such as mindmaps. The same source is copied into the `pre`'s
-`data-diagram` attribute so the client can re-render it later.
+The figure keeps the diagram source in a leaf node, so its indentation survives, and indentation is
+syntax in diagrams such as mindmaps. The same source is copied into the `pre`'s `data-diagram`
+attribute so the client can re-render it later. The caption label and documentation link come from
+the diagram's first keyword (`flowchart`, `sequenceDiagram`, `mindmap` and so on). An unrecognized
+keyword gets the label "diagram" and a link to the syntax reference.
 
-The `pre.mermaid` form also keeps code highlighters from touching the source. The caption label and
-documentation link come from `src/lib/mermaid-meta.ts`, which maps a diagram's first keyword
-(`flowchart`, `sequenceDiagram`, `mindmap` and so on) to a label and a page on mermaid.js.org. An
-unrecognized keyword gets the label "diagram" and a link to the syntax reference.
+The kit's `MermaidDiagram` component (`import { MermaidDiagram } from 'astro-mermaid-kit/components'`)
+emits the same figure and caption for `.astro` and MDX pages. Use it when the diagram source comes
+from code. MDX pages also accept plain fences.
 
-`src/components/MermaidDiagram.astro` emits the same markup for `.astro` and MDX pages, using the
-same `mermaid-meta.ts` helpers, so both paths produce identical figures and captions. Use it when
-the diagram source comes from code. MDX pages also accept plain fences.
-
-Astro 7's default `compressHTML` setting removes whitespace at line breaks, which flattens diagram
-source and joins words in prose. `astro.config.ts` sets `compressHTML: true` to keep the lossless
-behavior, and the build-output tests check that diagram source survives.
+Astro 7's default `compressHTML` setting removes whitespace at line breaks, which joins words in
+`.astro` prose. `astro.config.ts` sets `compressHTML: true` to keep the lossless behavior. Diagram
+source does not depend on it: the kit keeps fences and the `MermaidDiagram` component's `code`
+prop intact under either setting. The build-output tests check that diagram source survives.
 
 ## Client runtime
 
-`src/layouts/Base.astro` includes `MermaidRuntime.astro` on every page. It loads two scripts:
-
-- `src/scripts/mermaid/theme.ts` renders all `pre.mermaid` elements with Mermaid, using theme
-  variables that `theme-variables.ts` builds from the colors in `palette.ts`. It
-  watches `data-theme` on `<html>` with a
-  `MutationObserver`, and when the mode changes it restores each diagram's source from
-  `data-diagram` and renders again, so a theme change never needs a reload. Renders run one at
-  a time, and a request that arrives mid-render is applied afterwards. The `mermaid` package is
-  imported only when the page has a diagram.
-- `src/scripts/mermaid/interactions.ts` enables mermaid-lightbox on `pre.mermaid`. The Enlarge
-  button is already in the markup, and the library's stylesheet hides it until Mermaid has drawn the
-  diagram. The library adds a `</>` button beside Enlarge that shows and hides the figure's
-  `div.mermaid-source`. The library is also imported only on pages with a diagram.
+The integration adds its runtime to every page as a script, and the palette's `--mermaid-*` CSS
+variables to the page's CSS. Its stylesheet is not injected (`inject: { styles: false }`):
+`src/styles/global.css` imports `astro-mermaid-kit/styles.css` into Tailwind's `components` layer,
+so it goes through the site's CSS pipeline and the site's own rules win over it. The runtime renders all `pre.mermaid` elements with
+Mermaid, in the light or dark colors of the palette set in `astro.config.ts`: the kit's `rose-teal`
+preset, with the dark `page` color set to this site's dark background. It watches `<html>` and
+re-renders when it starts or stops matching the kit's dark selector, `html[data-theme='dark']`,
+restoring each diagram's source from `data-diagram` first, so a theme change never needs a reload.
+It also sets up mermaid-lightbox: the Enlarge button is already in the markup, the library's
+stylesheet hides it until Mermaid has drawn the diagram, and the library adds a `</>` button beside
+Enlarge that shows and hides the figure's `div.mermaid-source`. The `mermaid` package and the
+lightbox are imported only when the page has a diagram.
 
 The theme itself comes from `ThemeProvider.astro`, which sets `data-theme` on `<html>` before first
 paint from `localStorage` or `prefers-color-scheme`, and again when the OS theme changes or the page
 is restored from the back/forward cache. `ThemeToggle.astro` and `src/scripts/theme-toggle.ts`
 dispatch a `theme-change` event; `ThemeProvider` sets `data-theme` and saves the choice, and the
-lightbox closes, because its copy keeps the previous theme's colors. Because diagrams and the
-toggle's `aria-checked` follow the `data-theme` attribute rather than the event, they update for
+kit closes the lightbox, because its copy keeps the previous theme's colors. Because diagrams and
+the toggle's `aria-checked` follow the `data-theme` attribute rather than the event, they update for
 every one of those changes, and a toggle click renders once.
 
-The mermaid initialization pins `layout: 'dagre'` and `look: 'classic'` and sets flowchart sizing
-values. Mermaid 12 changed those defaults, and the template's palette and spacing were tuned for
-the previous ones.
+The kit pins Mermaid's `layout: 'dagre'` and `look: 'classic'` and its flowchart sizing. Mermaid 12
+changed those defaults, and the palette and spacing were tuned for the previous ones.
 
 ## Where validation happens
 
 Nothing in the Astro build validates diagram syntax. A bad diagram reaches the browser, where
 Mermaid fails to render it and the source stays visible. The checks run earlier:
 
-| Check                    | Where                                                 | What it catches                                                                              |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `pnpm lint:markdown`     | `markdownlint-cli2` with `@mermaid-lint/markdownlint` | Mermaid syntax errors, with line and column, in `.md` and `.mdx` fences.                     |
-| `pnpm format:check`      | Prettier with `@mermaid-lint/prettier-plugin`         | Diagram source that is not laid out in mermaid-lint's format.                                |
-| `pnpm test`              | Vitest and happy-dom                                  | The Markdown plugin, the caption helper, the theme render, theme toggle and lightbox hookup. |
-| `pnpm test:build-output` | Vitest against `dist/`                                | Figure markup, runtime scripts, external links, and preserved diagram source.                |
-| `pnpm test:e2e`          | Playwright, Chromium, against `astro preview`         | Diagrams that fail to render, console errors, the theme switch, Enlarge, the menu and TOC.   |
+| Check                    | Where                                                 | What it catches                                                                            |
+| ------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm lint:markdown`     | `markdownlint-cli2` with `@mermaid-lint/markdownlint` | Mermaid syntax errors, with line and column, in `.md` and `.mdx` fences.                   |
+| `pnpm format:check`      | Prettier with `@mermaid-lint/prettier-plugin`         | Diagram source that is not laid out in mermaid-lint's format.                              |
+| `pnpm test`              | Vitest and happy-dom                                  | The external-links plugin, the theme toggle, the menu and other site helpers.              |
+| `pnpm test:build-output` | Vitest against `dist/`                                | Figure markup, runtime scripts, external links, and preserved diagram source.              |
+| `pnpm test:e2e`          | Playwright, Chromium, against `astro preview`         | Diagrams that fail to render, console errors, the theme switch, Enlarge, the menu and TOC. |
 
 `tests/lint/markdownlint.test.mjs` proves the gate works: it lints a deliberately broken diagram in
-`tests/lint/fixtures/` and expects a `mermaid-syntax` failure. The unit tests mock Mermaid and the
+`tests/lint/fixtures/` and expects a `mermaid-syntax` failure. The kit has its own unit tests, and the
 build-output tests read HTML before any script runs, so `tests/e2e/` checks the client side in a
 real browser: every diagram on every docs page becomes an SVG, the toggle re-renders it in the dark
 palette, and Enlarge and the narrow-screen menu work. It is a Chromium-only smoke test; the

@@ -1,6 +1,9 @@
 @import 'tailwindcss';
-/* Enlarge button and dialog for Mermaid diagrams; themed below. */
-@import 'mermaid-lightbox/style.css' layer(components);
+/* Diagram figures, captions and the Enlarge button and dialog (mermaid-lightbox's
+   styles included), from astro-mermaid-kit. Imported here rather than injected
+   by the integration (`inject: { styles: false }` in astro.config.ts), so it
+   sits in Tailwind's components layer and the rules below win over it. */
+@import 'astro-mermaid-kit/styles.css' layer(components);
 /* Styles the Markdown pages (`prose` on the article in DocPage.astro). */
 @plugin '@tailwindcss/typography';
 
@@ -21,15 +24,8 @@
 /* Dark mode follows the data-theme attribute that ThemeProvider sets. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* The --mermaid-* colours come from src/scripts/mermaid/palette.ts, which
-   MermaidRuntime.astro writes out for both themes. */
 :root {
   color-scheme: light;
-  --mermaid-lightbox-bg: var(--mermaid-page);
-  --mermaid-lightbox-text: var(--mermaid-text);
-  /* Whatever sits behind a diagram: the page, or the enlarged panel below. */
-  --diagram-surface: var(--mermaid-page);
-
   /* The logo's three colours, also used for the home page's icons. Brighter
      than the light diagram palette, which reads dull at small sizes. */
   --logo-pink: #e23d78;
@@ -41,9 +37,6 @@ html[data-theme='dark'] {
   --logo-pink: #e58fb5;
   --logo-green: #5dc49b;
   --logo-amber: #e8b858;
-}
-.mermaid-lightbox-inner {
-  --diagram-surface: var(--mermaid-lightbox-bg);
 }
 
 /* Visible keyboard focus on every interactive element, in both themes. */
@@ -70,95 +63,8 @@ html[data-theme='dark'] :focus-visible {
   scroll-margin-top: 1.5rem;
 }
 
-/* Mermaid renders into <pre class="mermaid">. Draw the diagram directly on the
-   page background and centre it. */
-pre.mermaid {
-  margin-inline: auto;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  text-align: center;
-  overflow-x: auto;
-  cursor: zoom-in;
-}
-/* mermaid-lightbox pads the figure above and below the diagram and puts its
-   source and Enlarge buttons in the space above. The caption under each diagram
-   already balances that space, so drop the padding below. */
-.mermaid-figure {
-  padding-bottom: 0;
-}
-/* The diagram's source, a Shiki code block the source button shows under it.
-   The figure is `not-prose`, so give it the look of the page's other code
-   blocks. mermaid-lightbox puts it 1.5rem under the diagram; the figure has no
-   padding below, so add a little space under the block. */
-.mermaid-figure > .mermaid-source {
-  margin-bottom: 0.5rem;
-}
-.mermaid-source pre {
-  max-height: 24rem;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  text-align: left;
-  tab-size: 2;
-  overflow: auto;
-}
-/* Tailwind's preflight makes every svg display:block, so text-align on the
-   <pre> can't centre it; auto inline margins do. */
-pre.mermaid svg {
-  max-width: 100%;
-  height: auto;
-  margin-inline: auto;
-}
-/* Subgraph/cluster titles read as section headers, in the palette's
-   clusterTitle colour. !important because
-   mermaid injects ID-scoped label colours. The lightbox copy sits outside the
-   page content, so it needs the same rules. */
-:is(pre.mermaid, .mermaid-lightbox-inner) .cluster-label .nodeLabel {
-  font-weight: 700 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.78em;
-  color: var(--mermaid-cluster-title) !important;
-}
-/* Sequence message labels sit on lifelines. A halo in the surface colour
-   breaks the line behind the text so it stays readable. !important because
-   mermaid injects ID-scoped `stroke: none` on message text. */
-:is(pre.mermaid, .mermaid-lightbox-inner) .messageText {
-  paint-order: stroke fill;
-  stroke: var(--diagram-surface) !important;
-  stroke-width: 6px !important;
-  stroke-linejoin: round;
-}
-/* Pad edge-label backgrounds without moving the text. */
-:is(pre.mermaid, .mermaid-lightbox-inner) .edgeLabel foreignObject {
-  overflow: visible !important;
-}
-:is(pre.mermaid, .mermaid-lightbox-inner) .edgeLabel p:not(:empty) {
-  padding: 2px 4px !important;
-  margin: -2px -4px !important;
-}
-/* Auto-generated caption under each diagram. The figure and caption carry
-   `not-prose`, so these rules and Mermaid's own SVG styles are not overridden
-   by the typography plugin. Caption text uses the palette's edge colour. */
-.mermaid-figure:has(+ .mermaid-caption) pre.mermaid {
-  margin-bottom: 0.5rem;
-}
-.mermaid-caption {
-  margin-top: 0;
-  text-align: center;
-  font-size: 0.8rem;
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--mermaid-line);
-}
-.mermaid-caption a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-underline-offset: 0.18em;
-}
+/* Caption links take the hover colour of the site's other links, in place of
+   astro-mermaid-kit's palette text colour. */
 .mermaid-caption a:hover {
   color: #2563eb;
 }
@@ -173,8 +79,4 @@ html[data-theme='dark'] .mermaid-caption a:hover {
   border: 1px dotted #666;
   border-radius: 2px;
   padding: 0 0.15em;
-}
-/* Caption keywords stay italic, like the rest of the caption. */
-.mermaid-caption code {
-  font-size: 0.92em;
 }

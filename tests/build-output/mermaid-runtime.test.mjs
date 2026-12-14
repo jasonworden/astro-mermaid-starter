@@ -4,7 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { builtPages, count, dist, readBuilt } from './helpers.mjs';
 
 // Any `base` prefix is skipped: dist/ holds `_astro/` at its root either way.
-const runtimeEntryPattern = /src="[^"]*?\/(_astro\/MermaidRuntime[^"]+\.js)"/;
+const moduleScriptPattern = /<script type="module" src="[^"]*?\/(_astro\/[^"]+\.js)"/g;
+// astro-mermaid-kit injects its runtime as a page script, which Astro bundles under a generic
+// name (`page.*.js`). Find it by what it does instead: it is the page's module script whose
+// static imports include the code that imports the mermaid library on demand.
+const lazyMermaidImport = /import\(\s*[`"]\.\/mermaid\.core\.[^`"]+\.js[`"]\s*\)/;
 
 // Follows static imports only (`import "./x.js"`, `from"./x.js"`): those download as soon
 // as the page loads, whereas a dynamic `import(...)` waits until the code asks for it.
@@ -19,7 +23,13 @@ function staticImportClosure(file, seen = new Set()) {
 }
 
 function runtimeEntry(html) {
-  return html.match(runtimeEntryPattern)?.[1];
+  return [...html.matchAll(moduleScriptPattern)]
+    .map(([, file]) => file)
+    .find((file) =>
+      [...staticImportClosure(path.join(dist, file))].some((chunk) =>
+        lazyMermaidImport.test(fs.readFileSync(chunk, 'utf8')),
+      ),
+    );
 }
 
 describe('built Mermaid runtime', () => {
@@ -38,7 +48,8 @@ describe('built Mermaid runtime', () => {
 // dynamic `import()` of the mermaid chunk, so "no reference to mermaid" cannot be
 // checked by searching text. What matters is that a page without diagrams has no
 // diagram markup and does not load any mermaid chunk itself, whether through a
-// script tag or a modulepreload link; only the runtime entry may be loaded.
+// script tag or a modulepreload link; only the runtime entry may be loaded, and its
+// bundle name does not mention mermaid.
 describe('built page without diagrams', () => {
   const html = readBuilt('404.html');
 
@@ -53,14 +64,15 @@ describe('built page without diagrams', () => {
       ...[...html.matchAll(/<link\b[^>]*\srel="modulepreload"[^>]*>/g)].map(([link]) => link),
     ];
     expect(loaded.length).toBeGreaterThan(0);
-    const mermaidChunks = loaded.filter((resource) => /mermaid/i.test(resource));
-    expect(mermaidChunks).toHaveLength(1);
-    expect(mermaidChunks[0]).toMatch(/\/_astro\/MermaidRuntime[^"]*\.js$/);
+    const entry = runtimeEntry(html);
+    expect(entry, 'the Mermaid runtime entry').toBeDefined();
+    expect(loaded.filter((resource) => resource.endsWith(`/${entry}`))).toHaveLength(1);
+    expect(loaded.filter((resource) => /mermaid/i.test(resource))).toEqual([]);
     expect(html).not.toMatch(/mermaid\.core|mermaid-lightbox\./);
   });
 });
 
-// The MermaidDiagram component builds its markup separately from the Markdown plugin.
+// The kit's MermaidDiagram component builds its markup separately from its Markdown plugin.
 describe('built MermaidDiagram component', () => {
   const html = readBuilt('index.html');
 
@@ -122,12 +134,18 @@ describe('built diagram styles', () => {
   });
 
   // Captions, subgraph titles and the lightbox read their colours from the
-  // palette variables MermaidRuntime.astro inlines, so every page needs both
-  // themes' variables, and the stylesheet must not repeat the palette's hex.
+  // palette variables astro-mermaid-kit writes into the page's stylesheet, so every
+  // page needs both themes' variables.
   it.each(builtPages())('ships the palette variables for both themes on %s', (page) => {
-    const html = readBuilt(page);
-    expect(html).toMatch(/:root\{[^}]*--mermaid-accent:#[0-9a-f]{6};/);
-    expect(html).toMatch(/html\[data-theme='dark'\]\{[^}]*--mermaid-accent:#[0-9a-f]{6};/);
+    const css = [
+      ...readBuilt(page).matchAll(/<link rel="stylesheet" href="[^"]*?\/(_astro\/[^"]+\.css)"/g),
+    ]
+      .map(([, file]) => fs.readFileSync(path.join(dist, file), 'utf8'))
+      .join('\n');
+    expect(css).toMatch(/:root\{[^}]*--mermaid-accent:#[0-9a-f]{6}[;}]/);
+    expect(css).toMatch(
+      /html\[data-theme=["']?dark["']?\]\{[^}]*--mermaid-accent:#[0-9a-f]{6}[;}]/,
+    );
   });
 
   it('uses the palette variables for captions, subgraph titles and the lightbox', () => {
@@ -139,7 +157,7 @@ describe('built diagram styles', () => {
 });
 
 // Shiki's Mermaid grammar has no rule for some diagram types, such as `timeline`
-// and `kanban`, and leaves their source one color. src/lib/mermaid-grammar.mjs adds them.
+// and `kanban`, and leaves their source one color. astro-mermaid-kit's grammar adds them.
 describe('every built diagram source', () => {
   const sources = builtPages().flatMap((page) =>
     [...readBuilt(page).matchAll(/<div class="mermaid-source" hidden(?:="")?>(.*?)<\/pre>/gs)].map(

@@ -2,38 +2,32 @@
 
 ## Diagram palette
 
-Light and dark colors live in `src/scripts/mermaid/palette.ts` as `LIGHT_PALETTE` and
-`DARK_PALETTE`: about 25 named roles per mode, such as `text`, `node`, `accent` and `note`, plus
-`series`, eight distinct hues for pie slices, git branches and xychart plots. Edit that file to
-restyle every diagram. Use hex colors: Mermaid's theming engine cannot parse `oklch()`.
+Diagrams are drawn by [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit), set up
+in `astro.config.ts`. Their colors are its `palette` option: the kit's `rose-teal` preset, with the
+dark `page` color set to this site's dark background. A palette has 27 named roles per mode, such
+as `text`, `node`, `accent` and `note`, plus `series`, eight distinct hues for pie slices, git
+branches and xychart plots. To restyle every diagram, override roles per mode in the
+`definePalette()` call, or switch to the kit's `neutral` preset:
 
-The Mermaid client code is in `src/scripts/mermaid/`, split so the palette is the only file you
-need to touch:
+```ts
+const palette = definePalette({
+  preset: "rose-teal",
+  light: { accent: "#2563eb" },
+  dark: { page: "#0f172b", accent: "#60a5fa" },
+});
+```
 
-| File                 | Holds                                                                     |
-| -------------------- | ------------------------------------------------------------------------- |
-| `palette.ts`         | This project's colors. The only file to edit.                             |
-| `theme-variables.ts` | `themeVariables()`, which maps a palette to Mermaid's `themeVariables`.   |
-| `theme.ts`           | The runtime: Mermaid config, rendering and re-rendering on theme changes. |
-| `interactions.ts`    | The Enlarge lightbox.                                                     |
+Use hex colors: Mermaid's theming engine cannot parse `oklch()`. Keep each mode's `page` equal to
+the page background in `src/layouts/Base.astro`. The kit's README lists the roles and where each is
+used.
 
-`theme-variables.ts` documents where each role is used and works around Mermaid 12's
-`base` theme, which fixes some colors to light values whatever `darkMode` says (Gantt done and
-critical tasks, notes) and derives others wrongly on a dark page (ER rows, git branches, timeline
-sections). The other files hold no project colors, so you can copy the folder into another project
-and give it its own palette; the folder's `README.md` says how.
-
-Diagram labels are set to medium weight (500) through Mermaid's `themeCSS` option in the same file,
-not in the page stylesheet: Mermaid measures labels before the SVG reaches the page, so a page rule
-would apply too late and clip them. `themeCSS` needs real selectors, because Mermaid 12 parses it as
-a stylesheet.
-
-The surrounding page styles are in `src/styles/global.css`: the `pre.mermaid` layout, the cluster
-title style, the caption and the `--mermaid-lightbox-*` variables for the enlarged view. They take
-their colors from the palette: `MermaidRuntime.astro` writes each role out as a `--mermaid-*` CSS
-variable for both themes at build time (`--mermaid-accent`, `--mermaid-line`, `--mermaid-series-0`
-and so on), so editing the palette restyles them too. Keep the palette's `page` colors equal to the
-page background in `src/layouts/Base.astro`.
+The kit's stylesheet styles the `pre.mermaid` layout, the cluster title, the caption and the
+enlarged view. `src/styles/global.css` imports it into Tailwind's `components` layer
+(`inject: { styles: false }` in `astro.config.ts` stops the kit injecting it too), so rules of your
+own in `global.css` win over it. It takes their colors from the palette, which the kit writes out as `--mermaid-*`
+CSS variables for both themes (`--mermaid-accent`, `--mermaid-line`, `--mermaid-series-0` and so
+on), so your own CSS can use them too. `src/styles/global.css` keeps only this site's own touches:
+the caption link's hover color and the dotted outline on inline code.
 
 `src/site.config.ts` holds the site title, description and address (`url`), and
 `src/layouts/Base.astro` is the page shell to replace with your own layout.
@@ -131,42 +125,49 @@ narrow layout.
 
 ## Captions
 
-Captions are generated, not authored, so every diagram is described the same way. To change the
-wording or markup, edit the paragraph the plugin builds in `src/plugins/mermaid.ts` and the matching
-`<p class="mermaid-caption not-prose">` in `src/components/MermaidDiagram.astro`. Keep them in sync
-so Markdown and component diagrams read the same, and update the tests that check the caption. The
-figure and caption carry `not-prose` so the Tailwind Typography styles on Markdown pages leave them
-alone; keep that class if you change the markup.
+Captions are generated, not authored, so every diagram is described the same way. Each caption
+shows the diagram's exact keyword from the source as code, with descriptive words around it inside
+one link: "A `kanban` board in Mermaid", "A user `journey` in Mermaid", "An `erDiagram` in
+Mermaid". Inline code, in captions and prose, uses a boxy dotted outline (`src/styles/global.css`),
+and code inside a link is underlined with the rest of the link.
 
-Each caption shows the diagram's exact keyword from the source as code, with descriptive words
-around it inside one link: "A `kanban` board in Mermaid", "A user `journey` in Mermaid", "An
-`erDiagram` in Mermaid". Inline code, in captions and prose, uses a boxy dotted outline
-(`src/styles/global.css`), and code inside a link is underlined with the rest of the link.
+The wording and the documentation links come from astro-mermaid-kit's table of diagram types, for
+both fences and the `MermaidDiagram` component. To change them, pass an object as `captions` to
+`mermaidKit()` in `astro.config.ts`:
 
-To change a caption's words or its documentation link, or to support a new diagram type, edit
-`DIAGRAM_TYPES` in `src/lib/mermaid-meta.ts`: `before` and `after` are the words around the
-keyword, `label` is the spoken name used for the Enlarge button, and `article` overrides "A"/"An"
-when the first letter misleads (as with "user" or `xychart`). To remove captions, delete the caption node from the plugin
-and from `MermaidDiagram.astro`, and update the tests that look for `.mermaid-caption`.
+```ts
+mermaidKit({
+  palette,
+  figureClass: "not-prose",
+  inject: { styles: false },
+  captions: {
+    // "A flowchart" instead of "A flowchart in Mermaid".
+    mermaidLink: false,
+    types: {
+      // Reword a built-in type: only the fields given change.
+      kanban: { label: "task board", before: "task ", after: "" },
+    },
+  },
+});
+```
+
+`types` rewords a built-in diagram type or adds one the kit does not know yet (a new type needs a
+`label`): `before` and `after` are the words around the keyword, `label` is the spoken name used for
+the Enlarge button, `article` overrides "A"/"An", and `docUrl` sets the link. `mermaidLink: false`
+drops the trailing " in Mermaid". The wording is per diagram type, for the whole site. The kit's
+README, under "Caption wording", lists the keys and every field. Update the tests that check caption
+text when you change it.
+
+To remove captions, pass `captions: false` and update the tests that look for `.mermaid-caption`. The figure and caption
+carry `not-prose` (the `figureClass` option) so the Tailwind Typography styles on Markdown pages
+leave them alone; keep it.
 
 ## Removing the lightbox
 
-The Enlarge button, the source button and the zoomable view come from `mermaid-lightbox`. To keep
-the lightbox but drop the source button, pass `source: false` to `enhanceMermaid()` in
-`interactions.ts` and remove the `div.mermaid-source` from the plugin and the component. To remove
-the lightbox:
-
-1. Delete `src/scripts/mermaid/interactions.ts` and its test, and remove its import from
-   `src/components/MermaidRuntime.astro`.
-2. Remove the `@import 'mermaid-lightbox/style.css'` line and the `--mermaid-lightbox-*` variables
-   from `src/styles/global.css`.
-3. Remove the button and the `div.mermaid-source` from `src/plugins/mermaid.ts` and
-   `src/components/MermaidDiagram.astro`, the `.mermaid-source` rules from `global.css`, and
-   `enlargeButtonAttributes` from `src/lib/mermaid-meta.ts`.
-4. Run `pnpm remove mermaid-lightbox`, then `pnpm verify` to find any test that still expects the
-   button.
-
-The `cursor: zoom-in` on `pre.mermaid` in `global.css` also hints at the lightbox, so drop it too.
+The Enlarge button, the source button and the zoomable view come from `mermaid-lightbox`, through
+astro-mermaid-kit. To keep the lightbox but drop the source button, pass `sourceView: false` to
+`mermaidKit()` in `astro.config.ts`. To remove the lightbox, pass `lightbox: false`, then run
+`pnpm verify` to find any test that still expects the button.
 
 ## markdownlint rules
 

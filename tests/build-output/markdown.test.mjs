@@ -22,7 +22,7 @@ describe('built diagram gallery', () => {
     expect(
       count(
         html,
-        /<div class="mermaid-source" hidden=""><pre class="astro-code[^"]*"[^>]*data-language="mermaid"/g,
+        /<div class="mermaid-source" hidden(?:="")?><pre class="astro-code[^"]*"[^>]*data-language="mermaid"/g,
       ),
     ).toBe(fencesIn('diagram-gallery.md'));
   });

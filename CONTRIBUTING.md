@@ -11,6 +11,11 @@ analytics, deploy workflows, cross-browser or visual-regression testing, and an 
 accuracy and clarity improvements to docs, and keeping the setup current with Astro, Mermaid and
 mermaid-lint are welcome. For anything larger, open an issue first.
 
+The Mermaid rendering code (the Markdown plugin, the `MermaidDiagram` component, the browser
+runtime, the palettes and the diagram styles) lives in
+[astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit). Changes to how diagrams are
+built, captioned or drawn belong there.
+
 Problems with Mermaid diagnostics or formatting belong in the
 [mermaid-lint repository](https://github.com/jasonworden/mermaid-lint/issues).
 

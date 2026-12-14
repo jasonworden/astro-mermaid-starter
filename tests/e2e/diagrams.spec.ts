@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { DARK_PALETTE, LIGHT_PALETTE } from '../../src/scripts/mermaid/palette';
+import { roseTeal } from 'astro-mermaid-kit/palettes';
 import { collectErrors, DIAGRAM_PAGES, expectDiagramsRendered } from './helpers';
+
+// The site's palette is the kit's rose-teal preset; only its dark `page` is set in astro.config.ts.
+const { light: LIGHT_PALETTE, dark: DARK_PALETTE } = roseTeal;
 
 for (const path of DIAGRAM_PAGES) {
   test(`${path} renders every diagram without errors`, async ({ page }) => {
