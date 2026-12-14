@@ -5,6 +5,7 @@ import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import mermaidKit from 'astro-mermaid-kit';
 import { definePalette } from 'astro-mermaid-kit/palettes';
+import { ICON_PACKS } from './src/lib/mermaid-icons';
 import { satteriExternalLinksPlugin } from './src/plugins/external-links';
 import { siteConfig } from './src/site.config';
 
@@ -29,7 +30,13 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap(),
-    mermaidKit({ palette, figureClass: 'not-prose', inject: { styles: false } }),
+    mermaidKit({
+      palette,
+      figureClass: 'not-prose',
+      inject: { styles: false },
+      // Only the icons the About page's diagram uses, inline: no request for an icon set.
+      iconPacks: ICON_PACKS,
+    }),
   ],
   markdown: {
     processor: satteri({

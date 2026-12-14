@@ -101,13 +101,13 @@ const posts = [
 
   <MermaidDiagram
     code={`flowchart TD
-  docs["Markdown and MDX pages<br/>(src/content/docs)"]
-  pages["Astro pages<br/>(MermaidDiagram component)"]
-  checks["pnpm verify and CI<br/>markdownlint + mermaid-lint · Prettier · Vitest · Playwright"]
-  build["astro build<br/>Sätteri plugin: figure, Enlarge button, caption"]
-  dist["Static HTML in dist/"]
-  host["Any static host"]
-  browser["Browser<br/>Mermaid draws SVG · light and dark · Enlarge"]
+  docs@{ icon: "simple-icons:markdown", form: "rounded", label: "Markdown and MDX pages<br/>(src/content/docs)", pos: "b" }
+  pages@{ icon: "simple-icons:astro", form: "rounded", label: "Astro pages<br/>(MermaidDiagram component)", pos: "b" }
+  checks@{ icon: "mdi:check-decagram-outline", form: "rounded", label: "pnpm verify and CI<br/>markdownlint + mermaid-lint · Prettier · Vitest · Playwright", pos: "b" }
+  build@{ icon: "mdi:hammer-wrench", form: "rounded", label: "astro build<br/>Sätteri plugin: figure, Enlarge button, caption", pos: "b" }
+  dist@{ icon: "mdi:file-code-outline", form: "rounded", label: "Static HTML in dist/", pos: "b" }
+  host@{ icon: "mdi:cloud-upload-outline", form: "rounded", label: "Any static host", pos: "b" }
+  browser@{ icon: "simple-icons:mermaid", form: "rounded", label: "Browser<br/>Mermaid draws SVG · light and dark · Enlarge", pos: "b" }
 
   docs --> checks
   pages --> checks
