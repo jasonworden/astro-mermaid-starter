@@ -20,6 +20,8 @@ small, generic and free of personal content, themes, analytics and deploy config
   `src/styles/global.css` imports its stylesheet into Tailwind's `components` layer.
 - `src/plugins/external-links.ts`: a Sätteri plugin that opens outside links in a new tab.
   Registered in `astro.config.ts`.
+- `src/lib/mermaid-icons.ts`: the few Iconify icons the About diagram uses, passed to the kit as
+  `iconPacks` (see "Diagram icons" in `docs/customizing.md`).
 - `src/lib/url.ts`: `withBase()` for internal links, so they honor Astro's `base`.
   `src/lib/og-image.ts`: the share image (Open Graph card), built per page by
   `src/pages/og/[...key].png.ts`. `src/lib/logo.ts`: the wordmark's drawing, for `SiteLogo.astro`

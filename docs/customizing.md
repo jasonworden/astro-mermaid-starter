@@ -32,6 +32,22 @@ the caption link's hover color and the dotted outline on inline code.
 `src/site.config.ts` holds the site title, description and address (`url`), and
 `src/layouts/Base.astro` is the page shell to replace with your own layout.
 
+## Diagram icons
+
+The About page's diagram puts an icon on each node with flowchart icon shapes
+(`node@{ icon: "simple-icons:astro", form: "rounded", label: "…", pos: "b" }`). Logos come from
+Iconify's `simple-icons` set and symbols from `mdi`. Both are one colour, which Mermaid draws in
+the palette's accent, so they read in light and dark mode; full-colour logos, such as Iconify's
+`logos` set, keep their own colours and dark ones vanish in dark mode.
+
+`src/lib/mermaid-icons.ts` takes only the icons in its `DIAGRAM_ICONS` list from
+`@iconify-json/simple-icons` and `@iconify-json/mdi` at build time and passes them as
+`mermaidKit({ iconPacks })`, inline, so the browser downloads no icon set. To use another icon, add
+it to `DIAGRAM_ICONS`: the build fails on a name its set doesn't have, and
+`src/lib/mermaid-icons.test.ts` fails if the About diagram uses an icon that isn't listed. To drop
+icons altogether, remove `iconPacks` from `astro.config.ts`, delete `src/lib/mermaid-icons.ts` and
+its test, and write the nodes as `id["label"]` again.
+
 ## Home page hero
 
 The top of the home page (the large heading with the wavy underline, the buttons and the drawing

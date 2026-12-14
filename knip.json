@@ -1,4 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["typos", "lychee", "actionlint", "zizmor"]
+  "ignoreBinaries": ["typos", "lychee", "actionlint", "zizmor"],
+  // src/lib/mermaid-icons.ts reads these icon sets from disk with require.resolve, which knip
+  // can't see.
+  "ignoreDependencies": ["@iconify-json/mdi", "@iconify-json/simple-icons"]
 }
