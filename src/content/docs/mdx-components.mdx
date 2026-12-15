@@ -4,7 +4,7 @@ description: What MDX is, when to pick it over plain Markdown, and how to put a 
 order: 3
 ---
 
-import { MermaidDiagram } from 'astro-mermaid-kit/components';
+import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
 
 ## What MDX is
 
@@ -42,7 +42,7 @@ as its `code` prop. It renders the same figure, caption and Enlarge button as a 
 steps live in a list, and the diagram is built from it:
 
 ```mdx
-import { MermaidDiagram } from 'astro-mermaid-kit/components';
+import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components';
 
 export const steps = ['Write', 'Lint', 'Build', 'Publish'];
 

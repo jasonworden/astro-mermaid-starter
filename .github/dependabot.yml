@@ -16,7 +16,7 @@ updates:
       mermaid:
         patterns:
           - mermaid
-          - mermaid-lightbox
+          - '@merfolk-js/mermaid-lightbox'
           - '@mermaid-lint/*'
           - markdownlint-cli2
       lint:

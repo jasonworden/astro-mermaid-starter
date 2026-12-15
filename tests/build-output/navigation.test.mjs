@@ -29,7 +29,7 @@ describe('site nav', () => {
   it('ends with a GitHub link that opens in a new tab', () => {
     const [nav] = navs(readBuilt('index.html'), 'Site');
     expect(nav).toMatch(
-      /<a href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter" target="_blank" rel="noopener noreferrer"[^>]*>.*<span[^>]*>GitHub<\/span>\s*<\/a>\s*<\/li>\s*<\/ul>\s*$/s,
+      /<a href="https:\/\/github\.com\/merfolk-js\/astro-mermaid-starter" target="_blank" rel="noopener noreferrer"[^>]*>.*<span[^>]*>GitHub<\/span>\s*<\/a>\s*<\/li>\s*<\/ul>\s*$/s,
     );
   });
 
@@ -94,7 +94,7 @@ describe('footer', () => {
       /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a>,\s+<a [^>]*>mermaid-lint<\/a>,\s+<a [^>]*>astro-mermaid-kit<\/a> and\s+<a [^>]*>mermaid-lightbox<\/a>\./,
     );
     expect(footer).toContain('href="https://jasonworden.com/mermaid-lint"');
-    expect(footer).toContain('href="https://github.com/jasonworden/astro-mermaid-kit"');
+    expect(footer).toContain('href="https://github.com/merfolk-js/astro-mermaid-kit"');
     expect(footer).toContain('href="https://jasonworden.com/blog/introducing-mermaid-lightbox/"');
   });
 
@@ -107,7 +107,7 @@ describe('footer', () => {
   it('links About and the source repository', () => {
     expect(footer).toMatch(/<a [^>]*href="\/about\/"[^>]*>About<\/a>/);
     expect(footer).toMatch(
-      /<a [^>]*href="https:\/\/github\.com\/jasonworden\/astro-mermaid-starter"[^>]*target="_blank"[^>]*>\s*GitHub Source\s*<\/a>/,
+      /<a [^>]*href="https:\/\/github\.com\/merfolk-js\/astro-mermaid-starter"[^>]*target="_blank"[^>]*>\s*GitHub Source\s*<\/a>/,
     );
   });
 });

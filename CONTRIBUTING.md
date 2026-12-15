@@ -13,7 +13,7 @@ mermaid-lint are welcome. For anything larger, open an issue first.
 
 The Mermaid rendering code (the Markdown plugin, the `MermaidDiagram` component, the browser
 runtime, the palettes and the diagram styles) lives in
-[astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit). Changes to how diagrams are
+[astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit). Changes to how diagrams are
 built, captioned or drawn belong there.
 
 Problems with Mermaid diagnostics or formatting belong in the

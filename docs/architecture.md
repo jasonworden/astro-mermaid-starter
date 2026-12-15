@@ -21,7 +21,7 @@ flowchart TB
     Figure --> Runtime
 ```
 
-The Mermaid code lives in the [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit)
+The Mermaid code lives in the [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit)
 package, an Astro integration. Its README is the reference for its options and markup; this page
 says how this site uses it.
 
@@ -56,7 +56,7 @@ attribute so the client can re-render it later. The caption label and documentat
 the diagram's first keyword (`flowchart`, `sequenceDiagram`, `mindmap` and so on). An unrecognized
 keyword gets the label "diagram" and a link to the syntax reference.
 
-The kit's `MermaidDiagram` component (`import { MermaidDiagram } from 'astro-mermaid-kit/components'`)
+The kit's `MermaidDiagram` component (`import { MermaidDiagram } from '@merfolk-js/astro-mermaid-kit/components'`)
 emits the same figure and caption for `.astro` and MDX pages. Use it when the diagram source comes
 from code. MDX pages also accept plain fences.
 
@@ -69,7 +69,7 @@ prop intact under either setting. The build-output tests check that diagram sour
 
 The integration adds its runtime to every page as a script, and the palette's `--mermaid-*` CSS
 variables to the page's CSS. Its stylesheet is not injected (`inject: { styles: false }`):
-`src/styles/global.css` imports `astro-mermaid-kit/styles.css` into Tailwind's `components` layer,
+`src/styles/global.css` imports `@merfolk-js/astro-mermaid-kit/styles.css` into Tailwind's `components` layer,
 so it goes through the site's CSS pipeline and the site's own rules win over it. The runtime renders all `pre.mermaid` elements with
 Mermaid, in the light or dark colors of the palette set in `astro.config.ts`: the kit's `rose-teal`
 preset, with the dark `page` color set to this site's dark background. It watches `<html>` and

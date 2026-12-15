@@ -7,7 +7,7 @@ order: 1
 This template is a ready-made Astro site for writing about things you can draw: you write Mermaid
 diagrams as plain text in Markdown, and it renders, themes and checks them for you.
 
-- **Source code:** [jasonworden/astro-mermaid-starter on GitHub](https://github.com/jasonworden/astro-mermaid-starter)
+- **Source code:** [merfolk-js/astro-mermaid-starter on GitHub](https://github.com/merfolk-js/astro-mermaid-starter)
 - **Introduction:** [Introducing astro-mermaid-starter](https://jasonworden.com/blog/introducing-astro-mermaid-starter/),
   a post on why it exists and what it gives you.
 
@@ -18,7 +18,7 @@ You need [Node](https://nodejs.org/) 26 (22.23.4+ and 24.16+ also work) and
 server:
 
 ```bash
-pnpm create astro --template jasonworden/astro-mermaid-starter my-site
+pnpm create astro --template merfolk-js/astro-mermaid-starter my-site
 cd my-site
 pnpm install
 pnpm dev
@@ -27,14 +27,14 @@ pnpm dev
 Open the address it prints (usually `http://localhost:4321`) to see this site running locally.
 
 To keep your site on GitHub instead, select
-[**Use this template**](https://github.com/jasonworden/astro-mermaid-starter/generate) on the
+[**Use this template**](https://github.com/merfolk-js/astro-mermaid-starter/generate) on the
 repository page, then clone your new repository and run `pnpm install` and `pnpm dev` in it.
 
 ## Make it yours
 
 Start with `src/site.config.ts`: set your site's `title` and `description`, and point `repoUrl` at
 your own repository (or remove it to drop the GitHub link from the header). The
-[`README.md`](https://github.com/jasonworden/astro-mermaid-starter#use-this-template) lists the other
+[`README.md`](https://github.com/merfolk-js/astro-mermaid-starter#use-this-template) lists the other
 template details to replace, such as the license holder and `CODEOWNERS`.
 
 ## Add your first diagram
@@ -101,7 +101,7 @@ GitHub repository, the quickest route is Cloudflare:
    published.
 
 From then on, every push to `main` deploys, with no token to store. The
-[Deploying](https://github.com/jasonworden/astro-mermaid-starter#deploying) section of `README.md`
+[Deploying](https://github.com/merfolk-js/astro-mermaid-starter#deploying) section of `README.md`
 links the full guide, with the exact files, GitHub Pages, and what to do for a private repository.
 
 ## Next steps

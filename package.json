@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jasonworden/astro-mermaid-starter.git"
+    "url": "git+https://github.com/merfolk-js/astro-mermaid-starter.git"
   },
   "private": true,
   "packageManager": "pnpm@10.26.1",
@@ -36,9 +36,9 @@
     "@astrojs/mdx": "8.2.0",
     "@astrojs/sitemap": "3.7.8",
     "@fontsource/nunito": "^5.3.1",
+    "@merfolk-js/astro-mermaid-kit": "^0.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "7.5.1",
-    "astro-mermaid-kit": "^0.2.0",
     "mermaid": "^12.4.1",
     "satori": "0.33.5",
     "satteri": "^0.11.7",

@@ -15,5 +15,5 @@ export const siteConfig: SiteConfig = {
   url: 'https://astro-starter.merfolkjs.com',
   description:
     'An Astro starter for Mermaid-heavy content sites with linted diagrams and zoomable rendering.',
-  repoUrl: 'https://github.com/jasonworden/astro-mermaid-starter',
+  repoUrl: 'https://github.com/merfolk-js/astro-mermaid-starter',
 };

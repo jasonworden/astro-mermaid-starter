@@ -2,7 +2,7 @@
 
 ## Diagram palette
 
-Diagrams are drawn by [astro-mermaid-kit](https://github.com/jasonworden/astro-mermaid-kit), set up
+Diagrams are drawn by [astro-mermaid-kit](https://github.com/merfolk-js/astro-mermaid-kit), set up
 in `astro.config.ts`. Their colors are its `palette` option: the kit's `rose-teal` preset, with the
 dark `page` color set to this site's dark background. A palette has 27 named roles per mode, such
 as `text`, `node`, `accent` and `note`, plus `series`, eight distinct hues for pie slices, git
@@ -180,7 +180,7 @@ leave them alone; keep it.
 
 ## Removing the lightbox
 
-The Enlarge button, the source button and the zoomable view come from `mermaid-lightbox`, through
+The Enlarge button, the source button and the zoomable view come from `@merfolk-js/mermaid-lightbox`, through
 astro-mermaid-kit. To keep the lightbox but drop the source button, pass `sourceView: false` to
 `mermaidKit()` in `astro.config.ts`. To remove the lightbox, pass `lightbox: false`, then run
 `pnpm verify` to find any test that still expects the button.

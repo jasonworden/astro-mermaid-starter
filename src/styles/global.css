@@ -3,7 +3,7 @@
    styles included), from astro-mermaid-kit. Imported here rather than injected
    by the integration (`inject: { styles: false }` in astro.config.ts), so it
    sits in Tailwind's components layer and the rules below win over it. */
-@import 'astro-mermaid-kit/styles.css' layer(components);
+@import '@merfolk-js/astro-mermaid-kit/styles.css' layer(components);
 /* Styles the Markdown pages (`prose` on the article in DocPage.astro). */
 @plugin '@tailwindcss/typography';
 
