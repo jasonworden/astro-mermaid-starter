@@ -52,7 +52,7 @@ All notable changes to this project are documented here. The format follows
 - A `</>` button beside Enlarge shows each diagram's Mermaid source under it, highlighted by Shiki
   like the page's other code blocks, from mermaid-lightbox 0.5. The Markdown plugin and
   `MermaidDiagram` put a hidden `div.mermaid-source` in each figure for the button to show.
-- A live demo at <https://astro.mermaidlint.com>, built by Cloudflare Pages from `main` through
+- A live demo at <https://astro-starter.merfolkjs.com>, built by Cloudflare Pages from `main` through
   its Git integration. It adds no files to the template.
 
 ### Changed
