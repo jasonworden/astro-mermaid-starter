@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { roseTeal } from 'astro-mermaid-kit/palettes';
+import { roseTeal } from '@merfolk-js/astro-mermaid-kit/palettes';
 import { collectErrors, DIAGRAM_PAGES, expectDiagramsRendered } from './helpers';
 
 // The site's palette is the kit's rose-teal preset; only its dark `page` is set in astro.config.ts.

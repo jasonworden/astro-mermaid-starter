@@ -57,6 +57,19 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The repositories moved to the [merfolk-js](https://github.com/merfolk-js) organization, and the kit
+  with them: `astro-mermaid-kit` 0.2.0 is replaced by `@merfolk-js/astro-mermaid-kit` 0.4.0, the
+  same integration under its new name, which brings in `@merfolk-js/mermaid-lightbox` 0.9.
+  Imports change from `astro-mermaid-kit/...` to `@merfolk-js/astro-mermaid-kit/...` in
+  `astro.config.ts`, `src/styles/global.css`, the pages, the tests and the docs, and the Dependabot
+  `mermaid` group names the scoped lightbox. Built pages are unchanged apart from their links: the
+  figure markup is identical, and the stylesheet gains only the rules for the kit's new fence
+  options and the lightbox's non-diagram items, which the template does not use. Kit 0.3.0 added
+  written captions (` ```mermaid caption="..." `), per-diagram `width` and `align`, and an opt-in
+  ELK layout; see its [changelog](https://github.com/merfolk-js/astro-mermaid-kit/blob/main/CHANGELOG.md).
+  GitHub links, `package.json`'s `repository`, `repoUrl` in `src/site.config.ts` and the
+  `pnpm create astro --template` command now point to `merfolk-js/astro-mermaid-starter`.
+
 - `astro-mermaid-kit` moves from 0.1.0 to 0.2.0. Pages are unchanged in current Chromium: the figure
   markup is identical, and the built CSS gains only a fallback that keeps figures laid out in
   browsers without CSS `:has()`.
@@ -168,5 +181,5 @@ All notable changes to this project are documented here. The format follows
 - README, architecture and customization guides, contributor and agent docs, security policy,
   issue and pull request templates.
 
-[Unreleased]: https://github.com/jasonworden/astro-mermaid-starter/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/jasonworden/astro-mermaid-starter/releases/tag/v0.1.0
+[Unreleased]: https://github.com/merfolk-js/astro-mermaid-starter/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/merfolk-js/astro-mermaid-starter/releases/tag/v0.1.0

@@ -13,7 +13,7 @@ small, generic and free of personal content, themes, analytics and deploy config
 
 ## Layout
 
-- `astro.config.ts`: registers `mermaidKit()` from `astro-mermaid-kit`, with the diagram palette
+- `astro.config.ts`: registers `mermaidKit()` from `@merfolk-js/astro-mermaid-kit`, with the diagram palette
   (the kit's `rose-teal` preset, dark `page` set to the site's dark background) and
   `figureClass: 'not-prose'` and `inject: { styles: false }`. The kit adds its Sätteri plugin, the
   Mermaid grammar for Shiki, the browser runtime and the palette variables itself;
@@ -116,7 +116,7 @@ For a quick loop, run one test file with `pnpm exec vitest run path/to/file.test
    with line and column.
 3. Run `pnpm dev` and check the diagram in both themes, and that Enlarge works.
 4. Run `pnpm verify`. The caption is generated; do not add one. To render a diagram from code in an
-   MDX or `.astro` page, use `<MermaidDiagram code={...} />` from `astro-mermaid-kit/components`
+   MDX or `.astro` page, use `<MermaidDiagram code={...} />` from `@merfolk-js/astro-mermaid-kit/components`
    instead.
 5. A diagram type astro-mermaid-kit does not know is captioned "A diagram in Mermaid". To caption
    it, add it under `captions.types` in `mermaidKit()` (see `docs/customizing.md`), and a
