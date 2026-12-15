@@ -12,7 +12,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   title: 'Astro Mermaid Starter',
-  url: 'https://astro.mermaidlint.com',
+  url: 'https://astro-starter.merfolkjs.com',
   description:
     'An Astro starter for Mermaid-heavy content sites with linted diagrams and zoomable rendering.',
   repoUrl: 'https://github.com/merfolk-js/astro-mermaid-starter',
