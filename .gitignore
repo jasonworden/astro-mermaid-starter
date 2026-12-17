@@ -20,3 +20,6 @@ dist/
 # Playwright output
 test-results/
 playwright-report/
+
+# Superpowers working docs (specs and plans) stay local
+docs/superpowers/
