@@ -68,7 +68,8 @@ describe('built page without diagrams', () => {
     expect(entry, 'the Mermaid runtime entry').toBeDefined();
     expect(loaded.filter((resource) => resource.endsWith(`/${entry}`))).toHaveLength(1);
     expect(loaded.filter((resource) => /mermaid/i.test(resource))).toEqual([]);
-    expect(html).not.toMatch(/mermaid\.core|mermaid-lightbox\./);
+    // The chunk file names, not the footer's link to mermaid-lightbox.merfolkjs.com.
+    expect(html).not.toMatch(/mermaid\.core\.[\w-]+\.js|mermaid-lightbox\.[\w-]+\.js/);
   });
 });
 

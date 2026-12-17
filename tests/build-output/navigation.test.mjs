@@ -93,9 +93,9 @@ describe('footer', () => {
     expect(footer).toMatch(
       /Built with <a [^>]*>Astro<\/a>,\s+<a [^>]*>Mermaid<\/a>,\s+<a [^>]*>mermaid-lint<\/a>,\s+<a [^>]*>astro-mermaid-kit<\/a> and\s+<a [^>]*>mermaid-lightbox<\/a>\./,
     );
-    expect(footer).toContain('href="https://jasonworden.com/mermaid-lint"');
-    expect(footer).toContain('href="https://github.com/merfolk-js/astro-mermaid-kit"');
-    expect(footer).toContain('href="https://jasonworden.com/blog/introducing-mermaid-lightbox/"');
+    expect(footer).toContain('href="https://mermaidlint.com"');
+    expect(footer).toContain('href="https://astro.merfolkjs.com"');
+    expect(footer).toContain('href="https://mermaid-lightbox.merfolkjs.com"');
   });
 
   it('marks About as the current page only on the About page', () => {
