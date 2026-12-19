@@ -7,8 +7,10 @@ import { builtPages, count, dist, readBuilt } from './helpers.mjs';
 const moduleScriptPattern = /<script type="module" src="[^"]*?\/(_astro\/[^"]+\.js)"/g;
 // astro-mermaid-kit injects its runtime as a page script, which Astro bundles under a generic
 // name (`page.*.js`). Find it by what it does instead: it is the page's module script whose
-// static imports include the code that imports the mermaid library on demand.
-const lazyMermaidImport = /import\(\s*[`"]\.\/mermaid\.core\.[^`"]+\.js[`"]\s*\)/;
+// static imports include the kit's client, which imports the lightbox and the mermaid library
+// on demand. Mermaid 13's own chunks have generic names (`dist.*.js`), so the lightbox's is the
+// one to look for.
+const lazyMermaidImport = /import\(\s*[`"]\.\/mermaid-lightbox\.[^`"]+\.js[`"]\s*\)/;
 
 // Follows static imports only (`import "./x.js"`, `from"./x.js"`): those download as soon
 // as the page loads, whereas a dynamic `import(...)` waits until the code asks for it.
@@ -69,7 +71,9 @@ describe('built page without diagrams', () => {
     expect(loaded.filter((resource) => resource.endsWith(`/${entry}`))).toHaveLength(1);
     expect(loaded.filter((resource) => /mermaid/i.test(resource))).toEqual([]);
     // The chunk file names, not the footer's link to mermaid-lightbox.merfolkjs.com.
-    expect(html).not.toMatch(/mermaid\.core\.[\w-]+\.js|mermaid-lightbox\.[\w-]+\.js/);
+    expect(html).not.toMatch(/mermaid-lightbox\.[\w-]+\.js/);
+    // Mermaid 13 and its diagram chunks, which the client imports on demand.
+    expect(loaded.filter((resource) => /\/dist\.[\w-]+\.js/.test(resource))).toEqual([]);
   });
 });
 
@@ -152,7 +156,7 @@ describe('built diagram styles', () => {
   it('uses the palette variables for captions, subgraph titles and the lightbox', () => {
     const css = builtCss();
     expect(css).toMatch(/\.mermaid-caption\{[^}]*color:var\(--mermaid-line\)/);
-    expect(css).toMatch(/\.nodeLabel\{[^}]*color:var\(--mermaid-cluster-title\)!important/);
+    expect(css).toMatch(/\.cluster-label>text\)\{[^}]*fill:var\(--mermaid-cluster-title\)/);
     expect(css).toMatch(/--mermaid-lightbox-bg:var\(--mermaid-page\)/);
   });
 });

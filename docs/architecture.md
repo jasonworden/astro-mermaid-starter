@@ -88,8 +88,8 @@ kit closes the lightbox, because its copy keeps the previous theme's colors. Bec
 the toggle's `aria-checked` follow the `data-theme` attribute rather than the event, they update for
 every one of those changes, and a toggle click renders once.
 
-The kit pins Mermaid's `layout: 'dagre'` and `look: 'classic'` and its flowchart sizing. Mermaid 12
-changed those defaults, and the palette and spacing were tuned for the previous ones.
+The kit runs on Mermaid 13 and pins its flowchart sizing. Mermaid 13 draws labels as SVG text and
+has one layout engine and no `look`, so the kit no longer pins those.
 
 ## Where validation happens
 

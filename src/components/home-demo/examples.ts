@@ -94,5 +94,6 @@ export const LINT_EXAMPLE = {
   /** The finding: the bad line and column (1-indexed) and the message. */
   line: 7,
   column: 8,
-  message: '`->` is not a flowchart arrow — flowchart arrows need two dashes',
+  message:
+    'Expected a line break or `;` or the end of the text, got `-`; links are written like `-->`, `---`, `-.->`, `==>` or `~~~`.',
 };
