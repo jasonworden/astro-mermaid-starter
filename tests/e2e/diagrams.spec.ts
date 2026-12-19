@@ -18,20 +18,24 @@ test('the theme toggle re-renders diagrams with the dark palette', async ({ page
   await page.goto('/docs/getting-started/');
   await expectDiagramsRendered(page);
 
-  // Mermaid writes the theme's colours into a <style> inside each SVG.
-  const diagramStyle = page.locator('pre.mermaid > svg > style').first();
-  await expect(diagramStyle).toContainText(LIGHT_PALETTE.text);
+  // Mermaid 13 writes the theme's colours into the SVG's own style attribute, as the fallback
+  // values of its CSS variables.
+  const diagram = page.locator('pre.mermaid > svg').first();
+  await expect(diagram).toHaveAttribute('style', new RegExp(LIGHT_PALETTE.node));
 
   await page.getByRole('switch', { name: 'Dark Theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(diagramStyle).toContainText(DARK_PALETTE.text);
-  await expect(diagramStyle).not.toContainText(LIGHT_PALETTE.text);
+  await expect(diagram).toHaveAttribute('style', new RegExp(DARK_PALETTE.node));
+  await expect(diagram).not.toHaveAttribute('style', new RegExp(LIGHT_PALETTE.node));
   await expectDiagramsRendered(page);
 
   // The choice is saved, so the next page opens dark too.
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('pre.mermaid > svg > style').first()).toContainText(DARK_PALETTE.text);
+  await expect(page.locator('pre.mermaid > svg').first()).toHaveAttribute(
+    'style',
+    new RegExp(DARK_PALETTE.node),
+  );
 });
 
 test('the About diagram draws its icons, with no placeholder', async ({ page }) => {
@@ -39,9 +43,11 @@ test('the About diagram draws its icons, with no placeholder', async ({ page }) 
   await page.goto('/about/');
   await expectDiagramsRendered(page);
   const diagram = page.locator('pre.mermaid > svg').first();
-  // One <svg> per icon node, each a different icon.
-  await expect(diagram.locator('svg')).toHaveCount(7);
-  // Mermaid draws a missing icon as a blue box with "?".
-  await expect(diagram.locator('rect[style*="#087ebf"]')).toHaveCount(0);
+  // One scaled group per icon node, each holding a different icon. A missing icon would repeat
+  // Mermaid's placeholder.
+  const icons = diagram.locator('g.node g[transform^="scale"]');
+  await expect(icons).toHaveCount(7);
+  const shapes = await icons.evaluateAll((groups) => groups.map((group) => group.innerHTML));
+  expect(new Set(shapes).size).toBe(7);
   expect(errors).toEqual([]);
 });
